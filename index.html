@@ -119,6 +119,54 @@ h1{font-size:1.8rem;margin:8px 0 4px}
 </a>
 <p id="nf" style="display:none;text-align:center;color:var(--mut);margin:24px 0">Nichts gefunden. Versuche ein anderes Wort.</p>
 <p class="tip">Tipp: Teile nur diese eine Seite mit „Bearbeiten“ oder „Mitwirken“. Alle Spiele stecken darin. Deine Freunde müssen in Claude angemeldet sein.</p>
+<script>
+/* Firebase-Anbindung: nur aktiv, wenn die Seite NICHT im Claude-Artifact läuft */
+(()=>{if(window.claude)return;
+const CFG={apiKey:"AIzaSyByzTREQKCvxSz-R-Ld2zRl1V64jGxW13g",authDomain:"hannes-spiele.firebaseapp.com",projectId:"hannes-spiele",storageBucket:"hannes-spiele.firebasestorage.app",messagingSenderId:"836649092554",appId:"1:836649092554:web:4e2fdf045062c1b1a6bb33"};
+const V='10.12.2',B='https://www.gstatic.com/firebasejs/'+V+'/';
+const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load '+u));document.head.appendChild(s)});
+let fs=null,auth=null,uid=null,adminOn=false,ready=null;
+const init=()=>ready||(ready=(async()=>{
+  await load(B+'firebase-app-compat.js');await load(B+'firebase-auth-compat.js');await load(B+'firebase-firestore-compat.js');
+  firebase.initializeApp(CFG);auth=firebase.auth();fs=firebase.firestore();
+  const u=await new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('auth timeout')),12000);const off=auth.onAuthStateChanged(x=>{clearTimeout(t);off();res(x)})});
+  let cu=u;if(!cu){cu=(await auth.signInAnonymously()).user}
+  uid=cu.uid;adminOn=!!(cu.email&&!cu.isAnonymous);window.__FB=true;window.__FBADMIN=adminOn;
+  if(adminOn){try{await fs.doc('names/hannes').set({j:JSON.stringify({id:uid,name:'Hannes'}),o:uid})}catch(e){}}
+  return true})());
+const enc=d=>({j:JSON.stringify(d),o:uid});
+const dec=s=>{if(!s.exists)return undefined;const r=s.data();try{return JSON.parse(r.j)}catch(e){return undefined}};
+const snap=s=>({exists:s.exists,id:s.id,data:()=>dec(s)});
+const doc=p=>{const r=()=>fs.doc(p);return{
+ get:async()=>snap(await r().get()),
+ set:async d=>{if(!d||Object.keys(d).length===0){await r().delete();return}await r().set(enc(d))},
+ update:async d=>{await fs.runTransaction(async tx=>{const s=await tx.get(r());if(!s.exists)throw new Error('not-found');const old=dec(s)||{};const cur=s.data();tx.set(r(),{j:JSON.stringify(Object.assign({},old,JSON.parse(JSON.stringify(d)))),o:cur.o||uid})})},
+ delete:async()=>{await r().delete()},
+ onSnapshot:(cb,er)=>r().onSnapshot(s=>cb(snap(s)),e=>{if(er)er(e)})}};
+const coll=p=>({onSnapshot:(cb,er)=>fs.collection(p).onSnapshot(s=>cb({docs:s.docs.map(x=>({id:x.id,data:()=>dec(x)})).filter(x=>x.data()!==undefined),empty:s.empty,size:s.size}),e=>{if(er)er(e)}),
+ get:async()=>{const s=await fs.collection(p).get();return{docs:s.docs.map(x=>({id:x.id,data:()=>dec(x)}))}}});
+const db={doc,collection:coll};
+const user={me:async()=>({id:uid,name:adminOn?'Hannes':''}),id:async()=>uid,isOwner:async()=>adminOn,canEdit:async()=>adminOn,can:async()=>true};
+window.claude={use:async k=>{if(k!=='db'&&k!=='user')return null;try{await init()}catch(e){console.warn('Firebase nicht verfügbar',e);return null}return k==='db'?db:user}};
+/* Admin-Anmeldung */
+window.__fbLogin=async(m,p)=>{await init();const c=await auth.signInWithEmailAndPassword(m,p);return !!c.user};
+window.__fbLogout=async()=>{await init();await auth.signOut();location.reload()};
+const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textContent='🔑';b.title='Admin-Anmeldung';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:50;width:34px;height:34px;border-radius:50%;border:0;background:#0003;color:inherit;font-size:16px;opacity:.55';
+ b.onclick=async()=>{try{await init()}catch(e){alert('Online-Verbindung nicht verfügbar.');return}
+  if(window.__FBADMIN){if(confirm('Als Admin abmelden?'))window.__fbLogout();return}
+  const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:300;background:#000a;display:flex;align-items:center;justify-content:center;padding:18px';
+  const w=document.createElement('div');w.style.cssText='background:var(--card,#fff);color:var(--fg,#111);border-radius:16px;padding:16px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:8px;font-family:inherit';
+  const t=document.createElement('b');t.textContent='Admin-Anmeldung';const e=document.createElement('input');e.type='email';e.placeholder='E-Mail';const pw=document.createElement('input');pw.type='password';pw.placeholder='Passwort';
+  [e,pw].forEach(i=>i.style.cssText='padding:10px;border-radius:10px;border:1px solid #8886;font:inherit;background:transparent;color:inherit');
+  const ms=document.createElement('div');ms.style.cssText='min-height:1.2em;color:#e5484d;font-size:.85rem';
+  const go=document.createElement('button');go.textContent='Anmelden';go.style.cssText='padding:11px;border:0;border-radius:10px;background:#2563eb;color:#fff;font:inherit;font-weight:700';
+  const cl=document.createElement('button');cl.textContent='Abbrechen';cl.style.cssText='padding:9px;border:0;border-radius:10px;background:#8883;color:inherit;font:inherit';
+  cl.onclick=()=>o.remove();
+  go.onclick=async()=>{ms.textContent='';go.disabled=true;try{await window.__fbLogin(e.value.trim(),pw.value);location.reload()}catch(x){ms.textContent='Anmeldung fehlgeschlagen.';go.disabled=false}};
+  w.append(t,e,pw,ms,go,cl);o.appendChild(w);document.body.appendChild(o)};
+ document.body.appendChild(b)};
+if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
+</script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
@@ -8316,7 +8364,7 @@ function cdraw(){ctabs.textContent='';[['up','⬆️ Hochladen'],['ov','📊 Üb
    if(window.__muteUntil!=null&&(window.__muteUntil===0||window.__muteUntil>Date.now())){ms.textContent='Du bist gerade pausiert und kannst nichts hochladen.';return}
    if(mine.filter(c=>Date.now()-c.ts<864e5).length>=5){ms.textContent='Maximal 5 Clips pro Tag.';return}
    up.disabled=true;ms.style.color='var(--mut,#777)';ms.textContent='Lade hoch … bitte warten.';
-   try{const A=await claude.use('assets');if(!A){ms.style.color='#e5484d';ms.textContent='Hochladen geht nur mit einem Link mit „Bearbeiten“-Rechten.';up.disabled=false;return}
+   try{const A=await claude.use('assets');if(!A){ms.style.color='#e5484d';ms.textContent=window.__FB?'Hochladen eigener Videos geht auf dieser Seite nicht.':'Hochladen geht nur mit einem Link mit „Bearbeiten“-Rechten.';up.disabled=false;return}
     const r=await A.upload(f);const ts=Date.now();await db.doc('clips/'+ts+'_'+Math.random().toString(36).slice(2,6)).set({u:id,n:nm().slice(0,16),aid:r.id,url:r.url,t,d:Math.round(dur),sz:f.size,ts});
     cmsg='✅ Dein Clip ist online!';ctab='my';cdraw()}catch(e){ms.style.color='#e5484d';ms.textContent='Hochladen fehlgeschlagen'+(e&&e.code?' ('+e.code+')':'')+'.';up.disabled=false}});
   c.append(fi,pv,ti,ms,up);cb.appendChild(c)}
