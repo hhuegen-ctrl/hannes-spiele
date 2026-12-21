@@ -352,7 +352,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='88';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='89';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&!m.gen&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
@@ -1729,38 +1729,50 @@ function lbSubscribe(){
 const DIRS=[[-1,-1],[-1,1],[1,-1],[1,1]];
 const inb=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
 const own=v=>v===1||v===3?0:v?1:-1;
+function capsFrom(b,i,p){
+  const v=b[i],k=v>2,r=i>>3,c=i&7,out=[];
+  for(const[dr,dc]of DIRS){
+    if(!k){
+      const r1=r+dr,c1=c+dc,r2=r+2*dr,c2=c+2*dc;
+      if(inb(r2,c2)){const m=b[r1*8+c1];if(m&&m!==9&&own(m)!==p&&!b[r2*8+c2])out.push({f:i,t:r2*8+c2,c:r1*8+c1})}}
+    else{
+      let rr=r+dr,cc=c+dc;
+      while(inb(rr,cc)&&!b[rr*8+cc]){rr+=dr;cc+=dc}
+      if(inb(rr,cc)&&b[rr*8+cc]!==9&&own(b[rr*8+cc])!==p){let r2=rr+dr,c2=cc+dc;
+        while(inb(r2,c2)&&!b[r2*8+c2]){out.push({f:i,t:r2*8+c2,c:rr*8+cc});r2+=dr;c2+=dc}}}}
+  return out}
+function contOK(b,a,p){const b2=b.slice();b2[a.t]=b2[a.f];b2[a.f]=0;b2[a.c]=9;return capsFrom(b2,a.t,p).length>0}
 function gen(s){
   const p=s.turn,caps=[],steps=[],fw=p===0?-1:1;
   for(let i=0;i<64;i++){
     if(s.ch>=0&&i!==s.ch)continue;
-    const v=s.b[i];if(!v||own(v)!==p)continue;
+    const v=s.b[i];if(!v||v===9||own(v)!==p)continue;
     const k=v>2,r=i>>3,c=i&7;
-    for(const[dr,dc]of DIRS){
-      if(!k){
-        const r1=r+dr,c1=c+dc,r2=r+2*dr,c2=c+2*dc;
-        if(inb(r2,c2)){const m=s.b[r1*8+c1];if(m&&own(m)!==p&&!s.b[r2*8+c2])caps.push({f:i,t:r2*8+c2,c:r1*8+c1})}
-        if(dr===fw&&inb(r1,c1)&&!s.b[r1*8+c1])steps.push({f:i,t:r1*8+c1,c:-1})}
-      else{
-        let rr=r+dr,cc=c+dc;
-        while(inb(rr,cc)&&!s.b[rr*8+cc]){steps.push({f:i,t:rr*8+cc,c:-1});rr+=dr;cc+=dc}
-        if(inb(rr,cc)&&own(s.b[rr*8+cc])!==p){let r2=rr+dr,c2=cc+dc;
-          while(inb(r2,c2)&&!s.b[r2*8+c2]){caps.push({f:i,t:r2*8+c2,c:rr*8+cc});r2+=dr;c2+=dc}}}}}
+    let cs=capsFrom(s.b,i,p);
+    if(k&&cs.length){const keep=[];const gr={};cs.forEach(a=>{(gr[a.c]=gr[a.c]||[]).push(a)});
+      for(const key in gr){const L=gr[key],ok=L.filter(a=>contOK(s.b,a,p));(ok.length?ok:L).forEach(a=>keep.push(a))}cs=keep}
+    cs.forEach(a=>caps.push(a));
+    if(!caps.length&&s.ch<0){
+      for(const[dr,dc]of DIRS){
+        if(!k){const r1=r+dr,c1=c+dc;if(dr===fw&&inb(r1,c1)&&!s.b[r1*8+c1])steps.push({f:i,t:r1*8+c1,c:-1})}
+        else{let rr=r+dr,cc=c+dc;while(inb(rr,cc)&&!s.b[rr*8+cc]){steps.push({f:i,t:rr*8+cc,c:-1});rr+=dr;cc+=dc}}}}}
   return caps.length?caps:(s.ch>=0?[]:steps)}
 function apply(s0,a){
   const s=clone(s0),p=s.turn,v=s.b[a.f];
-  s.b[a.f]=0;s.b[a.t]=v;let promo=false;
-  if(a.c>=0)s.b[a.c]=0;
-  const r=a.t>>3;
-  if(v<3&&((p===0&&r===0)||(p===1&&r===7))){s.b[a.t]=p===0?3:4;promo=true}
+  s.b[a.f]=0;s.b[a.t]=v;
+  if(a.c>=0)s.b[a.c]=9;
   s.last=a.t;
   if(a.c>=0||v<3)s.q=0;else s.q=(s.q||0)+1;
-  if(a.c>=0&&!promo){s.ch=a.t;if(gen(s).length)return s}
+  if(a.c>=0){s.ch=a.t;if(gen(s).length)return s}
+  for(let i=0;i<64;i++)if(s.b[i]===9)s.b[i]=0;
+  const r=a.t>>3;
+  if(v<3&&((p===0&&r===0)||(p===1&&r===7)))s.b[a.t]=p===0?3:4;
   s.ch=-1;s.turn=1-p;
   if(gen(s).length===0){s.st='done';s.win=p}
   else if(s.q>=80){s.st='done';s.win='d'}
   return s}
 const E={moves:gen,apply,ev(s,me){let v=0;
-  for(let i=0;i<64;i++){const x=s.b[i];if(!x)continue;const o=own(x),sg=o===me?1:-1,r=i>>3,c=i&7;
+  for(let i=0;i<64;i++){const x=s.b[i];if(!x||x===9)continue;const o=own(x),sg=o===me?1:-1,r=i>>3,c=i&7;
     const adv=o===0?7-r:r;v+=sg*(x>2?320:100+adv*4)+(c>1&&c<6?sg*2:0)}
   return v}};
 let sel=null;
@@ -1768,7 +1780,7 @@ const SKB=(window.SK&&window.SK.board)||'';const BPAL={'':{c:['#1e5fd9','#0e2f6e
 const CFG={key:'dame',title:'Dame',
   seatNames:['Weiß','Schwarz'],seatColors:['#9aa1ab','#2b2f36'],
   menu:{side:['Ich beginne','Computer beginnt']},
-  rules:'<b class="h">Ziel</b>Schlage alle Steine des Gegners oder nimm ihm alle Zugmöglichkeiten. Weiß beginnt.<b class="h">Ziehen</b>Normale Steine ziehen ein Feld schräg vorwärts. Erreicht ein Stein die letzte Reihe, wird er zur Dame. Eine Dame zieht beliebig weit schräg, vor und zurück.<b class="h">Schlagen</b>Du springst über einen gegnerischen Stein auf das freie Feld dahinter, auch rückwärts. Steine, die schlagen können, müssen schlagen (Schlagzwang). Kann derselbe Stein weiterschlagen, musst du weiterspringen. Eine Dame darf über weite Strecken springen.<b class="h">Vereinfacht</b>Geschlagene Steine verschwinden sofort. Nach 80 Zügen ohne Schlag oder Steinzug ist es unentschieden.',
+  rules:'<b class="h">Ziel</b>Schlage alle Steine des Gegners oder nimm ihm alle Zugmöglichkeiten. Weiß beginnt.<b class="h">Ziehen</b>Normale Steine ziehen ein Feld schräg vorwärts. Erreicht ein Stein die letzte Reihe und der Zug endet dort, wird er zur Dame. Eine Dame zieht beliebig weit schräg, vor und zurück.<b class="h">Schlagen</b>Du springst über einen gegnerischen Stein auf das freie Feld dahinter, auch rückwärts. Steine, die schlagen können, müssen schlagen (Schlagzwang). Du darfst aber frei wählen, welchen Schlag du machst. Kann derselbe Stein weiterschlagen, musst du weiterspringen. Geschlagene Steine bleiben bis zum Ende des Zuges liegen (rot gestrichelt), du darfst nicht zweimal über denselben Stein springen und nicht darüber hinweg ziehen. Eine Dame springt über weite Strecken und muss ein Feld wählen, von dem aus sie weiterschlagen kann, wenn es eines gibt. Ein Stein, der beim Schlagen die letzte Reihe erreicht und weiterschlagen kann, muss weiterschlagen und bleibt ein normaler Stein.<b class="h">Unentschieden</b>Nach 80 Zügen ohne Schlag oder Steinzug ist es unentschieden.',
   fresh(){const b=Array(64).fill(0);
     for(let r=0;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2){if(r<3)b[r*8+c]=2;else if(r>4)b[r*8+c]=1}
     return{turn:0,b,ch:-1,q:0,last:-1}},
@@ -1792,10 +1804,11 @@ const CFG={key:'dame',title:'Dame',
       h+=`<rect data-i="${i}" x="${x}" y="${y}" width="50" height="50" fill="${dark?(S.last===i?BPP.d[1]:BPP.d[0]):BPP.d[2]}"/>`;
       if(to.has(i))h+=`<circle cx="${x+25}" cy="${y+25}" r="9" fill="#2e9e5b" style="pointer-events:none"/>`;
       const v=S.b[i];
-      if(v){const w=own(v)===0,king=v>2;
+      if(v===9)h+=`<circle cx="${x+25}" cy="${y+25}" r="19" fill="#999" opacity=".35" stroke="#c33" stroke-width="2" stroke-dasharray="4 3" style="pointer-events:none"/>`;
+      else if(v){const w=own(v)===0,king=v>2;
         h+=`<circle cx="${x+25}" cy="${y+25}" r="19" fill="${w?'#f4f0e8':'#2b2f36'}" stroke="${sel===i?'#f6c90e':from.has(i)?'#2e9e5b':w?'#7a7468':'#000'}" stroke-width="${sel===i||from.has(i)?4:2}" style="pointer-events:none"/>`;
         if(king)h+=`<text x="${x+25}" y="${y+33}" text-anchor="middle" font-size="22" fill="${w?'#8a6d00':'#f6c90e'}" style="pointer-events:none">♛</text>`}}
-    const cnt=p=>S.b.filter(x=>x&&own(x)===p).length;
+    const cnt=p=>S.b.filter(x=>x&&x!==9&&own(x)===p).length;
     $('gm').innerHTML=`<div class="card" style="padding:8px"><svg id="bd" viewBox="0 0 400 400">${h}</svg></div><div class="card" style="font-size:.9rem">${[0,1].map(p=>nameOf(p)+': '+cnt(p)+' Steine').join('<br>')}</div>`;
     $('bd').onclick=e=>{
       const g=e.target.closest('[data-i]');if(!g||!canAct())return;const i=+g.dataset.i,l=gen(S);
@@ -8588,7 +8601,7 @@ function gen(S){const b=S.b,w=S.t==='w',out=[],own=c=>c!=='.'&&isW(c)===w,P=w?'P
 function ap(S,m){const a=S.b.split(''),c=a[m.f],w=S.t==='w',l=c.toLowerCase();let ep=-1,cas=S.cas;
   if(l==='p'&&m.t===S.ep&&a[m.t]==='.'&&X(m.f)!==X(m.t))a[m.t+(w?8:-8)]='.';
   if(l==='k'&&Math.abs(X(m.t)-X(m.f))===2){const r=Y(m.f);if(X(m.t)===6){a[ID(5,r)]=a[ID(7,r)];a[ID(7,r)]='.'}else{a[ID(3,r)]=a[ID(0,r)];a[ID(0,r)]='.'}}
-  a[m.t]=m.pr?(w?'Q':'q'):c;a[m.f]='.';
+  const pc=m.pr===true?'q':m.pr;a[m.t]=m.pr?(w?pc.toUpperCase():pc):c;a[m.f]='.';
   if(l==='p'&&Math.abs(m.t-m.f)===16)ep=(m.f+m.t)/2;
   for(const[s,r]of[[4,'kq'],[60,'KQ'],[0,'q'],[7,'k'],[56,'Q'],[63,'K']])if(m.f===s||m.t===s)for(const ch of r)cas=cas.replace(ch,'');
   return{b:a.join(''),t:w?'b':'w',cas,ep}}
@@ -8616,11 +8629,26 @@ function hintText(){const m=hintM,c=G.b[m.f].toLowerCase(),cap=G.b[m.t]!=='.'||(
 let NZ=0,helperOn=false,hintM=null,db=null,mode=null,my=null,G=null,sel=null,tg=[],pick='w',lv='mittel',pl={},bt=null,id=null;
 try{id=localStorage.getItem('ch_id')}catch(e){}
 if(!id){id=Math.random().toString(36).slice(2);try{localStorage.setItem('ch_id',id)}catch(e){}}
-const fresh=()=>({st:'play',gid:Date.now(),ew:(pl.w||{}).elo??100,eb:(pl.b||{}).elo??100,b:'rnbqkbnr'+'pppppppp'+'.'.repeat(32)+'PPPPPPPP'+'RNBQKBNR',t:'w',cas:'KQkq',ep:-1,last:null,msg:''});
+const RK=(b,t,c,e)=>b+t+c+e;
+function dead(b){const a=[];for(let i=0;i<64;i++){const c=b[i];if(c!=='.'&&c.toLowerCase()!=='k')a.push([c.toLowerCase(),i])}
+  if(!a.length)return true;if(a.length===1)return a[0][0]==='n'||a[0][0]==='b';
+  if(a.length===2&&a.every(x=>x[0]==='b')){const q=a.map(x=>(X(x[1])+Y(x[1]))%2);return q[0]===q[1]}return false}
+const fresh=()=>({st:'play',gid:Date.now(),ew:(pl.w||{}).elo??100,eb:(pl.b||{}).elo??100,b:'rnbqkbnr'+'pppppppp'+'.'.repeat(32)+'PPPPPPPP'+'RNBQKBNR',t:'w',cas:'KQkq',ep:-1,last:null,msg:'',hm:0,rp:[RK('rnbqkbnr'+'pppppppp'+'.'.repeat(32)+'PPPPPPPP'+'RNBQKBNR','w','KQkq',-1)]});
 function put(N){G=N;sel=null;tg=[];helperOn=false;hintM=null;if(mode==='online')db.doc('chess/state').set(G).catch(()=>say('Speichern nicht möglich.'));render();botTick()}
-function commit(m){const N=ap(G,m);N.st='play';N.gid=G.gid;N.ew=G.ew;N.eb=G.eb;N.last=[m.f,m.t];const L=legal(N),c=inChk(N);
-  if(!L.length){N.st='done';N.win=c?(N.t==='w'?'b':'w'):'d';N.msg=c?(N.t==='w'?'Schwarz':'Weiß')+' gewinnt durch Schachmatt! 🏆':'Patt: unentschieden.'}else N.msg=c?'Schach!':'';
+function commit(m){const N=ap(G,m);N.st='play';N.gid=G.gid;N.ew=G.ew;N.eb=G.eb;N.last=[m.f,m.t];
+  const capt=G.b[m.t]!=='.'||(G.b[m.f].toLowerCase()==='p'&&X(m.f)!==X(m.t)),irr=capt||G.b[m.f].toLowerCase()==='p';
+  N.hm=irr?0:(G.hm||0)+1;const key=RK(N.b,N.t,N.cas,N.ep);N.rp=irr?[key]:(G.rp||[]).concat(key);
+  const L=legal(N),c=inChk(N);
+  if(!L.length){N.st='done';N.win=c?(N.t==='w'?'b':'w'):'d';N.msg=c?(N.t==='w'?'Schwarz':'Weiß')+' gewinnt durch Schachmatt! 🏆':'Patt: unentschieden.'}
+  else if(dead(N.b)){N.st='done';N.win='d';N.msg='Unentschieden: zu wenig Material für ein Schachmatt.'}
+  else if(N.rp.filter(x=>x===key).length>=3){N.st='done';N.win='d';N.msg='Unentschieden: dieselbe Stellung zum dritten Mal.'}
+  else if(N.hm>=100){N.st='done';N.win='d';N.msg='Unentschieden: 50 Züge ohne Bauernzug oder Schlag.'}
+  else N.msg=c?'Schach!':'';
   put(N)}
+function promoAsk(m){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:50';
+  const bx=document.createElement('div');bx.style.cssText='background:var(--card);color:var(--fg);padding:16px;border-radius:16px;text-align:center';bx.innerHTML='<b>Umwandlung: Welche Figur?</b><div style="margin-top:10px;display:flex;gap:8px;justify-content:center"></div>';
+  [['q','Dame'],['r','Turm'],['b','Läufer'],['n','Springer']].forEach(([k,n])=>{const b=document.createElement('button');b.className='m';b.textContent=n;b.onclick=()=>{o.remove();commit(Object.assign({},m,{pr:k}))};bx.lastChild.appendChild(b)});
+  o.appendChild(bx);document.body.appendChild(o)}
 function botTick(){if(bt||mode!=='bot'||!G||G.st!=='play'||G.t===my)return;
   bt=setTimeout(()=>{bt=null;if(mode!=='bot'||!G||G.st!=='play'||G.t===my)return;const m=bestMove(G,(NZ&&Math.random()<NZ)?'leicht':lv);if(m)commit(m)},500)}
 function render(){
@@ -8649,7 +8677,7 @@ function draw(){const fl=my==='b',lm=G.last||[],kp=G.b.indexOf(G.t==='w'?'K':'k'
     if(tg.includes(i))h+=c==='.'?`<circle cx="${x*50+25}" cy="${y*50+25}" r="7" fill="#0006" style="pointer-events:none"/>`:`<circle cx="${x*50+25}" cy="${y*50+25}" r="22" fill="none" stroke="#0008" stroke-width="4" style="pointer-events:none"/>`}
   $('bd').innerHTML=h}
 $('bd').onclick=e=>{const g=e.target.closest('[data-i]');if(!g||!G||G.st!=='play'||G.t!==my)return;const i=+g.dataset.i,c=G.b[i];
-  if(sel!==null&&tg.includes(i)){const m=legal(G).find(x=>x.f===sel&&x.t===i);if(m){commit(m);return}}
+  if(sel!==null&&tg.includes(i)){const m=legal(G).find(x=>x.f===sel&&x.t===i);if(m){if(m.pr)promoAsk(m);else commit(m);return}}
   if(c!=='.'&&isW(c)===(my==='w')){sel=i;tg=legal(G).filter(x=>x.f===i).map(x=>x.t)}else{sel=null;tg=[]}render()};
 $('pw').onclick=()=>{pick='w';$('pw').classList.remove('off');$('pb').classList.add('off')};
 $('pb').onclick=()=>{pick='b';$('pb').classList.remove('off');$('pw').classList.add('off')};
@@ -8761,7 +8789,7 @@ render();
 function lbSubscribe(){
   db.collection('cplayers').onSnapshot(s=>{pl={};s.docs.forEach(d=>{if(d.data().id)pl[d.id]=d.data()});render()});
   db.doc('chess/state').onSnapshot(s=>{if(mode!=='online')return;G=s.exists&&s.data().b?s.data():null;sel=null;tg=[];render()})}
-<@@/script><style>#rb{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;width:44px;height:44px;border-radius:50%;background:var(--fg);color:var(--bg);font-weight:800;font-size:1.2rem;box-shadow:0 2px 10px rgba(0,0,0,.35);border:0;font:inherit;font-weight:800}#rm{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);padding:16px;overflow:auto}#rm[hidden]{display:none}#rm .bx{max-width:360px;margin:50px auto;background:var(--card);color:var(--fg);border-radius:16px;padding:16px;font-size:.95rem;line-height:1.45}#rm p{color:var(--fg);margin:6px 0}</style><button id="rb" aria-label="Regeln">?</button><div id="rm" hidden><div class="bx"><b style="font-size:1.1rem">♟️ Schach – Regeln</b><p>Weiß beginnt. Tippe eine Figur an und dann das Zielfeld.</p><p>Bauer: zieht vorwärts, schlägt schräg. Turm: gerade Linien. Läufer: diagonal. Springer: L-Sprung, darf springen. Dame: gerade und diagonal. König: ein Feld in jede Richtung.</p><p>Besonderes: Rochade, en passant und Umwandlung des Bauern in eine Dame am Brettende.</p><p>Ziel: den gegnerischen König schachmatt setzen. Wenn niemand mehr ziehen kann und kein Schach besteht, ist es Patt (unentschieden).</p><p>Elo: Du startest bei 100. Der Computer hat 100 (leicht), 500 (mittel) und 1000 (schwer).</p><p>💡 Der Helfer zeigt dir einmal den besten Zug und muss danach neu aktiviert werden.</p><button id="rc" style="width:100%;margin-top:12px;padding:11px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700">Schließen</button></div></div><script>document.getElementById("rb").onclick=()=>{document.getElementById("rm").hidden=false};document.getElementById("rc").onclick=()=>{document.getElementById("rm").hidden=true}<@@/script></body></html>
+<@@/script><style>#rb{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;width:44px;height:44px;border-radius:50%;background:var(--fg);color:var(--bg);font-weight:800;font-size:1.2rem;box-shadow:0 2px 10px rgba(0,0,0,.35);border:0;font:inherit;font-weight:800}#rm{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);padding:16px;overflow:auto}#rm[hidden]{display:none}#rm .bx{max-width:360px;margin:50px auto;background:var(--card);color:var(--fg);border-radius:16px;padding:16px;font-size:.95rem;line-height:1.45}#rm p{color:var(--fg);margin:6px 0}</style><button id="rb" aria-label="Regeln">?</button><div id="rm" hidden><div class="bx"><b style="font-size:1.1rem">♟️ Schach – Regeln</b><p>Weiß beginnt. Tippe eine Figur an und dann das Zielfeld.</p><p>Bauer: zieht vorwärts, schlägt schräg. Turm: gerade Linien. Läufer: diagonal. Springer: L-Sprung, darf springen. Dame: gerade und diagonal. König: ein Feld in jede Richtung.</p><p>Besonderes: Rochade (nur wenn König und Turm noch nie gezogen haben, die Felder dazwischen frei sind und der König nicht im Schach steht oder über ein bedrohtes Feld zieht), en passant und Umwandlung des Bauern am Brettende (du wählst Dame, Turm, Läufer oder Springer).</p><p>Ziel: den gegnerischen König schachmatt setzen. Wenn niemand mehr ziehen kann und kein Schach besteht, ist es Patt (unentschieden). Unentschieden ist es auch, wenn dieselbe Stellung zum dritten Mal vorkommt, 50 Züge lang kein Bauer gezogen und nichts geschlagen wurde oder niemand mehr matt setzen kann (zum Beispiel König gegen König).</p><p>Elo: Du startest bei 100. Der Computer hat 100 (leicht), 500 (mittel) und 1000 (schwer).</p><p>💡 Der Helfer zeigt dir einmal den besten Zug und muss danach neu aktiviert werden.</p><button id="rc" style="width:100%;margin-top:12px;padding:11px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700">Schließen</button></div></div><script>document.getElementById("rb").onclick=()=>{document.getElementById("rm").hidden=false};document.getElementById("rc").onclick=()=>{document.getElementById("rm").hidden=true}<@@/script></body></html>
 </script>
 <script type="text/plain" id="gs_tipp"><!DOCTYPE html>
 <html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Tipp-Rennen</title>
