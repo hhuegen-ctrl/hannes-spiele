@@ -200,7 +200,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='76';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='77';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
@@ -2518,11 +2518,30 @@ svg{width:100%;height:auto;display:block;touch-action:manipulation}
 <script>/*FAN*/
 (function(){if(window.__fan)return;const st=document.createElement('style');st.textContent='.fanbox{position:relative!important;display:block!important;overflow:visible}.fanc{position:absolute!important;margin:0!important;bottom:8px!important;left:50%!important;transform-origin:50% 190%!important;transform:translateX(calc(var(--fx,0px) - 50%)) translateY(var(--fy,0px)) rotate(var(--fr,0deg))!important;transition:transform .18s,box-shadow .18s!important;box-shadow:0 3px 9px #0007;z-index:var(--fz,1)!important}.fanc:hover,.fanc.on,.fanc.up,.fanc.hold{transform:translateX(calc(var(--fx,0px) - 50%)) translateY(calc(var(--fy,0px) - 18px)) rotate(0deg)!important;z-index:60!important}.fanc:disabled{opacity:.45}';document.head.appendChild(st);
 function fan(el,o){o=o||{};const k=[...el.children];const n=k.length;if(!n)return;el.classList.add('fanbox');el._fo=o;
- k.forEach(c=>{c.classList.remove('fanc')});const f=k[0].firstElementChild&&getComputedStyle(k[0]).display==='inline'?k[0].firstElementChild:k[0];const r=f.getBoundingClientRect();const cw=Math.max(30,r.width||54),ch=Math.max(40,r.height||78);
+ const f=k[0].firstElementChild&&getComputedStyle(k[0]).display==='inline'?k[0].firstElementChild:k[0];const cw=Math.max(30,f.offsetWidth||54),ch=Math.max(40,f.offsetHeight||78);
  const W=el.clientWidth||el.parentElement.clientWidth||320;const mid=(n-1)/2;const gap=o.gap!=null?o.gap:cw*.55;
  const maxA=o.flat?4:Math.min(o.maxA||26,n*4.2),arc=o.flat?0:Math.min(18,n*2.2);const lat=ch*1.4*Math.sin(maxA*Math.PI/180);const step=n<2?0:Math.min(o.flat?cw+6:cw*1.04,Math.max(12,(W-cw-2*lat-10)/(n-1)));
  el.style.height=(ch+(o.flat?30:78))+'px';el.style.marginBottom=(o.flat?'6px':'34px');
  k.forEach((c,i)=>{const d=i-mid,u=mid?d/mid:0;c.classList.add('fanc');c.style.setProperty('--fx',(d*step)+'px');c.style.setProperty('--fy',(u*u*arc)+'px');c.style.setProperty('--fr',(u*maxA)+'deg');c.style.setProperty('--fz',String(i+1))})}
+
+const mk=n=>n.nodeType===1?(n.id||n.getAttribute('data-c')||''):'';
+function atr(a,b){const fb=a.classList.contains('fanbox'),fc=a.classList.contains('fanc'),keep=(fb||fc)?{h:a.style.height,m:a.style.marginBottom,p:['--fx','--fy','--fr','--fz'].map(q=>[q,a.style.getPropertyValue(q)])}:null;
+ for(const t of [...a.attributes])if(!b.hasAttribute(t.name))a.removeAttribute(t.name);
+ for(const t of [...b.attributes])if(a.getAttribute(t.name)!==t.value)a.setAttribute(t.name,t.value);
+ if(keep){if(fb)a.classList.add('fanbox');if(fc)a.classList.add('fanc');if(fb){a.style.height=keep.h;a.style.marginBottom=keep.m}keep.p.forEach(([q,v])=>{if(v)a.style.setProperty(q,v)})}
+ if(b.onclick)a.onclick=b.onclick}
+function pt(a,b){const doc=a.ownerDocument,old=[...a.childNodes],pool=new Map(),unk=[];
+ old.forEach(n=>{const k=mk(n);if(k){if(!pool.has(k))pool.set(k,[]);pool.get(k).push(n)}else unk.push(n)});
+ const res=[],used=new Set();
+ [...b.childNodes].forEach(nb=>{const k=mk(nb);let na=null;
+  if(k){const q=pool.get(k);if(q&&q.length)na=q.shift()}
+  else{const ix=unk.findIndex(n=>n.nodeType===nb.nodeType&&(n.nodeType!==1||(n.tagName===nb.tagName&&!mk(n))));if(ix>=0){na=unk[ix];unk.splice(ix,1)}}
+  if(na){used.add(na);if(na.nodeType===1&&nb.nodeType===1){atr(na,nb);pt(na,nb)}else if(na.nodeValue!==nb.nodeValue)na.nodeValue=nb.nodeValue}
+  else{na=nb.ownerDocument===doc?nb:doc.importNode(nb,true);used.add(na)}
+  res.push(na)});
+ old.forEach(n=>{if(!used.has(n)&&n.parentNode===a)a.removeChild(n)});
+ res.forEach((n,i)=>{if(a.childNodes[i]!==n)a.insertBefore(n,a.childNodes[i]||null)})}
+window.__morph=(el,x,svg)=>{let b;if(typeof x==='string'){if(svg)b=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+x+'</svg>','image/svg+xml').documentElement;else{b=document.createElement(el.tagName);b.innerHTML=x}}else b=x;pt(el,b)};
 window.__fan=fan;addEventListener('resize',()=>document.querySelectorAll('.fanbox').forEach(e=>fan(e,e._fo)))})();
 <@@/script>
 <script>
@@ -2870,9 +2889,9 @@ const CFG={key:'uno',title:'Uno',fill:true,
     if(mt){
       if(wishFor)ctl=unoPart+`<span style="font-weight:700">Welche Farbe?</span> `+COLS.map(u=>`<button class="b" data-w="${u}" style="background:${CC[u]};min-width:56px">${CN[u]}</button>`).join('')+`<button class="m off" id="cw">Abbrechen</button>`;
       else ctl=unoPart+(S.dc?'<button class="m off" id="pas">Karte behalten und passen</button><span class="lab" style="margin:0">Die gezogene Karte passt, du darfst sie legen.</span>':'<button class="m" id="drw">Karte ziehen</button>')}
-    $('gm').innerHTML=`<div class="card"><div style="display:grid;grid-template-columns:70px 1fr 70px;align-items:center;justify-items:center;gap:4px 0"><div style="grid-column:1/4">${seat(pos.top,'top')}</div><div>${seat(pos.left,'left')}</div><div style="display:flex;gap:14px;align-items:center;margin:6px 0">${back(S.deck.length)}${pile}</div><div>${seat(pos.right,'right')}</div></div>
+    window.__morph($('gm'),`<div class="card"><div style="display:grid;grid-template-columns:70px 1fr 70px;align-items:center;justify-items:center;gap:4px 0"><div style="grid-column:1/4">${seat(pos.top,'top')}</div><div>${seat(pos.left,'left')}</div><div style="display:flex;gap:14px;align-items:center;margin:6px 0">${back(S.deck.length)}${pile}</div><div>${seat(pos.right,'right')}</div></div>
       <div style="text-align:center;font-weight:700">Aktuelle Farbe: <span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${CC[S.col]};vertical-align:middle"></span> ${CN[S.col]} · Richtung ${S.dir>0?'↻':'↺'}</div></div>
-      ${my!==null?`<div class="card"><div class="lab" style="margin:0 0 6px">Deine Karten (${mine.length})</div><div class="fanrow" style="margin:10px 0 4px">${hand}</div><div class="row">${ctl}</div></div>`:''}`;
+      ${my!==null?`<div class="card"><div class="lab" style="margin:0 0 6px">Deine Karten (${mine.length})</div><div class="fanrow" style="margin:10px 0 4px">${hand}</div><div class="row">${ctl}</div></div>`:''}`);
     document.querySelectorAll('#gm .fanrow').forEach(e=>window.__fan(e));
     try{const pd=S.disc.length,pr=window.__unoPrev,tg=$('pile');if(pr&&pr.gid===S.gid&&pd>pr.d&&S.last>=0&&tg&&!document.hidden){const tr=tg.getBoundingClientRect(),pt=$('ptop');let fr=null;
       if(S.last===my&&window.__unoFrom)fr=window.__unoFrom;else{const se=$('seat'+S.last);if(se){const r=se.getBoundingClientRect();fr={left:r.left+r.width/2-15,top:r.top+r.height/2-21,width:30,height:42}}}
@@ -7309,11 +7328,30 @@ input[type=range]{width:100%}
 <script>/*FAN*/
 (function(){if(window.__fan)return;const st=document.createElement('style');st.textContent='.fanbox{position:relative!important;display:block!important;overflow:visible}.fanc{position:absolute!important;margin:0!important;bottom:8px!important;left:50%!important;transform-origin:50% 190%!important;transform:translateX(calc(var(--fx,0px) - 50%)) translateY(var(--fy,0px)) rotate(var(--fr,0deg))!important;transition:transform .18s,box-shadow .18s!important;box-shadow:0 3px 9px #0007;z-index:var(--fz,1)!important}.fanc:hover,.fanc.on,.fanc.up,.fanc.hold{transform:translateX(calc(var(--fx,0px) - 50%)) translateY(calc(var(--fy,0px) - 18px)) rotate(0deg)!important;z-index:60!important}.fanc:disabled{opacity:.45}';document.head.appendChild(st);
 function fan(el,o){o=o||{};const k=[...el.children];const n=k.length;if(!n)return;el.classList.add('fanbox');el._fo=o;
- k.forEach(c=>{c.classList.remove('fanc')});const f=k[0].firstElementChild&&getComputedStyle(k[0]).display==='inline'?k[0].firstElementChild:k[0];const r=f.getBoundingClientRect();const cw=Math.max(30,r.width||54),ch=Math.max(40,r.height||78);
+ const f=k[0].firstElementChild&&getComputedStyle(k[0]).display==='inline'?k[0].firstElementChild:k[0];const cw=Math.max(30,f.offsetWidth||54),ch=Math.max(40,f.offsetHeight||78);
  const W=el.clientWidth||el.parentElement.clientWidth||320;const mid=(n-1)/2;const gap=o.gap!=null?o.gap:cw*.55;
  const maxA=o.flat?4:Math.min(o.maxA||26,n*4.2),arc=o.flat?0:Math.min(18,n*2.2);const lat=ch*1.4*Math.sin(maxA*Math.PI/180);const step=n<2?0:Math.min(o.flat?cw+6:cw*1.04,Math.max(12,(W-cw-2*lat-10)/(n-1)));
  el.style.height=(ch+(o.flat?30:78))+'px';el.style.marginBottom=(o.flat?'6px':'34px');
  k.forEach((c,i)=>{const d=i-mid,u=mid?d/mid:0;c.classList.add('fanc');c.style.setProperty('--fx',(d*step)+'px');c.style.setProperty('--fy',(u*u*arc)+'px');c.style.setProperty('--fr',(u*maxA)+'deg');c.style.setProperty('--fz',String(i+1))})}
+
+const mk=n=>n.nodeType===1?(n.id||n.getAttribute('data-c')||''):'';
+function atr(a,b){const fb=a.classList.contains('fanbox'),fc=a.classList.contains('fanc'),keep=(fb||fc)?{h:a.style.height,m:a.style.marginBottom,p:['--fx','--fy','--fr','--fz'].map(q=>[q,a.style.getPropertyValue(q)])}:null;
+ for(const t of [...a.attributes])if(!b.hasAttribute(t.name))a.removeAttribute(t.name);
+ for(const t of [...b.attributes])if(a.getAttribute(t.name)!==t.value)a.setAttribute(t.name,t.value);
+ if(keep){if(fb)a.classList.add('fanbox');if(fc)a.classList.add('fanc');if(fb){a.style.height=keep.h;a.style.marginBottom=keep.m}keep.p.forEach(([q,v])=>{if(v)a.style.setProperty(q,v)})}
+ if(b.onclick)a.onclick=b.onclick}
+function pt(a,b){const doc=a.ownerDocument,old=[...a.childNodes],pool=new Map(),unk=[];
+ old.forEach(n=>{const k=mk(n);if(k){if(!pool.has(k))pool.set(k,[]);pool.get(k).push(n)}else unk.push(n)});
+ const res=[],used=new Set();
+ [...b.childNodes].forEach(nb=>{const k=mk(nb);let na=null;
+  if(k){const q=pool.get(k);if(q&&q.length)na=q.shift()}
+  else{const ix=unk.findIndex(n=>n.nodeType===nb.nodeType&&(n.nodeType!==1||(n.tagName===nb.tagName&&!mk(n))));if(ix>=0){na=unk[ix];unk.splice(ix,1)}}
+  if(na){used.add(na);if(na.nodeType===1&&nb.nodeType===1){atr(na,nb);pt(na,nb)}else if(na.nodeValue!==nb.nodeValue)na.nodeValue=nb.nodeValue}
+  else{na=nb.ownerDocument===doc?nb:doc.importNode(nb,true);used.add(na)}
+  res.push(na)});
+ old.forEach(n=>{if(!used.has(n)&&n.parentNode===a)a.removeChild(n)});
+ res.forEach((n,i)=>{if(a.childNodes[i]!==n)a.insertBefore(n,a.childNodes[i]||null)})}
+window.__morph=(el,x,svg)=>{let b;if(typeof x==='string'){if(svg)b=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+x+'</svg>','image/svg+xml').documentElement;else{b=document.createElement(el.tagName);b.innerHTML=x}}else b=x;pt(el,b)};
 window.__fan=fan;addEventListener('resize',()=>document.querySelectorAll('.fanbox').forEach(e=>fan(e,e._fo)))})();
 <@@/script>
 <script>
@@ -7514,11 +7552,30 @@ svg{width:100%;height:auto;display:block}
 <script>/*FAN*/
 (function(){if(window.__fan)return;const st=document.createElement('style');st.textContent='.fanbox{position:relative!important;display:block!important;overflow:visible}.fanc{position:absolute!important;margin:0!important;bottom:8px!important;left:50%!important;transform-origin:50% 190%!important;transform:translateX(calc(var(--fx,0px) - 50%)) translateY(var(--fy,0px)) rotate(var(--fr,0deg))!important;transition:transform .18s,box-shadow .18s!important;box-shadow:0 3px 9px #0007;z-index:var(--fz,1)!important}.fanc:hover,.fanc.on,.fanc.up,.fanc.hold{transform:translateX(calc(var(--fx,0px) - 50%)) translateY(calc(var(--fy,0px) - 18px)) rotate(0deg)!important;z-index:60!important}.fanc:disabled{opacity:.45}';document.head.appendChild(st);
 function fan(el,o){o=o||{};const k=[...el.children];const n=k.length;if(!n)return;el.classList.add('fanbox');el._fo=o;
- k.forEach(c=>{c.classList.remove('fanc')});const f=k[0].firstElementChild&&getComputedStyle(k[0]).display==='inline'?k[0].firstElementChild:k[0];const r=f.getBoundingClientRect();const cw=Math.max(30,r.width||54),ch=Math.max(40,r.height||78);
+ const f=k[0].firstElementChild&&getComputedStyle(k[0]).display==='inline'?k[0].firstElementChild:k[0];const cw=Math.max(30,f.offsetWidth||54),ch=Math.max(40,f.offsetHeight||78);
  const W=el.clientWidth||el.parentElement.clientWidth||320;const mid=(n-1)/2;const gap=o.gap!=null?o.gap:cw*.55;
  const maxA=o.flat?4:Math.min(o.maxA||26,n*4.2),arc=o.flat?0:Math.min(18,n*2.2);const lat=ch*1.4*Math.sin(maxA*Math.PI/180);const step=n<2?0:Math.min(o.flat?cw+6:cw*1.04,Math.max(12,(W-cw-2*lat-10)/(n-1)));
  el.style.height=(ch+(o.flat?30:78))+'px';el.style.marginBottom=(o.flat?'6px':'34px');
  k.forEach((c,i)=>{const d=i-mid,u=mid?d/mid:0;c.classList.add('fanc');c.style.setProperty('--fx',(d*step)+'px');c.style.setProperty('--fy',(u*u*arc)+'px');c.style.setProperty('--fr',(u*maxA)+'deg');c.style.setProperty('--fz',String(i+1))})}
+
+const mk=n=>n.nodeType===1?(n.id||n.getAttribute('data-c')||''):'';
+function atr(a,b){const fb=a.classList.contains('fanbox'),fc=a.classList.contains('fanc'),keep=(fb||fc)?{h:a.style.height,m:a.style.marginBottom,p:['--fx','--fy','--fr','--fz'].map(q=>[q,a.style.getPropertyValue(q)])}:null;
+ for(const t of [...a.attributes])if(!b.hasAttribute(t.name))a.removeAttribute(t.name);
+ for(const t of [...b.attributes])if(a.getAttribute(t.name)!==t.value)a.setAttribute(t.name,t.value);
+ if(keep){if(fb)a.classList.add('fanbox');if(fc)a.classList.add('fanc');if(fb){a.style.height=keep.h;a.style.marginBottom=keep.m}keep.p.forEach(([q,v])=>{if(v)a.style.setProperty(q,v)})}
+ if(b.onclick)a.onclick=b.onclick}
+function pt(a,b){const doc=a.ownerDocument,old=[...a.childNodes],pool=new Map(),unk=[];
+ old.forEach(n=>{const k=mk(n);if(k){if(!pool.has(k))pool.set(k,[]);pool.get(k).push(n)}else unk.push(n)});
+ const res=[],used=new Set();
+ [...b.childNodes].forEach(nb=>{const k=mk(nb);let na=null;
+  if(k){const q=pool.get(k);if(q&&q.length)na=q.shift()}
+  else{const ix=unk.findIndex(n=>n.nodeType===nb.nodeType&&(n.nodeType!==1||(n.tagName===nb.tagName&&!mk(n))));if(ix>=0){na=unk[ix];unk.splice(ix,1)}}
+  if(na){used.add(na);if(na.nodeType===1&&nb.nodeType===1){atr(na,nb);pt(na,nb)}else if(na.nodeValue!==nb.nodeValue)na.nodeValue=nb.nodeValue}
+  else{na=nb.ownerDocument===doc?nb:doc.importNode(nb,true);used.add(na)}
+  res.push(na)});
+ old.forEach(n=>{if(!used.has(n)&&n.parentNode===a)a.removeChild(n)});
+ res.forEach((n,i)=>{if(a.childNodes[i]!==n)a.insertBefore(n,a.childNodes[i]||null)})}
+window.__morph=(el,x,svg)=>{let b;if(typeof x==='string'){if(svg)b=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+x+'</svg>','image/svg+xml').documentElement;else{b=document.createElement(el.tagName);b.innerHTML=x}}else b=x;pt(el,b)};
 window.__fan=fan;addEventListener('resize',()=>document.querySelectorAll('.fanbox').forEach(e=>fan(e,e._fo)))})();
 <@@/script>
 <script>
@@ -7672,7 +7729,7 @@ function render(){
   if(P.pc)for(let s=0;s<4;s++)for(let i=0;i<4;i++){const[x,y]=xy(s,i),on=hi.some(v=>v[0]===s&&v[1]===i),fs=(first&&first[0]===s&&first[1]===i)||(stage&&stage.s===s&&stage.i===i)||(stage&&stage.t&&stage.t[0]===s&&stage.t[1]===i),m=s===mc,hz=hint&&((hint.m.s===s&&hint.m.i===i)||(hint.m.t&&hint.m.t[0]===s&&hint.m.t[1]===i));
     h+=`<circle data-s="${s}" data-i="${i}" cx="${x}" cy="${y}" r="${m?10.5:8}" fill="${COL[s]}" stroke="${hz?'#f5c518':on||fs?'var(--fg)':m?'#fff':'none'}" stroke-width="${hz||on||fs?4:2.5}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" pointer-events="none">${m?i+1:''}</text>`}
   if(S.st==='play'||S.st==='done'){const l=S.last;h+=`<rect x="178" y="170" width="44" height="60" rx="6" fill="var(--card)" stroke="${l?COL[S.lastBy]:'var(--ring)'}" stroke-width="3"/><text x="200" y="208" text-anchor="middle" font-size="20" font-weight="800" fill="${l&&red(l)?'#d62839':'var(--fg)'}">${l?(l==='X'?'🃏':rk(l)+l.slice(-1)):''}</text>`}
-  $('bd').innerHTML=h;
+  window.__morph($('bd'),h,true);
   const st=$('st');
   if(S.st==='lobby')st.textContent='Warte auf Spieler … ('+n+'/4 dabei)';
   else if(S.st==='done')st.textContent=S.log;
@@ -7687,23 +7744,23 @@ function render(){
   const mine=S.st==='play'&&seat!==null;$('me').hidden=!mine;
   if(!myTurn()){helperOn=false;hint=null}
   $('hp').disabled=!myTurn()||helperOn||!!seven||S.phase==='swap';$('hp').textContent=helperOn?'💡 Tipp aktiv':'💡 Helfer aktivieren';$('hint').textContent=hint?hintText(hint):(helperOn&&myTurn()?'💡 Keine Karte spielbar: abwerfen.':'');
-  const hd=$('hand'),mo=$('modes');hd.textContent='';hd.classList.remove('fanbox');hd.style.height='';mo.textContent='';
+  const hdR=$('hand'),moR=$('modes'),hd=document.createElement('div'),mo=document.createElement('div');
 try{const T=$('tbl');if(T){if(S.st!=='play'||!S.hands){T.hidden=true}else{T.hidden=false;const st0=seat===null?-1:seat,sl=[1,2,3].map(k=>((st0+k)%4+4)%4).filter(i=>i!==seat),mini=(l,t,r)=>`<span style="position:absolute;left:${l}px;top:${t}px;width:26px;height:36px;border-radius:5px;border:2px solid #fff;background:repeating-linear-gradient(45deg,#7c2d12,#7c2d12 4px,#9a3412 4px,#9a3412 8px);box-shadow:0 1px 3px #0008;transform:rotate(${r}deg)"></span>`;
       const blk=i=>{const n=S.hands[i].length,sh=Math.min(n,10),stp=sh>1?Math.min(11,70/(sh-1)):0,w=26+stp*(sh-1);let f='';for(let k=0;k<sh;k++){const u=sh>1?k/(sh-1)-.5:0;f+=mini(k*stp,Math.abs(u)*5,u*20)}const on=S.turn===i;return`<div id="cs${i}" style="display:inline-flex;flex-direction:column;align-items:center;gap:3px"><span style="padding:1px 8px;border-radius:10px;font-size:.72rem;font-weight:800;border:2px solid var(--ring);${on?'background:#f5c51866;box-shadow:0 0 8px #f5c518':''}">${NM[i]||'?'}</span><span style="position:relative;display:block;width:${w}px;height:42px">${f}</span><span style="font-size:.78rem;font-weight:800">🂠 ${n}</span></div>`};
-      T.innerHTML='<div style="display:flex;justify-content:space-around;align-items:flex-start;gap:6px">'+sl.map(blk).join('')+'</div>'+(S.last?'<div id="clast" style="display:flex;justify-content:center;margin-top:6px"><span id="cltop" class="c'+(red(S.last)?' r':'')+'" style="--cc:'+(CC[rk(S.last)]||'#888')+';position:relative;pointer-events:none">'+cardIn(S.last)+'</span></div>':'');
+      window.__morph(T,'<div style="display:flex;justify-content:space-around;align-items:flex-start;gap:6px">'+sl.map(blk).join('')+'</div>'+(S.last?'<div id="clast" style="display:flex;justify-content:center;margin-top:6px"><span id="cltop" class="c'+(red(S.last)?' r':'')+'" style="--cc:'+(CC[rk(S.last)]||'#888')+';position:relative;pointer-events:none">'+cardIn(S.last)+'</span></div>':''));
       const pr=window.__catPrev,key=S.round+'|'+(S.log||'')+'|'+S.last;if(pr&&pr.key!==key&&S.last&&S.lastBy!=null&&pr.last!==S.last||pr&&pr.key!==key&&S.last&&S.lastBy!=null&&pr.by!==S.lastBy){const tg=$('cltop'),src=S.lastBy===seat?$('hand'):$('cs'+S.lastBy);if(tg&&src){const tr=tg.getBoundingClientRect(),r=src.getBoundingClientRect(),dx=r.left+r.width/2-(tr.left+tr.width/2),dy=r.top+r.height/2-(tr.top+tr.height/2);tg.style.opacity='1';try{tg.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.55) rotate('+(Math.random()*50-25)+'deg)',opacity:.3,offset:0},{transform:'translate('+dx*.3+'px,'+dy*.3+'px) scale(1.2) rotate(8deg)',opacity:1,offset:.6},{transform:'translate(0,0) scale(1) rotate(0)',opacity:1,offset:1}],{duration:430,easing:'cubic-bezier(.25,.8,.3,1)'})}catch(e){}}}
       window.__catPrev={key,last:S.last,by:S.lastBy}}}}catch(e){}
   if(mine){const sw=S.phase==='swap';
     S.hands[seat].forEach(c=>{const b=document.createElement('button');b.className='c'+(red(c)?' r':'')+(hint&&hint.c===c?' hi':'')+((sw?gv===c:sel===c)?' on':'');b.style.setProperty('--cc',CC[rk(c)]||'#888');
       b.innerHTML=cardIn(c);
       b.disabled=sw?false:(!myTurn()||!!seven);b.onclick=()=>{if(sw)giveCard(c);else{sel=c;mode=null;first=null;stage=null;auto();render()}};hd.appendChild(b)});
-    window.__fan(hd);
     if(!sw&&myTurn()){const lay=()=>{const b=document.createElement('button');b.className='m';b.id='lay';b.textContent='Karte legen';b.disabled=!stage;b.onclick=layCard;mo.appendChild(b)};
       if(seven){const i=document.createElement('span');i.textContent=seven.left?'7: noch '+seven.left+' Schritt(e), tippe auf Figuren ':'7 fertig! ';mo.appendChild(i);
         const b=document.createElement('button');b.className='m';b.textContent='Zurück';b.onclick=()=>{seven=null;mode=null;stage=null;render()};mo.appendChild(b)}
       else if(!hasLegal()){const b=document.createElement('button');b.className='m';b.textContent='Keine Karte spielbar: abwerfen';b.onclick=pass;mo.appendChild(b)}
       else if(sel)modesOf(sel).forEach(m=>{const b=document.createElement('button');b.className='m';b.textContent=label(m);b.disabled=!cands(m).length;
         b.onclick=()=>{mode=m;first=null;stage=null;auto();render()};mo.appendChild(b)});if(sel&&(seven||hasLegal()))lay()}}
+  if(!hd.children.length){hdR.classList.remove('fanbox');hdR.style.height='';hdR.style.marginBottom=''}window.__morph(hdR,hd);window.__morph(moR,mo);window.__fan(hdR);
   const go=$('go');go.hidden=!((S.st==='lobby'&&seat!==null&&n===4)||S.st==='done');go.textContent=S.st==='done'?'Neues Spiel':'Spiel starten';
   $('go2').hidden=!(S.st==='lobby'&&seat!==null&&n<4);
   botTick();swapTick();if(S.st==='done'&&seat!==null&&S.gid)accRec(S.gid,S.win===seat%2?'w':'l');
