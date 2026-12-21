@@ -40,10 +40,155 @@ document.getElementById('qrb').onclick=()=>{if(document.getElementById('qrov'))r
 <p class="sub">Wähle ein Spiel und spiele mit deinen Freunden.</p>
 <div style="position:relative;margin:0 0 14px"><input id="q" type="search" autocomplete="off" placeholder="🔍 Spiel suchen …" style="width:100%;padding:14px 16px;border-radius:16px;border:0;background:var(--card);color:var(--fg);font:inherit;font-size:1rem;box-shadow:0 2px 10px rgba(0,0,0,.08)"></div>
 <div id="sk" style="background:var(--card);border-radius:20px;padding:14px;margin-bottom:14px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)"><div style="font-size:2.4rem">🔥</div><div><b id="skn" style="font-size:1.3rem">0 Tage</b><div id="skt" style="color:var(--mut);font-size:.85rem;margin-top:2px"></div></div></div>
-<a class="game" href="#" data-g="halle" data-k="funkenpiste rennen autobahn-wirbel rennen hügelrutsch rennen eisarena-drift rennen honigfabrik idle sternenschürfer idle muh-molkerei idle merge-garten idle zauberbrauerei idle farbfunken puzzle pärchenjagd puzzle blumenbeet puzzle lichtknoten puzzle schieberei puzzle ziegelbrecher arcade glühwurm arcade tischtennis-duell arcade pilzpfad plattformer laternenpfad labyrinth turmbau geschick maulwurfjagd geschick klangfolge geschick dreier-duell strategie minigolf geschick wortregen geschick wolkenspringer geschick flatterfisch geschick kopfrechen-blitz geschick kometenslalom geschick farbduell geschick spielhalle arcade minispiele">
-  <div class="ic" style="background:#c7d2fe">🕹️</div>
-  <div class="tx"><b>Spielhalle</b><p>30 Spiele für zwischendurch: Rennen, Idle, Puzzle, Arcade und mehr.</p></div>
-  <div class="go">Öffnen</div>
+<a class="game" href="#" data-g="renn" data-k="funkenpiste rennen">
+  <div class="ic" style="background:#fecaca">🏎️</div>
+  <div class="tx"><b>Funkenpiste</b><p>Rennen: Rundkurs mit 3 Runden, Boost-Sternen und Rekordzeit.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="autobahn" data-k="autobahn-wirbel rennen">
+  <div class="ic" style="background:#fecaca">🛣️</div>
+  <div class="tx"><b>Autobahn-Wirbel</b><p>Rennen: Weiche dem Verkehr auf vier Spuren aus.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="huegel" data-k="hügelrutsch rennen">
+  <div class="ic" style="background:#fecaca">⛰️</div>
+  <div class="tx"><b>Hügelrutsch</b><p>Rennen: Fahre mit dem Buggy über wellige Hügel.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="eisarena" data-k="eisarena-drift rennen">
+  <div class="ic" style="background:#fecaca">🧊</div>
+  <div class="tx"><b>Eisarena-Drift</b><p>Rennen: Rutsche mit dem Schlitten über das Eis und fahre durch die leuchtenden Tore.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="honig" data-k="honigfabrik idle">
+  <div class="ic" style="background:#fde68a">🍯</div>
+  <div class="tx"><b>Honigfabrik</b><p>Idle: Honig sammeln, Fabriken bauen, mit Königinnen neu starten.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="stern" data-k="sternenschürfer idle">
+  <div class="ic" style="background:#fde68a">🌠</div>
+  <div class="tx"><b>Sternenschürfer</b><p>Idle: Asteroiden antippen, Drohnen einsetzen, forschen.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="kuh" data-k="muh-molkerei idle">
+  <div class="ic" style="background:#fde68a">🐄</div>
+  <div class="tx"><b>Muh-Molkerei</b><p>Idle: Kuh-Farm: füttern, Milch verkaufen, Hof ausbauen.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="merge" data-k="merge-garten idle">
+  <div class="ic" style="background:#fde68a">🌱</div>
+  <div class="tx"><b>Merge-Garten</b><p>Idle: Pflanze Samen, ziehe gleiche Pflanzen zusammen und lass sie wachsen.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="brau" data-k="zauberbrauerei idle">
+  <div class="ic" style="background:#fde68a">🧪</div>
+  <div class="tx"><b>Zauberbrauerei</b><p>Idle: Sammle Kräuter, lass Kessel Tränke brauen und verkaufe sie an Dorfbewohner.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="farb" data-k="farbfunken puzzle">
+  <div class="ic" style="background:#c7d2fe">🎆</div>
+  <div class="tx"><b>Farbfunken</b><p>Puzzle: Gleichfarbige Gruppen wegtippen und das Ziel erreichen.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="paerchen" data-k="pärchenjagd puzzle">
+  <div class="ic" style="background:#c7d2fe">🃏</div>
+  <div class="tx"><b>Pärchenjagd</b><p>Puzzle: Decke zwei Karten auf und finde alle Pärchen mit möglichst wenigen Zügen.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="beet" data-k="blumenbeet puzzle">
+  <div class="ic" style="background:#c7d2fe">🌸</div>
+  <div class="tx"><b>Blumenbeet</b><p>Puzzle: Räume das Beet: Tippe ein Feld an.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="licht" data-k="lichtknoten puzzle">
+  <div class="ic" style="background:#c7d2fe">💡</div>
+  <div class="tx"><b>Lichtknoten</b><p>Puzzle: Schalte alle Lichter aus.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="schieb" data-k="schieberei puzzle">
+  <div class="ic" style="background:#c7d2fe">🧩</div>
+  <div class="tx"><b>Schieberei</b><p>Puzzle: Schiebe die Zahlenplättchen in die richtige Reihenfolge von 1 bis 15.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="ziegel" data-k="ziegelbrecher arcade">
+  <div class="ic" style="background:#ddd6fe">🧱</div>
+  <div class="tx"><b>Ziegelbrecher</b><p>Arcade: Lenke den Schläger mit Maus, Finger oder Pfeiltasten und zerstöre alle Ziegel.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="wurm" data-k="glühwurm arcade">
+  <div class="ic" style="background:#ddd6fe">🐛</div>
+  <div class="tx"><b>Glühwurm</b><p>Arcade: Steuere den leuchtenden Wurm, friss Glühbeeren und werde länger.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="pong" data-k="tischtennis-duell arcade">
+  <div class="ic" style="background:#ddd6fe">🏓</div>
+  <div class="tx"><b>Tischtennis-Duell</b><p>Arcade: Spiele gegen den Computer.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="pilz" data-k="pilzpfad plattformer">
+  <div class="ic" style="background:#bbf7d0">🍄</div>
+  <div class="tx"><b>Pilzpfad</b><p>Plattformer: Drei Level hüpfen, Pilze sammeln, Käfer überspringen.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="laterne" data-k="laternenpfad labyrinth">
+  <div class="ic" style="background:#e2e8f0">🏮</div>
+  <div class="tx"><b>Laternenpfad</b><p>Labyrinth: Dunkles Labyrinth, Schlüssel finden, Schatten meiden.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="turm" data-k="turmbau geschick">
+  <div class="ic" style="background:#fbcfe8">🏗️</div>
+  <div class="tx"><b>Turmbau</b><p>Geschick: Stapel Blöcke genau übereinander.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="maulwurf" data-k="maulwurfjagd geschick">
+  <div class="ic" style="background:#fbcfe8">🦔</div>
+  <div class="tx"><b>Maulwurfjagd</b><p>Geschick: Tippe die auftauchenden Maulwürfe an, bevor sie wieder verschwinden.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="klang" data-k="klavier geschick">
+  <div class="ic" style="background:#fbcfe8">🎹</div>
+  <div class="tx"><b>Klavier</b><p>Geschick: Spiele frei auf einer echten Klaviertastatur oder spiele die vorgespielte Melodie nach.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="dreier" data-k="dreier-duell strategie">
+  <div class="ic" style="background:#bae6fd">⭕</div>
+  <div class="tx"><b>Dreier-Duell</b><p>Strategie: Spiele gegen den Computer.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="golf" data-k="minigolf geschick">
+  <div class="ic" style="background:#fbcfe8">⛳</div>
+  <div class="tx"><b>Minigolf</b><p>Geschick: Ziehe vom Ball weg und lass los, um ihn zu schlagen.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="wort" data-k="wortregen geschick">
+  <div class="ic" style="background:#fbcfe8">⌨️</div>
+  <div class="tx"><b>Wortregen</b><p>Geschick: Wörter fallen vom Himmel.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="wolke" data-k="wolkenspringer geschick">
+  <div class="ic" style="background:#fbcfe8">☁️</div>
+  <div class="tx"><b>Wolkenspringer</b><p>Geschick: Der Frosch springt automatisch von Wolke zu Wolke immer höher.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="fisch" data-k="flatterfisch geschick">
+  <div class="ic" style="background:#fbcfe8">🐠</div>
+  <div class="tx"><b>Flatterfisch</b><p>Geschick: Tippe oder drücke Leertaste, damit der Fisch aufsteigt.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="rechnen" data-k="kopfrechen-blitz geschick">
+  <div class="ic" style="background:#fbcfe8">➕</div>
+  <div class="tx"><b>Kopfrechen-Blitz</b><p>Geschick: Löse so viele Rechenaufgaben wie möglich in 60 Sekunden.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="komet" data-k="kometenslalom geschick">
+  <div class="ic" style="background:#fbcfe8">☄️</div>
+  <div class="tx"><b>Kometenslalom</b><p>Geschick: Fliege mit dem Raumgleiter durch einen Kometenschauer.</p></div>
+  <div class="go">Spielen</div>
+</a>
+<a class="game" href="#" data-g="farbtipp" data-k="farbduell geschick">
+  <div class="ic" style="background:#fbcfe8">🎨</div>
+  <div class="tx"><b>Farbduell</b><p>Geschick: Tippe auf die Farbe, die das Wort BESCHREIBT, nicht auf die Farbe, in der es geschrieben ist! 45 Sekunden.</p></div>
+  <div class="go">Spielen</div>
 </a>
 <a class="game" href="#" data-g="casino" data-k="casino poker blackjack roulette slots spielautomat münzen glücksspiel würfel glücksrad">
   <div class="ic" style="background:#bbf7d0">🎰</div>
@@ -205,7 +350,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='81';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='82';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
@@ -239,6 +384,23 @@ if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addB
  const play=()=>{const n=dn();if(S.last===n)return;S.streak=S.last===n-1?(S.streak||0)+1:1;S.last=n;S.best=Math.max(S.best||0,S.streak);save();draw();if(window.__walGift)window.__walGift(S.streak)};
  document.querySelectorAll('a.game').forEach(a=>a.addEventListener('click',play));
  draw();setInterval(draw,60000)})();</script>
+<script>(()=>{const cards=[...document.querySelectorAll('a.game')];if(!cards.length)return;
+let F=[];try{F=JSON.parse(localStorage.getItem('fav_games')||'[]')}catch(e){}
+const sv=()=>{try{localStorage.setItem('fav_games',JSON.stringify(F))}catch(e){}};
+const el=a=>a.parentNode.classList&&a.parentNode.classList.contains('gw')?a.parentNode:a;
+cards.forEach((a,i)=>{a.dataset.i=i;a.style.position='relative';const b=document.createElement('button');b.className='fvb';b.type='button';b.title='Favorit';
+ b.style.cssText='position:absolute;top:8px;right:14px;border:0;background:transparent;font-size:22px;line-height:1;padding:4px;cursor:pointer;color:#f59e0b';
+ b.onclick=e=>{e.preventDefault();e.stopPropagation();const k=a.dataset.g,x=F.indexOf(k);if(x<0)F.push(k);else F.splice(x,1);sv();paint();order()};a.appendChild(b)});
+const mk=t=>{const d=document.createElement('div');d.style.cssText='font-weight:800;margin:4px 2px 10px;opacity:.75';d.textContent=t;return d};
+const h1=mk('⭐ Deine Favoriten'),h2=mk('Alle Spiele');
+cards[0].parentNode.insertBefore(h1,el(cards[0]));
+function paint(){cards.forEach(a=>{const b=a.querySelector('.fvb'),f=F.includes(a.dataset.g);b.textContent=f?'★':'☆';b.title=f?'Aus Favoriten entfernen':'Zu Favoriten hinzufügen'})}
+function order(){const fv=cards.filter(a=>F.includes(a.dataset.g)).sort((x,y)=>F.indexOf(x.dataset.g)-F.indexOf(y.dataset.g)),rest=cards.filter(a=>!F.includes(a.dataset.g)).sort((x,y)=>x.dataset.i-y.dataset.i);
+ const list=[h1,...fv.map(el),h2,...rest.map(el)];let prev=null;
+ const first=list.find(x=>x.parentNode);list.forEach((x,i)=>{if(i===0){return}const p=list[i-1];if(p.nextSibling!==x)p.after(x)});
+ const none=!fv.length||(document.getElementById('q')&&document.getElementById('q').value.trim());h1.style.display=h2.style.display=none?'none':''}
+paint();order();setTimeout(order,1500);setTimeout(order,4000);
+const q=document.getElementById('q');if(q)q.addEventListener('input',order)})();</script>
 <script>(()=>{const q=document.getElementById('q'),nf=document.getElementById('nf'),sk=document.getElementById('sk');
 const norm=t=>String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
 const extra={'Cat':'dog brettspiel karten team','Tipp-Rennen':'tippen schreiben tastatur rennen','Schach':'chess elo figuren'};
