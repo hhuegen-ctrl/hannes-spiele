@@ -357,7 +357,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='92';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='93';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&!m.gen&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
@@ -7908,7 +7908,7 @@ canvas{display:block;border-radius:10px;touch-action:none}
 .box h2{margin:0 0 6px}.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
 .chips button{padding:9px 13px;border-radius:999px;border:0;font:inherit;background:#334155;color:#e2e8f0;cursor:pointer}.chips button.on{background:#fbbf24;color:#222;font-weight:800}
 @media (max-aspect-ratio:11/10){#main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}#side{padding:6px!important;flex-direction:row;flex-wrap:wrap;max-height:46%}#stats{flex:1 1 100%;order:-2}#row{order:-1}#shop{grid-template-columns:repeat(4,1fr);flex:1 1 100%}.sb{font-size:.7rem;padding:3px;flex-direction:column;text-align:center;gap:1px}.sb img{width:32px;height:32px}.sb b{font-size:.75rem}#inf{flex:1 1 100%;min-height:0}#row{flex:1 1 100%}}
-</style></head><body>
+#stats{order:-3}#row{order:-2}#inf{order:-1}#shop{order:0}@media (max-aspect-ratio:11/10){#side{max-height:64%}}@media (min-aspect-ratio:11/10){#inf{max-height:38%;overflow:auto;flex:none}#side{overflow:hidden}#shop{flex:1 1 0;min-height:140px;overflow:auto;align-content:start}}</style></head><body>
 <div id="app">
 <div class="top"><span style="display:flex;align-items:center"><a href="#" onclick="parent.postMessage({gk:'eulen',t:'home'},'*');return false">🏠 Zurück</a><button id="hp" title="Spiel erklären">❓</button></span><b>🦉 Eulenwacht</b><span id="best" style="font-size:.85rem;opacity:.8"></span></div>
 <div id="main"><div id="cw"><canvas id="c" width="960" height="540"></canvas></div>
@@ -8308,11 +8308,11 @@ function ui(){if(!G)return;$('sl').textContent='❤️ '+G.lives;$('sc').textCon
  else inf.textContent='Wähle eine Eule und tippe auf eine freie Wiese. Tippe eine Eule an, um sie auf 3 Wegen zu verbessern. Neue Eulen schaltest du mit den Runden frei.'}
 $('go').onclick=()=>act({t:'start'});$('sp').onclick=()=>{if(ON.role==='guest')return;G.speed=G.speed%3+1;ui()};$('au').onclick=()=>{if(ON.role==='guest')return;G.auto=!G.auto;if(G.auto&&!G.run&&!G.over)G.wait=.3;ui()};
 function cellAt(ev){const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*CW,y=(ev.clientY-r.top)/r.height*CH;return[Math.floor(x/CS),Math.floor(y/CS),x,y]}
-cv.addEventListener('pointermove',ev=>{if(!G)return;const[c,r]=cellAt(ev);G.ghost=[c,r]});cv.addEventListener('pointerleave',()=>{if(G)G.ghost=null});
+cv.addEventListener('pointermove',ev=>{if(!G)return;const[c,r]=cellAt(ev);G.ghost=[c,r]});cv.addEventListener('pointerleave',ev=>{if(G&&ev.pointerType!=='touch')G.ghost=null});
 cv.addEventListener('pointerdown',ev=>{if(!G||G.over)return;const[c,r,x,y]=cellAt(ev),same=G.ghost&&G.ghost[0]===c&&G.ghost[1]===r;G.ghost=[c,r];
  const tw=G.tw.find(t=>t.c===c&&t.r===r);
  if(G.place){if(tw){G.sel=tw;G.selCell=[c,r];G.place=null;ui();return}
-  if(ev.pointerType==='touch'&&!same)return;
+  if(ev.pointerType==='touch'&&!same){G.ghost=[c,r];G.toast='Nochmal auf dieselbe Stelle tippen, um zu platzieren';G.toastT=2;return}
   const cost=money(TW[G.place].cost);if(c<0||r<0||c>=GW||r>=GH||blocked.has(c+','+r)||G.coins<cost)return;
   const k=G.place;act({t:'place',k,c,r});G.selCell=[c,r];const nt=G.tw.find(x=>x.c===c&&x.r===r);if(nt)G.sel=nt;if(G.coins<cost||ev.pointerType==='touch')G.place=null;ui();return}
  G.sel=tw||null;G.selCell=tw?[tw.c,tw.r]:null;ui()});
