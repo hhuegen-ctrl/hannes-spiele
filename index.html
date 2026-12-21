@@ -352,7 +352,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='90';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='91';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&!m.gen&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
@@ -7721,7 +7721,7 @@ canvas{display:block;border-radius:10px;touch-action:none}
 .bt.up{width:100%;margin-top:4px;padding:6px 8px;text-align:left;font-size:.8rem;background:#fbbf24}.bt.up small{font-weight:600;opacity:.75}.bt.s{background:#334155;color:#fff}.bt.r{background:#dc2626;color:#fff}.bt:disabled{opacity:.45}
 #row{display:flex;gap:6px}#row .bt{flex:1;padding:9px 4px}
 #ov{position:absolute;inset:0;z-index:20;background:#000c;display:none;align-items:center;justify-content:center;padding:14px;overflow:auto}
-.box{background:#14301f;border-radius:18px;padding:18px;max-width:440px;width:100%;line-height:1.45;text-align:center}
+.mrow{display:flex;gap:10px;margin-top:12px}.mcard{flex:1;border:2px solid #2f6b46;border-radius:14px;background:#1b3a29;color:#ecfdf5;padding:14px 8px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center}.mcard:hover{border-color:#fbbf24}.mcard span{font-size:2rem}.mcard i{font-size:.8rem;opacity:.75;font-style:normal}.box.wide{max-width:760px;max-height:94vh;overflow:auto}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin:8px 0}.gi{border:2px solid transparent;border-radius:10px;background:#1b3a29;color:#ecfdf5;font:inherit;font-size:.72rem;padding:3px;cursor:pointer;display:flex;flex-direction:column;align-items:center}.gi.on{border-color:#fbbf24}.gi img{width:56px;height:56px}.gtop{display:flex;gap:14px;align-items:center;text-align:left;flex-wrap:wrap;justify-content:center}.gl{text-align:center}.gcv{width:210px;height:210px;touch-action:none;cursor:grab;background:radial-gradient(#2f6b46,#10281a);border-radius:14px}.grow button{border:0;border-radius:8px;background:#334155;color:#fff;font-size:1.2rem;padding:4px 12px;margin:4px;cursor:pointer}.gr{flex:1;min-width:200px}.gs{font-size:.9rem;margin-top:5px}.gp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px;text-align:left}.gpc{background:#0e2216;border-radius:10px;padding:8px;font-size:.82rem}.gpc b{display:block;margin-bottom:3px;color:#fbbf24}.box{background:#14301f;border-radius:18px;padding:18px;max-width:440px;width:100%;line-height:1.45;text-align:center}
 .box h2{margin:0 0 6px}.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
 .chips button{padding:9px 13px;border-radius:999px;border:0;font:inherit;background:#334155;color:#e2e8f0;cursor:pointer}.chips button.on{background:#fbbf24;color:#222;font-weight:800}
 @media (max-aspect-ratio:11/10){#main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}#side{padding:6px!important;flex-direction:row;flex-wrap:wrap;max-height:46%}#stats{flex:1 1 100%;order:-2}#row{order:-1}#shop{grid-template-columns:repeat(4,1fr);flex:1 1 100%}.sb{font-size:.7rem;padding:3px;flex-direction:column;text-align:center;gap:1px}.sb img{width:32px;height:32px}.sb b{font-size:.75rem}#inf{flex:1 1 100%;min-height:0}#row{flex:1 1 100%}}
@@ -8068,9 +8068,37 @@ function endScreen(win){const o=$('ov'),b=$('ovb');o.style.display='flex';const 
  if(ON.role==='host'||ON.role==='guest'){b.innerHTML=(win?`<h2>🏆 Gewonnen!</h2><p>Ihr habt alle ${RN} Runden geschafft!</p>`:`<h2>💔 Das Nest wurde überrannt</h2><p>Ihr habt Runde ${G.round} erreicht.</p>`)+(ON.role==='host'?`<button class="bt" id="e3">Zurück zur Lobby</button>`:`<p>Warte auf den Host …</p>`);if($('e3'))$('e3').onclick=()=>db.doc('game/state').set({st:'lobby'}).catch(()=>{});return}
  b.innerHTML=win?`<h2>🏆 Gewonnen!</h2><p>Das Nest ist gerettet! Du hast alle ${RN} Runden geschafft.</p><button class="bt" id="e1">Weiterspielen (endlos)</button> <button class="bt s" id="e2">Neues Spiel</button>`:`<h2>💔 Das Nest wurde überrannt</h2><p>Du hast Runde ${G.round} erreicht. Rekord auf ${key.replace('|',' / ')}: Runde ${best[key]||0}.</p><button class="bt" id="e2">Nochmal versuchen</button>`;
  if($('e1'))$('e1').onclick=()=>{G.over=0;G.endless=true;o.style.display='none';ui()};$('e2').onclick=()=>menu()}
-function menu(){const o=$('ov'),b=$('ovb');o.style.display='flex';
- b.innerHTML=`<h2>🦉 Eulenwacht</h2><p>Schleime wollen ins Eulennest. Stelle Eulen auf, verbessere sie auf 3 Wegen und schalte im Spiel neue Eulen frei!</p><div id="cfg"></div><button class="bt" id="m3" style="width:100%">Allein spielen</button><button class="bt s" id="m6" style="width:100%;margin-top:8px">👥 Zu zweit online (Lobby)</button><div id="m7" style="color:#fca5a5;min-height:1.3em;margin-top:6px;font-size:.9rem"></div>`;
- cfgBuild($('cfg'));$('m3').onclick=()=>{window.__started=1;ON.role='solo';newGame()};$('m6').onclick=()=>startOnline()}
+/* Startseite: Modus -> (Galerie) -> Karte/Einstellungen */
+let GALY=0;
+function menu(){const o=$('ov'),b=$('ovb');o.style.display='flex';b.classList.remove('wide');
+ b.innerHTML=`<h2>🦉 Eulenwacht</h2><p>Schleime wollen ins Eulennest. Stelle Eulen auf, verbessere sie auf 3 Wegen und schalte im Spiel neue Eulen frei!</p><div class="mrow"><button class="mcard" id="m3"><span>🧍</span><b>Allein</b><i>Du gegen die Schleime</i></button><button class="mcard" id="m6"><span>👥</span><b>Zu zweit</b><i>Online mit Lobby-Code</i></button></div><button class="bt s" id="mg" style="width:100%;margin-top:10px">🦉 Eulen-Galerie ansehen (${KEYS.length} Eulen)</button><div id="m7" style="color:#fca5a5;min-height:1.3em;margin-top:6px;font-size:.9rem"></div>`;
+ $('m3').onclick=()=>setup();$('m6').onclick=()=>startOnline();$('mg').onclick=()=>gallery(null)}
+function setup(){const o=$('ov'),b=$('ovb');o.style.display='flex';b.classList.remove('wide');
+ b.innerHTML=`<h2>🧍 Allein spielen</h2><p style="margin:0">Wähle Karte, Schwierigkeit und Runden.</p><div id="cfg"></div><button class="bt" id="s1" style="width:100%">▶ Spiel starten</button><button class="bt s" id="s2" style="width:100%;margin-top:8px">← Zurück</button>`;
+ cfgBuild($('cfg'));$('s1').onclick=()=>{window.__started=1;ON.role='solo';newGame()};$('s2').onclick=()=>menu()}
+function gallery(k){const o=$('ov'),b=$('ovb');o.style.display='flex';b.classList.add('wide');
+ b.innerHTML=`<h2>🦉 Eulen-Galerie</h2><div class="gal" id="gl"></div><div id="gd"></div><button class="bt s" id="gb" style="width:100%;margin-top:10px">← Zurück</button>`;
+ const gl=$('gl');KEYS.forEach(q=>{const x=document.createElement('button');x.className='gi'+(q===k?' on':'');const im=new Image();im.src=thumb(q);const sp=document.createElement('span');sp.textContent=TW[q].n.replace('-Eule','');x.append(im,sp);x.onclick=()=>gallery(q);gl.appendChild(x)});
+ $('gb').onclick=()=>menu();
+ const d=$('gd');if(!k){d.innerHTML='<p style="opacity:.8">Tippe eine Eule an, um sie genau anzusehen.</p>';return}
+ const T=TW[k],t={k,u:[0,0,0],c:0,r:0,x:0,y:0,o:0,m:'first',spent:T.cost};let S;try{S=stats(t)}catch(e){S=null}
+ let st='';try{st=S?(xstat(t,S)||''):''}catch(e){}
+ if(!st&&S)st='Reichweite '+S.r+(S.d?' · Schaden '+S.d:'')+(S.cd?' · alle '+S.cd.toFixed(2)+' s':'');
+ const cv=document.createElement('canvas');cv.width=cv.height=OWLN;cv.className='gcv';let ang=GALY,drag=null;
+ const paint=()=>{const c=cv.getContext('2d');c.clearRect(0,0,OWLN,OWLN);const i=((Math.round(ang)%16)+16)%16;c.drawImage(owlSpr(k,i),0,0)};paint();
+ const rot=v=>{ang+=v;GALY=ang;paint()};
+ cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag==null)return;const dx=e.clientX-drag;if(Math.abs(dx)>14){rot(dx>0?1:-1);drag=e.clientX}};cv.onpointerup=()=>{drag=null};
+ const sp=document.createElement('div');sp.className='gtop';
+ const left=document.createElement('div');left.className='gl';const bl=document.createElement('button'),br=document.createElement('button');bl.textContent='⟲';br.textContent='⟳';bl.onclick=()=>rot(-1);br.onclick=()=>rot(1);
+ const rr=document.createElement('div');rr.className='grow';rr.append(bl,br);
+ let auto=setInterval(()=>{if(!document.body.contains(cv)){clearInterval(auto);return}if(drag==null)rot(.25)},120);
+ left.append(cv,rr);
+ const info=document.createElement('div');info.className='gr';
+ info.innerHTML='<h3 style="margin:0">'+T.n+'</h3><div style="opacity:.85;margin:4px 0">'+T.tx+'</div><div class="gs">🪶 Kosten <b>'+T.cost+'</b> · '+(T.ul>1?'🔓 ab Runde <b>'+T.ul+'</b>':'✅ von Anfang an')+'</div><div class="gs">'+st+'</div>';
+ sp.append(left,info);d.textContent='';d.appendChild(sp);
+ const ps=document.createElement('div');ps.className='gp';
+ (T.p||[]).forEach(p=>{const c=document.createElement('div');c.className='gpc';const h=document.createElement('b');h.textContent=p[0];c.appendChild(h);p[1].forEach((u,j)=>{const l=document.createElement('div');l.textContent=(j+1)+'. '+u[0]+' · 🪶'+u[1];c.appendChild(l)});ps.appendChild(c)});
+ d.appendChild(ps);if(innerWidth<700)setTimeout(()=>d.scrollIntoView({block:"start"}),30)}
 function xstat(t,S){const k=t.k;
  if(k==='ranke')return S.nt+' Ranke(n) · fesselt '+S.rt.toFixed(1)+' s · Schaden '+S.d+' · Reichweite '+S.r;
  if(k==='mine')return 'Bis '+S.mx+' Minen · Schaden '+S.d+' · Radius '+S.rad;
