@@ -285,13 +285,15 @@ const ADMIN_MAIL='hhuegen@icloud.com',DOM='@hannes-spiele.app';
 const V='10.12.2',B='https://www.gstatic.com/firebasejs/'+V+'/';
 const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load '+u));document.head.appendChild(s)});
 let fs=null,auth=null,uid=null,adminOn=false,dn='',acc=false,ready=null;
+const defName=()=>{let d='';try{d=localStorage.getItem('hub_def')||''}catch(e){}if(!d){d='User'+(1000+Math.floor(Math.random()*90000));try{localStorage.setItem('hub_def',d)}catch(e){}}return d};window.__defName=defName;
+window.__fbSetName=n=>{dn=n;window.__FBNAME=n;try{if(auth&&auth.currentUser)auth.currentUser.updateProfile({displayName:n})}catch(e){}};
 const key=n=>String(n).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const init=()=>ready||(ready=(async()=>{
   await load(B+'firebase-app-compat.js');await load(B+'firebase-auth-compat.js');await load(B+'firebase-firestore-compat.js');
   firebase.initializeApp(CFG);auth=firebase.auth();fs=firebase.firestore();try{fs.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(e){}
   const u=await new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('auth timeout')),12000);const off=auth.onAuthStateChanged(x=>{clearTimeout(t);off();res(x)})});
   let cu=u;if(!cu){cu=(await auth.signInAnonymously()).user}
-  uid=cu.uid;adminOn=!!(cu.email&&cu.email===ADMIN_MAIL);acc=!!(cu.email&&!cu.isAnonymous);dn=adminOn?'Hannes':(cu.displayName||'');
+  uid=cu.uid;adminOn=!!(cu.email&&cu.email===ADMIN_MAIL);acc=!!(cu.email&&!cu.isAnonymous);dn=adminOn?'Hannes':(cu.displayName||'');if(!dn){try{dn=localStorage.getItem('hub_name')||''}catch(e){}}
   window.__FB=true;window.__FBADMIN=adminOn;window.__FBACC=acc;window.__FBNAME=dn;
   try{fs.doc('data/users/'+uid+'/warm').set({j:'{}',o:uid}).catch(()=>{})}catch(e){}
   if(adminOn){try{await fs.doc('names/hannes').set({j:JSON.stringify({id:uid,name:'Hannes'}),o:uid})}catch(e){}}
@@ -299,7 +301,7 @@ const init=()=>ready||(ready=(async()=>{
 let rb=null,rl=[];const rtt=ms=>{try{rl.push(ms);if(rl.length>5)rl.shift();if(!rb){rb=document.createElement('div');rb.id='fbrtt';rb.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:120;font:11px system-ui;padding:2px 8px;border-radius:10px;background:#0006;color:#fff;pointer-events:none;display:none';document.body.appendChild(rb)}
   const m=Math.round(rl.reduce((x,y)=>x+y,0)/rl.length);rb.textContent='⚡ Verbindung: '+Math.round(ms)+' ms (Ø '+m+')';rb.style.background=ms<400?'#16a34aaa':ms<1200?'#d97706aa':'#dc2626aa';rb.style.display=document.getElementById('gframe')?'block':'none';clearTimeout(rb._t);rb._t=setTimeout(()=>{rb.style.display='none'},6000)}catch(e){}};
 const enc=d=>({j:JSON.stringify(d),o:uid});
-let lgN=0,lgT=0;window.__log=(k,d,al)=>{try{if(!uid||!fs)return;const n=Date.now();if(n-lgT>6e4){lgT=n;lgN=0}if(++lgN>40)return;let nm='';try{nm=localStorage.getItem('hub_name')||''}catch(e){}fs.doc('flags/'+n+'_'+Math.random().toString(36).slice(2,6)).set(enc({lg:1,a:al?1:0,u:uid,n:(dn||nm||'Gast').slice(0,16),k:String(k).slice(0,40),d:String(d||'').slice(0,160),ts:n})).catch(()=>{})}catch(e){}};
+let lgN=0,lgT=0;window.__log=(k,d,al)=>{try{if(!uid||!fs)return;const n=Date.now();if(n-lgT>6e4){lgT=n;lgN=0}if(++lgN>40)return;let nm='';try{nm=localStorage.getItem('hub_name')||''}catch(e){}fs.doc('flags/'+n+'_'+Math.random().toString(36).slice(2,6)).set(enc({lg:1,a:al?1:0,u:uid,n:(dn||nm||defName()).slice(0,16),k:String(k).slice(0,40),d:String(d||'').slice(0,160),ts:n})).catch(()=>{})}catch(e){}};
 const den=(op,p)=>e=>{try{if(e&&e.code==='permission-denied'&&!/^flags\//.test(p))window.__log('Verbotener Zugriff',op+' auf '+p+' (abgelehnt)',1)}catch(x){}throw e};
 const dec=s=>{if(!s.exists)return undefined;const r=s.data();try{return JSON.parse(r.j)}catch(e){return undefined}};
 const snap=s=>({exists:s.exists,id:s.id,data:()=>dec(s)});
@@ -312,14 +314,14 @@ const doc=p=>{const r=()=>fs.doc(p);return{
 const coll=p=>({onSnapshot:(cb,er)=>fs.collection(p).onSnapshot(s=>cb({docs:s.docs.map(x=>({id:x.id,data:()=>dec(x)})).filter(x=>x.data()!==undefined),empty:s.empty,size:s.size}),e=>{try{den('Lesen',p)(e)}catch(x){}if(er)er(e)}),
  get:async()=>{const s=await fs.collection(p).get();return{docs:s.docs.map(x=>({id:x.id,data:()=>dec(x)}))}}});
 const db={doc,collection:coll};
-const user={me:async()=>({id:uid,name:dn}),id:async()=>uid,isOwner:async()=>adminOn,canEdit:async()=>adminOn,can:async()=>true};
+const user={me:async()=>({id:uid,name:dn||defName(),gen:!dn}),id:async()=>uid,isOwner:async()=>adminOn,canEdit:async()=>adminOn,can:async()=>true};
 window.claude={use:async k=>{if(k!=='db'&&k!=='user')return null;try{await init()}catch(e){console.warn('Firebase nicht verfügbar',e);return null}return k==='db'?db:user}};
 const mailFor=k=>k==='hannes'?ADMIN_MAIL:k+DOM;
 /* Konto: erstellen (aus anonymer Sitzung, Daten bleiben) oder anmelden (neues Gerät) */
 window.__fbAccount=async(mode,name,pw)=>{await init();name=String(name||'').trim().slice(0,16);const k=key(name);
   if(!k)throw new Error('Bitte einen Namen eingeben.');
   if(String(pw||'').length<6)throw new Error('Das Passwort braucht mindestens 6 Zeichen.');
-  if(mode==='login'){try{await auth.signInWithEmailAndPassword(mailFor(k),pw)}catch(e){window.__log('Anmeldung fehlgeschlagen','Name „'+name+'“'+(k==='hannes'?' (Admin-Konto!)':''),k==='hannes'?1:0);throw new Error('Name oder Passwort stimmt nicht.')}window.__log('Anmeldung','hat sich auf einem Gerät angemeldet');return true}
+  if(mode==='login'){try{await auth.signInWithEmailAndPassword(mailFor(k),pw)}catch(e){const cd=e&&e.code||'';if(cd==='auth/network-request-failed')throw new Error('Keine Verbindung. Bitte nochmal versuchen.');if(cd==='auth/too-many-requests')throw new Error('Zu viele Versuche. Bitte kurz warten und nochmal probieren.');window.__log('Anmeldung fehlgeschlagen','Name „'+name+'“'+(k==='hannes'?' (Admin-Konto!)':''),k==='hannes'?1:0);throw new Error('Name oder Passwort stimmt nicht.')}window.__log('Anmeldung','hat sich auf einem Gerät angemeldet');return true}
   if(k==='hannes'){window.__log('Admin-Name versucht','will Konto „Hannes“ erstellen',1);throw new Error('Dieser Name ist vergeben.')}
   if(acc)throw new Error('Du bist schon angemeldet.');
   const r=fs.doc('names/'+k),s=await r.get();if(s.exists){const d=dec(s);if(d&&d.id&&d.id!==uid)throw new Error('Dieser Name ist schon vergeben.')}
@@ -336,7 +338,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
   const w=document.createElement('div');w.style.cssText='background:var(--card,#fff);color:var(--fg,#111);border-radius:16px;padding:16px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:8px;font-family:inherit';
   const t=document.createElement('b');t.style.fontSize='1.1rem';
   const cl=document.createElement('button');cl.textContent='Schließen';cl.style.cssText='padding:9px;border:0;border-radius:10px;background:#8883;color:inherit;font:inherit';cl.onclick=()=>o.remove();
-  if(acc){t.textContent=(adminOn?'👑 ':'👤 ')+dn;const p=document.createElement('div');p.style.cssText='font-size:.9rem;opacity:.8';p.textContent=adminOn?'Du bist als Admin angemeldet. Hub Version '+(window.HUB_VERSION||'?')+'.':'Dein Konto ist gespeichert. Auf einem anderen Gerät meldest du dich mit Namen und Passwort an.';
+  if(acc){t.textContent=(adminOn?'👑 ':'👤 ')+dn;const p=document.createElement('div');p.style.cssText='font-size:.9rem;opacity:.8';p.textContent=adminOn?'Du bist als Admin angemeldet. Hub Version '+(window.HUB_VERSION||'?')+'. Auf PC und Handy gleichzeitig anmelden geht: dort einfach mit Name und Passwort anmelden.':'Dein Konto ist gespeichert. Auf jedem anderen Gerät (PC, Handy, Tablet) meldest du dich mit Namen und Passwort an, gleichzeitig ist möglich.';
    const lo=document.createElement('button');lo.textContent='Abmelden';lo.style.cssText='padding:11px;border:0;border-radius:10px;background:#e5484d;color:#fff;font:inherit;font-weight:700';lo.onclick=()=>{if(confirm('Wirklich abmelden? Auf diesem Gerät bist du dann wieder anonym.'))window.__fbLogout()};
    w.append(t,p,lo,cl)}
   else{t.textContent='Konto';const p=document.createElement('div');p.style.cssText='font-size:.85rem;opacity:.8';p.textContent='Mit einem Konto behältst du Name, Münzen und Stände auf jedem Gerät. Neu: Name aussuchen und Passwort festlegen. Schon ein Konto: unten anmelden.';
@@ -350,19 +352,19 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='85';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='86';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
- try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
+ try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&!m.gen&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
  try{db=await claude.use('db')}catch(e){}
- const show=()=>{g('who').textContent='👤 '+(pn||ln||'Gast')};show();
- g('who').onclick=()=>{if(pn)return;const p=g('np');p.style.display=p.style.display==='none'?'flex':'none';g('ni').value=ln};
+ const dfn=()=>window.__defName?window.__defName():'Gast';const show=()=>{g('who').textContent='👤 '+(pn||ln||dfn())};show();
+ g('who').onclick=()=>{if(pn){const k=document.getElementById('fbadm');if(k)k.click();return}const p=g('np');p.style.display=p.style.display==='none'?'flex':'none';g('ni').value=ln};
  const key=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''),say=t=>{g('nmsg').textContent=t};
  g('ns').onclick=async()=>{const n=g('ni').value.trim().slice(0,16),k=key(n);if(!k){say('Bitte einen Namen eingeben.');return}
   if(db){try{const r=db.doc('names/'+k),s=await r.get();if(s.exists&&s.data().id&&s.data().id!==uid){say('Dieser Name ist schon vergeben.');return}
    const o=key(ln);if(o&&o!==k){try{const d=db.doc('names/'+o),ds=await d.get();if(ds.exists&&ds.data().id===uid)await d.set({})}catch(e){}}
    await r.set({id:uid,name:n})}catch(e){say('Name konnte nicht geprüft werden.');return}}
-  ln=n;try{localStorage.setItem('hub_name',ln)}catch(e){}show();
+  ln=n;try{localStorage.setItem('hub_name',ln)}catch(e){}show();try{window.__fbSetName&&window.__fbSetName(n);const HH=await window.HUBP;HH.name=n;window.__beat&&window.__beat()}catch(e){}
   if(db){g('np').style.display='none';say('')}else say('Gespeichert. Ob der Name frei ist, wird nur über den Link geprüft.')}})();</script>
 <script>(()=>{const T=[['auto','🌗 Standard'],['light','☀️ Hell'],['dark','🌙 Dunkel'],['ozean','🌊 Ozean'],['wald','🌲 Wald'],['sonne','🌅 Sonne'],['lila','🔮 Lila'],['rosa','🌸 Rosa']],g=x=>document.getElementById(x);let cur='auto';try{cur=localStorage.getItem('hub_theme')||'auto'}catch(e){}
  const PAID=['ozean','wald','sonne','lila','rosa'];window.__setTheme=t=>ap(t);const ap=t=>{cur=t;const r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);try{localStorage.setItem('hub_theme',t)}catch(e){}draw()};
@@ -424,7 +426,7 @@ p.innerHTML='<div id="pnm" style="font-size:1.2rem;font-weight:800"></div><div i
  +(own?'<div id="padm" style="margin-top:14px;padding-top:10px;border-top:2px solid rgba(128,128,128,.35)"><div style="display:flex;justify-content:space-between;align-items:center"><b>👑 Admin-Modus</b><button id="admsw" role="switch" style="position:relative;width:52px;height:28px;border-radius:14px;border:0;padding:0;transition:background .15s"><span id="admkn" style="position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s"></span></button></div><div id="admst" style="color:var(--mut);font-size:.85rem;margin:4px 0 8px"></div><div id="admbx"><button id="plbtn" style="padding:10px 14px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700;margin-bottom:8px">👥 Spieler</button><div id="pllist" style="display:none;margin-bottom:12px"></div><button id="lbbtn" style="padding:10px 14px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700;margin-bottom:8px">🏠 Lobbys &amp; aktive Spiele</button><div id="lblist" style="display:none;margin-bottom:12px"></div><button id="lgbtn" style="padding:10px 14px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700;margin-bottom:8px">📋 Aktivitäts-Log</button><div id="lglist" style="display:none;margin-bottom:12px"></div><button id="flbtn" style="padding:10px 14px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700;margin-bottom:8px">🚩 Gefilterte Sätze</button><div id="fllist" style="display:none;margin-bottom:12px"></div><button id="cpbtn" style="padding:10px 14px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700;margin-bottom:8px">🎬 Clips verwalten</button><div id="cplist" style="display:none;margin-bottom:12px"></div><b>Münzen vergeben</b><div id="coinbx" style="margin:6px 0 12px"></div><b>Vergebene Namen</b><div style="color:var(--mut);font-size:.85rem;margin:2px 0 8px">Mit „Löschen“ wird ein Name wieder frei.</div><div id="adl"></div></div></div>':'');
 g('nmsg').parentNode.insertBefore(p,g('nmsg').nextSibling);
 g('who').addEventListener('click',()=>{p.hidden=!p.hidden});
-function draw(){window.__onW&&window.__onW();g('pnm').textContent='👤 '+(H.name||'Gast');
+function draw(){window.__onW&&window.__onW();g('pnm').textContent='👤 '+(H.name||window.__defName());
  if(!db||!id){g('pco').textContent='Melde dich in Claude an, um Münzen und Statistiken zu sehen.';g('ptd').textContent='';return}
  g('pco').textContent='🪙 '+W.coins+' Münzen';const n=DN(),c=W.cd&&W.cd.d===n?W.cd:{b:0,h:0};g('ptd').textContent='Heute verdient: Computer '+c.b+'/3 · Spieler '+c.h+'/3'}
 draw();
@@ -439,7 +441,7 @@ GM.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.
   rows.forEach(([a,v])=>{const r=document.createElement('div');r.style.cssText='display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(128,128,128,.25)';const x=document.createElement('span');x.textContent=a;const y=document.createElement('b');y.textContent=v;r.append(x,y);box.appendChild(r)});sb.appendChild(box)};gl.appendChild(b)});
 if(db&&id){
  let first=Date.now();try{const m=await db.doc('members/'+id).get();if(m.exists&&m.data().first)first=m.data().first}catch(e){}
- window.__beat=()=>{const f=document.getElementById('gframe');db.doc('members/'+id).set({name:H.name||'Gast',seen:Date.now(),first,g:f?f.dataset.k:null,ic:(window.__eq&&window.__eq().icon)||''}).catch(()=>{})};
+ window.__beat=()=>{const f=document.getElementById('gframe');db.doc('members/'+id).set({name:H.name||window.__defName(),seen:Date.now(),first,g:f?f.dataset.k:null,ic:(window.__eq&&window.__eq().icon)||''}).catch(()=>{})};
  __beat();setInterval(__beat,20000);new MutationObserver(()=>__beat()).observe(document.body,{childList:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)__beat()});
  db.doc(wpath()).onSnapshot(s=>{W=Object.assign({coins:50},s.exists?s.data():{});window.__wl=1;draw()});
  const bo=document.createElement('div');bo.style.cssText='position:fixed;inset:0;z-index:9999;background:#111;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;font:700 1.2rem system-ui';bo.textContent='🚫 Du wurdest vom Admin gesperrt. Die Spiele sind für dich nicht verfügbar.';document.body.appendChild(bo);
@@ -466,14 +468,14 @@ row.append(mk('Geben',1,'#30a46c'),mk('Abziehen',-1,'#e5484d'));cb.append(sel,nu
 let MB=[];const GN=Object.fromEntries(GM),PL=g('pllist');
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'gerade eben':m<60?'vor '+m+' Min':m<1440?'vor '+Math.round(m/60)+' Std':'vor '+Math.round(m/1440)+' Tagen'};
 const renderPl=()=>{if(PL.style.display==='none')return;const now=Date.now(),on=x=>x.seen&&now-x.seen<60000;PL.textContent='';
- const L2=MB.slice().sort((a,b)=>(on(b)-on(a))||((b.seen||0)-(a.seen||0)));
+ const MB2=MB.map(x=>NMAP[x.id]?Object.assign({},x,{name:NMAP[x.id]}):x);Object.keys(NMAP).forEach(i=>{if(!MB.some(x=>x.id===i))MB2.push({id:i,name:NMAP[i],seen:0})});const L2=MB2.slice().sort((a,b)=>(on(b)-on(a))||((b.seen||0)-(a.seen||0)));
  const h=document.createElement('div');h.style.cssText='color:var(--mut);font-size:.85rem;margin-bottom:6px';h.textContent=L2.filter(on).length+' online von '+L2.length+' Spielern';PL.appendChild(h);
  L2.forEach(x=>{const r=document.createElement('div');r.style.cssText='padding:7px 0;border-bottom:1px solid rgba(128,128,128,.25)';
   const a=document.createElement('div');a.style.fontWeight='700';a.textContent=(on(x)?'🟢 ':'⚪ ')+(x.ic?x.ic+' ':'')+x.name+(x.id===id?' (du)':'');
   const b=document.createElement('div');b.style.cssText='color:var(--mut);font-size:.85rem';
   b.textContent=on(x)?(x.g&&GN[x.g]?'spielt gerade '+GN[x.g]:'im Hub'):(x.seen?'offline · zuletzt '+ago(x.seen)+(x.g&&GN[x.g]?' bei '+GN[x.g]:''):'offline · noch nicht gesehen');
   r.append(a,b);if(x.id!==id)admActs(x,r);PL.appendChild(r)})};
-let BN={};const nk=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+let NMAP={};let BN={};const nk=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 let MU={};const act=v=>!!(v&&v.on&&(!v.until||v.until>Date.now()));
 db.collection('bans').onSnapshot(s=>{BN={};s.docs.forEach(d=>{const v=d.data();if(act(v))BN[d.id]=v});renderPl()});
 db.collection('mutes').onSnapshot(s=>{MU={};s.docs.forEach(d=>{const v=d.data();if(act(v))MU[d.id]=v});renderPl()});
@@ -547,7 +549,7 @@ db.collection('clips').onSnapshot(s=>{CPL=s.docs.map(d=>Object.assign({i:d.id},d
 g('cpbtn').onclick=()=>{CPLL.style.display=CPLL.style.display==='none'?'block':'none';renderCp()};
 g('plbtn').onclick=()=>{PL.style.display=PL.style.display==='none'?'block':'none';renderPl()};setInterval(renderPl,10000);
 db.collection('members').onSnapshot(s=>{MB=s.docs.map(d=>Object.assign({id:d.id},d.data())).filter(x=>x.name);renderPl();const v=sel.value;sel.textContent='';s.docs.forEach(d=>{const m=d.data();if(!m||!m.name)return;const o=document.createElement('option');o.value=d.id;o.textContent=m.name+(d.id===id?' (du)':'');sel.appendChild(o)});if(v)sel.value=v});
-db.collection('names').onSnapshot(s=>{L.textContent='';let n=0;s.docs.forEach(d=>{const v=d.data();if(!v||!v.name)return;n++;
+db.collection('names').onSnapshot(s=>{NMAP={};s.docs.forEach(d=>{const v=d.data();if(v&&v.id&&v.name)NMAP[v.id]=v.name});renderPl();L.textContent='';let n=0;s.docs.forEach(d=>{const v=d.data();if(!v||!v.name)return;n++;
  const r=document.createElement('div');r.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.25)';
  const t=document.createElement('span');t.textContent=v.name;const x=document.createElement('button');x.textContent='Löschen';x.style.cssText='padding:6px 10px;border-radius:10px;border:0;background:#e5484d;color:#fff;font:inherit;font-weight:600';
  x.onclick=()=>{x.disabled=true;db.doc('names/'+d.id).delete().catch(()=>db.doc('names/'+d.id).set({}).catch(()=>{}))};r.append(t,x);L.appendChild(r)});
@@ -9047,7 +9049,7 @@ const ls=el('div','flex:1;overflow-y:auto;padding:8px 12px;display:flex;flex-dir
 const wn=el('div','padding:4px 12px;color:#e5484d;font-size:.8rem;display:none');const fm=el('form','display:flex;gap:6px;padding:8px;border-top:1px solid rgba(128,128,128,.3)');const inp=el('input','flex:1;min-width:0;padding:10px;border-radius:10px;border:0;background:var(--bg,#eee);color:inherit;font:inherit');inp.maxLength=200;inp.placeholder='Nachricht …';
 const sd=el('button','border:0;border-radius:10px;padding:0 14px;background:#0ea5e9;color:#fff;font:inherit;font-weight:700;cursor:pointer','➤');sd.type='submit';fm.append(inp,sd);pn.append(hd,ls,wn,fm);document.body.append(bt,pn);
 let MS=[],open=false,seen=0,lastSend=0;try{seen=+localStorage.getItem('chat_seen')||0}catch(e){}
-const nm=()=>window.__nameOv||H.name||'Gast';
+const nm=()=>window.__nameOv||H.name||window.__defName();
 const fmt=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 function draw(){MS=MS.filter(m=>!(m.sys&&Date.now()-m.ts>3e5));ls.textContent='';const stick=true;if(!MS.length)ls.appendChild(el('div','color:var(--mut,#888);text-align:center;margin-top:20px;font-size:.9rem','Noch keine Nachrichten. Schreib die erste!'));
  MS.forEach(m=>{const mine=m.u===id,r=el('div','align-self:'+(mine?'flex-end':'flex-start')+';max-width:85%;background:'+(mine?'#0ea5e9':'var(--bg,#eee)')+';color:'+(mine?'#fff':'inherit')+';border-radius:12px;padding:6px 10px');
@@ -9069,7 +9071,7 @@ setInterval(draw,20000);setInterval(()=>{if(MS.some(m=>Date.now()-m.ts>864e5*3)&
 <script>(async()=>{const H=await HUBP,db=H.db;if(!db)return;const id=H.id||('g'+Math.random().toString(36).slice(2)),own=H.own;
 const HALLE=[["renn", "🏎️", "Funkenpiste", "Rennen", "Rundkurs mit 3 Runden, Boost-Sternen und Rekordzeit."], ["autobahn", "🛣️", "Autobahn-Wirbel", "Rennen", "Weiche dem Verkehr auf vier Spuren aus."], ["huegel", "⛰️", "Hügelrutsch", "Rennen", "Fahre mit dem Buggy über wellige Hügel."], ["eisarena", "🧊", "Eisarena-Drift", "Rennen", "Rutsche mit dem Schlitten über das Eis und fahre durch die leuchtenden Tore."], ["honig", "🍯", "Honigfabrik", "Idle", "Honig sammeln, Fabriken bauen, mit Königinnen neu starten."], ["stern", "🌠", "Sternenschürfer", "Idle", "Asteroiden antippen, Drohnen einsetzen, forschen."], ["kuh", "🐄", "Muh-Molkerei", "Idle", "Kuh-Farm: füttern, Milch verkaufen, Hof ausbauen."], ["merge", "🌱", "Merge-Garten", "Idle", "Pflanze Samen, ziehe gleiche Pflanzen zusammen und lass sie wachsen."], ["brau", "🧪", "Zauberbrauerei", "Idle", "Sammle Kräuter, lass Kessel Tränke brauen und verkaufe sie an Dorfbewohner."], ["farb", "🎆", "Farbfunken", "Puzzle", "Gleichfarbige Gruppen wegtippen und das Ziel erreichen."], ["paerchen", "🃏", "Pärchenjagd", "Puzzle", "Decke zwei Karten auf und finde alle Pärchen mit möglichst wenigen Zügen."], ["beet", "🌸", "Blumenbeet", "Puzzle", "Räume das Beet: Tippe ein Feld an."], ["licht", "💡", "Lichtknoten", "Puzzle", "Schalte alle Lichter aus."], ["schieb", "🧩", "Schieberei", "Puzzle", "Schiebe die Zahlenplättchen in die richtige Reihenfolge von 1 bis 15."], ["ziegel", "🧱", "Ziegelbrecher", "Arcade", "Lenke den Schläger mit Maus, Finger oder Pfeiltasten und zerstöre alle Ziegel."], ["wurm", "🐛", "Glühwurm", "Arcade", "Steuere den leuchtenden Wurm, friss Glühbeeren und werde länger."], ["pong", "🏓", "Tischtennis-Duell", "Arcade", "Spiele gegen den Computer."], ["pilz", "🍄", "Pilzpfad", "Plattformer", "Drei Level hüpfen, Pilze sammeln, Käfer überspringen."], ["laterne", "🏮", "Laternenpfad", "Labyrinth", "Dunkles Labyrinth, Schlüssel finden, Schatten meiden."], ["turm", "🏗️", "Turmbau", "Geschick", "Stapel Blöcke genau übereinander."], ["maulwurf", "🦔", "Maulwurfjagd", "Geschick", "Tippe die auftauchenden Maulwürfe an, bevor sie wieder verschwinden."], ["klang", "🎹", "Klavier", "Geschick", "Spiele frei auf einer echten Klaviertastatur oder spiele die vorgespielte Melodie nach."], ["dreier", "⭕", "Dreier-Duell", "Strategie", "Spiele gegen den Computer."], ["golf", "⛳", "Minigolf", "Geschick", "Ziehe vom Ball weg und lass los, um ihn zu schlagen."], ["wort", "⌨️", "Wortregen", "Geschick", "Wörter fallen vom Himmel."], ["wolke", "☁️", "Wolkenspringer", "Geschick", "Der Frosch springt automatisch von Wolke zu Wolke immer höher."], ["fisch", "🐠", "Flatterfisch", "Geschick", "Tippe oder drücke Leertaste, damit der Fisch aufsteigt."], ["rechnen", "➕", "Kopfrechen-Blitz", "Geschick", "Löse so viele Rechenaufgaben wie möglich in 60 Sekunden."], ["komet", "☄️", "Kometenslalom", "Geschick", "Fliege mit dem Raumgleiter durch einen Kometenschauer."], ["farbtipp", "🎨", "Farbduell", "Geschick", "Tippe auf die Farbe, die das Wort BESCHREIBT, nicht auf die Farbe, in der es geschrieben ist! 45 Sekunden."]];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.style.cssText=c;if(x!=null)e.textContent=x;return e};
-const nm=()=>window.__nameOv||H.name||'Gast';
+const nm=()=>window.__nameOv||H.name||window.__defName();
 const hs=n=>{n=(n^61)^(n>>>16);n=n+(n<<3)|0;n=n^(n>>>4);n=Math.imul(n,0x27d4eb2d);n=n^(n>>>15);return n>>>0};
 let C=[];const cat=()=>{const m=new Map();document.querySelectorAll('a.game').forEach(a=>{const k=a.dataset.g;if(!k||k==='halle')return;const ic=a.querySelector('.ic');m.set(k,{k,ic:ic?ic.textContent.trim():'🎮',t:a.querySelector('b').textContent,g:'',d:a.querySelector('p').textContent})});HALLE.forEach(([k,ic,t,g,d])=>{if(!m.has(k))m.set(k,{k,ic,t,g,d})});C=[...m.values()]};
 const gameFor=s=>{if(!C.length)cat();let i=hs(s)%C.length;if(i===hs(s-1)%C.length)i=(i+1)%C.length;return C[i]};
