@@ -235,6 +235,11 @@ document.getElementById('qrb').onclick=()=>{if(document.getElementById('qrov'))r
   <div class="tx"><b>Schiffe versenken</b><p>Online gegen einen Freund oder gegen den Computer.</p></div>
   <div class="go">Spielen</div>
 </a>
+<a class="game" href="#" data-g="handel" data-k="handelsstraße handel monopoly immobilien würfeln straßen kaufen miete brettspiel">
+  <div class="ic" style="background:#bbf7d0">🏘️</div>
+  <div class="tx"><b>Handelsstraße</b><p>Straßen kaufen, bauen, Miete kassieren. 2 bis 4 Spieler, auch mit Computer.</p></div>
+  <div class="go">Spielen</div>
+</a>
 <a class="game" href="#" data-g="maedn" data-k="maedn ludo würfeln würfelspiel">
   <div class="ic" style="background:#fbcfe8">🎲</div>
   <div class="tx"><b>Mensch ärgere dich nicht</b><p>Für 2 bis 4 Spieler, auch mit Computer.</p></div>
@@ -352,7 +357,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='91';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='92';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&!m.gen&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
@@ -414,7 +419,7 @@ function f(){const t=norm(q.value.trim()).split(/\s+/).filter(Boolean);let n=0;
  nf.style.display=n?'none':'block';if(sk)sk.style.display=t.length?'none':''}
 q.addEventListener('input',f)})()</script>
 <script>(async()=>{const H=await HUBP,g=x=>document.getElementById(x),db=H.db,id=H.id,own=H.own;
-const GM=[['casino','🎰 Casino'],['cat','🐱 Cat'],['eulen','🦉 Eulenwacht'],['tipp','🏁 Tipp-Rennen'],['schach','♟️ Schach'],['c4','🔴 Vier gewinnt'],['muehle','⚪ Mühle'],['dame','♛ Dame'],['schiffe','🚢 Schiffe versenken'],['maedn','🎲 Mensch ärgere dich nicht'],['uno','🎴 Uno'],['maler','🎨 Montagsmaler'],['reakt','⚡ Reaktionstest'],['quiz','🧠 Quiz-Duell'],['slf','🌍 Stadt, Land, Fluss'],['galgen','🪢 Galgenmännchen'],['rpg','⚔️ Abenteuerwelt'],['honig','🍯 Honigfabrik'],['stern','🌠 Sternenschürfer'],['kuh','🐄 Muh-Molkerei'],['farb','🎆 Farbfunken'],['renn','🏎️ Funkenpiste'],['pilz','🍄 Pilzpfad'],['laterne','🏮 Laternenpfad'],['autobahn','🛣️ Autobahn-Wirbel'],['huegel','⛰️ Hügelrutsch'],['eisarena','🧊 Eisarena-Drift'],['merge','🌱 Merge-Garten'],['brau','🧪 Zauberbrauerei'],['paerchen','🃏 Pärchenjagd'],['beet','🌸 Blumenbeet'],['licht','💡 Lichtknoten'],['schieb','🧩 Schieberei'],['ziegel','🧱 Ziegelbrecher'],['wurm','🐛 Glühwurm'],['pong','🏓 Tischtennis-Duell'],['turm','🏗️ Turmbau'],['maulwurf','🦔 Maulwurfjagd'],['klang','🎹 Klavier'],['dreier','⭕ Dreier-Duell'],['golf','⛳ Minigolf'],['wort','⌨️ Wortregen'],['wolke','☁️ Wolkenspringer'],['fisch','🐠 Flatterfisch'],['rechnen','➕ Kopfrechen-Blitz'],['komet','☄️ Kometenslalom'],['farbtipp','🎨 Farbduell'],['halle','🕹️ Spielhalle']];
+const GM=[['casino','🎰 Casino'],['cat','🐱 Cat'],['eulen','🦉 Eulenwacht'],['tipp','🏁 Tipp-Rennen'],['schach','♟️ Schach'],['c4','🔴 Vier gewinnt'],['muehle','⚪ Mühle'],['dame','♛ Dame'],['schiffe','🚢 Schiffe versenken'],['maedn','🎲 Mensch ärgere dich nicht'],['handel','🏘️ Handelsstraße'],['uno','🎴 Uno'],['maler','🎨 Montagsmaler'],['reakt','⚡ Reaktionstest'],['quiz','🧠 Quiz-Duell'],['slf','🌍 Stadt, Land, Fluss'],['galgen','🪢 Galgenmännchen'],['rpg','⚔️ Abenteuerwelt'],['honig','🍯 Honigfabrik'],['stern','🌠 Sternenschürfer'],['kuh','🐄 Muh-Molkerei'],['farb','🎆 Farbfunken'],['renn','🏎️ Funkenpiste'],['pilz','🍄 Pilzpfad'],['laterne','🏮 Laternenpfad'],['autobahn','🛣️ Autobahn-Wirbel'],['huegel','⛰️ Hügelrutsch'],['eisarena','🧊 Eisarena-Drift'],['merge','🌱 Merge-Garten'],['brau','🧪 Zauberbrauerei'],['paerchen','🃏 Pärchenjagd'],['beet','🌸 Blumenbeet'],['licht','💡 Lichtknoten'],['schieb','🧩 Schieberei'],['ziegel','🧱 Ziegelbrecher'],['wurm','🐛 Glühwurm'],['pong','🏓 Tischtennis-Duell'],['turm','🏗️ Turmbau'],['maulwurf','🦔 Maulwurfjagd'],['klang','🎹 Klavier'],['dreier','⭕ Dreier-Duell'],['golf','⛳ Minigolf'],['wort','⌨️ Wortregen'],['wolke','☁️ Wolkenspringer'],['fisch','🐠 Flatterfisch'],['rechnen','➕ Kopfrechen-Blitz'],['komet','☄️ Kometenslalom'],['farbtipp','🎨 Farbduell'],['halle','🕹️ Spielhalle']];
 const DN=()=>{const t=Date.now()-12*36e5;return Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5)};
 const adm=()=>{try{return localStorage.getItem('adm_on')!=='0'}catch(e){return true}};
 let W={coins:50};const wpath=()=>'data/users/'+id+'/wallet';window.__wal=f=>wal(f);window.__W=()=>W;
@@ -2250,6 +2255,184 @@ const CFG={key:'schiffe',title:'Schiffe versenken',
 boot();
 <@@/script>
 </body></html>
+</script>
+<script type="text/plain" id="gs_handel"><!DOCTYPE html>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Handelsstraße</title>
+<meta name="claude:search" content="Handelsstraße: Würfel- und Handelsspiel für 2 bis 4 Spieler. Kaufe Straßen, Seilbahnen und Mühlen, baue Häuschen und Nester, kassiere Miete und mach die anderen pleite. Auch mit Computer-Gegnern.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#0f2a1c;color:#f1f5f9;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));overflow:auto}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;max-width:1100px}
+.top a{color:#a7f3d0;text-decoration:none;font-weight:700;padding:4px 8px}
+button{font:inherit;border:0;border-radius:10px;cursor:pointer}
+.bt{background:#fbbf24;color:#1f2937;font-weight:800;padding:9px 12px}
+.bt.s{background:#334155;color:#e2e8f0}.bt:disabled{opacity:.4}
+#bd{width:min(98vw,calc(100vh - 44px),1000px);aspect-ratio:1;container-type:size;display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr);gap:2px;background:#0b1f15;border-radius:12px;padding:3px;position:relative}
+.c{position:relative;background:#e8f1e4;color:#1b2a1f;border-radius:4px;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;min-width:0;min-height:0}
+.c .bn{height:19%;flex:none}
+.c .nm{font-size:max(1.15cqw,5px);font-weight:700;line-height:1.05;padding:1px 2px;text-align:center;overflow:hidden;flex:1;display:flex;align-items:center;justify-content:center}
+.c .pr{font-size:max(1.1cqw,5px);text-align:center;font-weight:800;padding-bottom:1px}
+.c .ow{position:absolute;left:0;right:0;bottom:0;height:13%}
+.c .bl{position:absolute;top:19%;left:0;right:0;text-align:center;font-size:max(1.3cqw,6px);line-height:1}
+.c.k{background:#cfe3c8;align-items:center;justify-content:center;text-align:center}
+.c.k .big{font-size:3.6cqw;line-height:1}.c.k .nm{flex:none;font-size:max(1cqw,5px)}
+.c.sel{outline:3px solid #fbbf24;z-index:3}
+.tk{position:absolute;inset:auto 0 12% 0;display:flex;justify-content:center;flex-wrap:wrap;font-size:max(2.2cqw,9px);line-height:1;z-index:2;pointer-events:none}
+.tk span{filter:drop-shadow(0 1px 1px #000)}
+.tk .act{animation:hop .5s infinite alternate}
+@keyframes hop{to{transform:translateY(-12%)}}
+#mid{grid-area:2/2/10/10;background:radial-gradient(#1f5a37,#123824);border-radius:10px;padding:1.2cqw;display:flex;flex-direction:column;gap:.8cqw;min-height:0;overflow:hidden}
+#pl{display:grid;grid-template-columns:1fr 1fr;gap:.6cqw}
+.p{background:#0b1f15;border-radius:8px;padding:.5cqw .9cqw;font-size:max(1.5cqw,8px);border:2px solid transparent;line-height:1.25}
+.p.on{border-color:#fbbf24}.p.out{opacity:.4;text-decoration:line-through}
+.p b{font-size:1.1em}
+#dice{display:flex;justify-content:center;gap:1.4cqw;font-size:6.5cqw;line-height:1;min-height:7cqw}
+#dice.roll{animation:sh .15s infinite}@keyframes sh{50%{transform:rotate(8deg)}}
+#st{text-align:center;font-weight:800;font-size:max(1.9cqw,10px);min-height:2.4em}
+#info{text-align:center;font-size:max(1.4cqw,8px);opacity:.9;min-height:2.6em;background:#0b1f15;border-radius:8px;padding:.5cqw}
+#acts{display:flex;gap:.8cqw;flex-wrap:wrap;justify-content:center}
+#acts button{font-size:max(1.6cqw,9px);padding:.8cqw 1.4cqw}
+#log{flex:1;overflow:hidden;font-size:max(1.3cqw,7px);opacity:.85;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.bx{background:#14301f;border-radius:16px;padding:16px;max-width:460px;width:100%;line-height:1.45}
+.bx h2{margin:0 0 8px;text-align:center}
+.seat{display:flex;gap:6px;align-items:center;margin:6px 0}.seat input{flex:1;padding:9px;border-radius:10px;border:0;background:#0b1f15;color:#fff;font:inherit;min-width:0}
+.seat button{padding:9px 10px;background:#334155;color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chips button{padding:8px 12px;background:#334155;color:#e2e8f0}.chips button.on{background:#fbbf24;color:#222;font-weight:800}
+</style></head><body>
+<div class="top"><a href="#" onclick="parent.postMessage({gk:'handel',t:'home'},'*');return false">🏠 Start</a><b>🏘️ Handelsstraße</b><button class="bt s" id="hp" style="padding:4px 10px">❓</button></div>
+<div id="bd"></div>
+<div class="ov" id="ov"><div class="bx" id="bx"></div></div>
+<script>
+const $=id=>document.getElementById(id),sleep=ms=>{const g=G;return new Promise(r=>setTimeout(()=>{if(g===G)r()},ms))};
+const GC={brown:'#92400e',lb:'#38bdf8',pink:'#ec4899',orange:'#f97316',red:'#dc2626',yellow:'#eab308',green:'#16a34a',blue:'#2563eb'};
+const HC={brown:50,lb:50,pink:100,orange:100,red:150,yellow:150,green:200,blue:200};
+const st=(n,p,g)=>({t:'st',n,p,g}),rl=n=>({t:'rl',n,p:200}),ut=n=>({t:'ut',n,p:150});
+const F=[{t:'start',n:'Start',e:'🏁'},st('Brombeerweg',60,'brown'),{t:'ev',n:'Ereignis'},st('Haselgasse',60,'brown'),rl('Seilbahn Nord'),{t:'tax',n:'Wegzoll',p:100},
+ st('Wolkenpfad',100,'lb'),st('Nebelweg',100,'lb'),st('Taustraße',120,'lb'),{t:'trap',n:'Schleimfalle',e:'🕸️'},
+ st('Rosenplatz',140,'pink'),ut('Wassermühle'),st('Tulpenring',140,'pink'),st('Lilienstieg',160,'pink'),rl('Seilbahn West'),
+ st('Kupferhof',180,'orange'),{t:'ev',n:'Ereignis'},st('Bernsteinweg',180,'orange'),{t:'picnic',n:'Picknick',e:'🧺'},st('Honiggasse',200,'orange'),
+ st('Mohnfeld',220,'red'),{t:'ev',n:'Ereignis'},st('Kirschallee',220,'red'),st('Granatplatz',240,'red'),rl('Seilbahn Süd'),
+ st('Sonnenhang',260,'yellow'),st('Zitronenweg',260,'yellow'),{t:'gotrap',n:'Ab in die Falle',e:'🚨'},ut('Windmühle'),st('Goldacker',280,'yellow'),
+ st('Moosweg',300,'green'),st('Farnallee',300,'green'),rl('Seilbahn Ost'),st('Waldkrone',320,'green'),st('Sternenhöhe',350,'blue'),st('Mondkrone',400,'blue')];
+F.forEach((f,i)=>{f.i=i;if(f.t==='st'){const r0=Math.max(2,Math.round(f.p*.08/2)*2);f.r=[r0,r0*4,r0*10,r0*22,r0*34]}});
+const pos=i=>i<=9?[10,10-i]:i<=18?[10-(i-9),1]:i<=27?[1,1+(i-18)]:[1+(i-27),10];
+const EM=['🦉','🐸','🦊','🐙'],PC=['#3b82f6','#22c55e','#f97316','#a855f7'];
+const CARDS=[
+ ['Ein Schleim wurde gefangen: du bekommst 120 🪙.',async p=>{await gain(p,120)}],
+ ['Zahnarztrechnung: zahle 80 🪙 ins Picknick.',async p=>{await pay(p,-2,80)}],
+ ['Rücke vor bis Start und kassiere 200 🪙.',async p=>{await moveTo(p,0)}],
+ ['Ab in die Schleimfalle!',async p=>{await toTrap(p)}],
+ ['Gehe 3 Felder zurück.',async p=>{await back(p,3)}],
+ ['Geburtstag: jeder Mitspieler schenkt dir 30 🪙.',async p=>{for(const q of P)if(q!==p&&!q.out&&!over)await pay(q,p.id,30)}],
+ ['Dachreparatur: 25 🪙 pro Häuschen, 60 🪙 pro Nest.',async p=>{let s=0;F.forEach((f,i)=>{if(own[i]===p.id)s+=bld[i]===4?60:bld[i]*25});if(s)await pay(p,-2,s);else log('Du hast keine Gebäude – nichts zu zahlen.')}],
+ ['Eulenwettbewerb gewonnen: +60 🪙.',async p=>{await gain(p,60)}],
+ ['Rücke vor zur nächsten Seilbahn.',async p=>{let t=p.pos;do t=(t+1)%36;while(F[t].t!=='rl');await moveTo(p,t,true)}],
+ ['Spende: zahle jedem Mitspieler 20 🪙.',async p=>{for(const q of P)if(q!==p&&!q.out&&!p.out&&!over)await pay(p,q.id,20)}],
+ ['Rücke vor zum Picknick.',async p=>{await moveTo(p,18,true)}],
+ ['Steuerrückzahlung: +40 🪙.',async p=>{await gain(p,40)}]];
+let P=[],cur=0,own,bld,pot,round,over,limit,deck,sel=-1,dv=[0,0],speed=1,logs=[],gen=0,statusTxt='',actsEl=null;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function log(t){logs.push(t);if(logs.length>40)logs.shift();const l=$('log');if(l)l.innerHTML=logs.slice(-7).map(x=>'<div>'+x+'</div>').join('')}
+const grp=g=>F.filter(f=>f.g===g);
+const ownsAll=(pid,g)=>grp(g).every(f=>own[f.i]===pid);
+const cnt=(pid,t)=>F.filter(f=>f.t===t&&own[f.i]===pid).length;
+function rentOf(i,sum){const f=F[i],o=own[i];if(f.t==='st')return bld[i]>0?f.r[bld[i]]:f.r[0]*(ownsAll(o,f.g)?2:1);if(f.t==='rl')return 25*Math.pow(2,cnt(o,'rl')-1);return sum*(cnt(o,'ut')>=2?10:4)}
+function net(p){let s=p.cash;F.forEach((f,i)=>{if(own[i]===p.id){s+=f.p;if(f.g)s+=bld[i]*HC[f.g]}});return s}
+/* ---------- Anzeige ---------- */
+function cellHtml(f){const [r,c]=pos(f.i),g=f.g?GC[f.g]:'',o=own[f.i];
+ const tk=P.filter(p=>!p.out&&p.pos===f.i).map(p=>'<span class="'+(p===P[cur]?'act':'')+'">'+p.e+'</span>').join('');
+ if(f.e)return `<div class="c k${sel===f.i?' sel':''}" data-i="${f.i}" style="grid-area:${r}/${c}"><div class="big">${f.e}</div><div class="nm">${f.n}${f.t==='picnic'&&pot?'<br>🪙'+pot:''}</div><div class="tk">${tk}</div></div>`;
+ const bl=f.g&&bld[f.i]?(bld[f.i]===4?'🪺':'🏠'.repeat(bld[f.i])):'';
+ return `<div class="c${sel===f.i?' sel':''}" data-i="${f.i}" style="grid-area:${r}/${c}">${g?`<div class="bn" style="background:${g}"></div>`:f.t==='rl'?'<div class="bn" style="background:#475569"></div>':f.t==='ut'?'<div class="bn" style="background:#0ea5e9"></div>':f.t==='tax'?'<div class="bn" style="background:#64748b"></div>':'<div class="bn" style="background:#a3b18a"></div>'}<div class="bl">${bl}</div><div class="nm">${f.t==='rl'?'🚡 ':f.t==='ut'?'⚙️ ':f.t==='ev'?'❓ ':f.t==='tax'?'💸 ':''}${f.n}</div>${f.p?`<div class="pr">${f.p}</div>`:''}${o>=0?`<div class="ow" style="background:${PC[o]}"></div>`:''}<div class="tk">${tk}</div></div>`}
+const FACE='⚀⚁⚂⚃⚄⚅';
+function render(){const bd=$('bd');if(!bd)return;if(!P.length){bd.innerHTML='';return}
+ let h=F.map(cellHtml).join('');
+ h+=`<div id="mid"><div id="pl">${P.map((p,i)=>`<div class="p${i===cur&&!over?' on':''}${p.out?' out':''}" style="border-left:4px solid ${PC[i]}">${p.e} <b>${p.name}</b>${p.bot?' 🤖':''}<br>🪙 ${p.cash} · 🏘️ ${F.filter((f,j)=>own[j]===i).length}${p.trap?' · 🕸️':''}</div>`).join('')}</div><div id="dice">${FACE[dv[0]-1]||'🎲'} ${FACE[dv[1]-1]||'🎲'}</div><div id="st">${statusTxt}</div><div id="acts"></div><div id="info">${infoTxt()}</div><div id="log"></div></div>`;
+ bd.innerHTML=h;actsEl=$('acts');if(curAsk)drawAsk();log2();
+ bd.querySelectorAll('.c').forEach(c=>c.onclick=()=>{sel=+c.dataset.i;render()})}
+function log2(){const l=$('log');if(l)l.innerHTML=logs.slice(-7).map(x=>'<div>'+x+'</div>').join('')}
+function infoTxt(){if(sel<0)return `Runde ${round}${limit?' von '+limit:''} · 🧺 Picknick-Topf: ${pot} 🪙 · Tippe ein Feld an für Details.`;const f=F[sel],o=own[sel];let t='<b>'+f.n+'</b>';
+ if(f.t==='st')t+=` · Preis ${f.p} · Miete ${f.r.join(' / ')} (0/1/2/3 Häuschen/Nest) · Häuschen ${HC[f.g]} 🪙`;else if(f.t==='rl')t+=' · Preis 200 · Miete 25/50/100/200 je nach Anzahl Seilbahnen';else if(f.t==='ut')t+=' · Preis 150 · Miete Würfelzahl ×4 (beide Mühlen ×10)';else if(f.t==='tax')t+=' · zahle 100 ins Picknick';else if(f.t==='ev')t+=' · ziehe eine Ereigniskarte';else if(f.t==='picnic')t+=' · kassiere den Topf';else if(f.t==='trap')t+=' · nur zu Besuch, wenn du nicht gefangen bist';else if(f.t==='gotrap')t+=' · du kommst in die Schleimfalle';else t+=' · Zahltag +200 beim Vorbeikommen';
+ if(o>=0)t+=` · gehört ${P[o].name}${bld[sel]?' · '+(bld[sel]===4?'Nest':bld[sel]+' Häuschen'):''}`;return t}
+function setSt(t){statusTxt=t;const e=$('st');if(e)e.textContent=t}
+/* ---------- Eingabe ---------- */
+let curAsk=null;
+function ask(p,opts,txt){if(false)0;const mg=G;setSt(txt||(p.name+' ist dran'));return new Promise(res=>{curAsk={p,opts,res,g:mg};if(p.bot){const k=botPick(p,opts);setTimeout(()=>{if(mg===G&&curAsk&&curAsk.res===res){curAsk=null;render();res(k)}},500/speed)}else drawAsk()})}
+function drawAsk(){const a=$('acts');if(!a||!curAsk)return;a.textContent='';if(curAsk.p.bot)return;curAsk.opts.forEach(([k,t])=>{const b=document.createElement('button');b.className='bt'+(k==='no'||k==='end'?' s':'');b.textContent=t;b.onclick=()=>{const r=curAsk.res;curAsk=null;a.textContent='';r(k)};a.appendChild(b)})}
+/* ---------- Geld ---------- */
+async function gain(p,a){p.cash+=a;log(p.e+' '+p.name+' erhält '+a+' 🪙.');render()}
+function liquidate(p,need){while(p.cash<need){let bi=-1;F.forEach((f,i)=>{if(own[i]===p.id&&bld[i]>0&&(bi<0||bld[i]>bld[bi]))bi=i});
+  if(bi>=0){bld[bi]--;p.cash+=HC[F[bi].g]/2;log('💱 '+p.name+' verkauft ein Gebäude auf '+F[bi].n+'.');continue}
+  let pi=-1;F.forEach((f,i)=>{if(own[i]===p.id&&(pi<0||f.p<F[pi].p))pi=i});
+  if(pi>=0){p.cash+=F[pi].p/2;own[pi]=-1;log('💱 '+p.name+' verkauft '+F[pi].n+' zurück an die Bank.');continue}
+  break}}
+async function pay(p,to,a,why){if(p.out)return;if(p.cash<a)liquidate(p,a);
+ if(p.cash>=a){p.cash-=a;if(to>=0)P[to].cash+=a;else if(to===-2)pot+=a;log(p.e+' '+p.name+' zahlt '+a+' 🪙'+(to>=0?' an '+P[to].name:to===-2?' ins Picknick':'')+(why?' ('+why+')':'')+'.')}
+ else{const got=p.cash;if(to>=0)P[to].cash+=got;p.cash=0;await broke(p,to)}render();await sleep(250/speed)}
+async function broke(p,to){p.out=true;log('💥 '+p.name+' ist pleite!');F.forEach((f,i)=>{if(own[i]===p.id){bld[i]=0;own[i]=to>=0?to:-1}});
+ if(P.filter(q=>!q.out).length<=1)over=true;render();await sleep(500/speed)}
+/* ---------- Bewegen ---------- */
+async function step(p,n){for(let k=0;k<n;k++){p.pos=(p.pos+1)%36;if(p.pos===0){p.cash+=200;log(p.e+' '+p.name+' kommt am Start vorbei: +200 🪙.')}render();await sleep(130/speed)}}
+async function moveTo(p,t,quiet){const n=(t-p.pos+36)%36;await step(p,n);await land(p,0)}
+async function back(p,n){for(let k=0;k<n;k++){p.pos=(p.pos+35)%36;render();await sleep(130/speed)}await land(p,0)}
+async function toTrap(p){p.pos=9;p.trap=3;log('🕸️ '+p.name+' sitzt in der Schleimfalle.');render();await sleep(300/speed)}
+async function roll(p){$('dice')&&$('dice').classList.add('roll');await sleep(450/speed);dv=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];render();await sleep(200/speed);return dv}
+async function land(p,sum){if(p.out)return;const f=F[p.pos],o=own[p.pos];
+ if(f.t==='st'||f.t==='rl'||f.t==='ut'){
+  if(o<0){if(p.cash>=f.p){const a=await ask(p,[['buy','Kaufen ('+f.p+' 🪙)'],['no','Nicht kaufen']],p.name+': '+f.n+' kaufen?');if(a==='buy'){p.cash-=f.p;own[p.pos]=p.id;log('🏷️ '+p.name+' kauft '+f.n+' für '+f.p+' 🪙.');render()}}else log(p.name+' hat nicht genug Geld für '+f.n+'.')}
+  else if(o!==p.id&&!P[o].out){const r=rentOf(p.pos,sum||dv[0]+dv[1]);await pay(p,o,r,'Miete '+f.n)}}
+ else if(f.t==='tax')await pay(p,-2,f.p,'Wegzoll');
+ else if(f.t==='picnic'){if(pot){log('🧺 '+p.name+' kassiert den Picknick-Topf: '+pot+' 🪙.');p.cash+=pot;pot=0;render()}}
+ else if(f.t==='gotrap')await toTrap(p);
+ else if(f.t==='ev'){const c=deck.pop();if(!deck.length)deck=shuffle(CARDS.map((_,i)=>i));const cd=CARDS[c];log('❓ '+cd[0]);setSt('❓ '+cd[0]);render();await sleep(1500/speed);await cd[1](p)}}
+/* ---------- Bauen ---------- */
+function buildable(p){return F.filter(f=>f.t==='st'&&own[f.i]===p.id&&ownsAll(p.id,f.g)&&bld[f.i]<4&&bld[f.i]===Math.min(...grp(f.g).map(x=>bld[x.i]))&&p.cash>=HC[f.g])}
+async function buildPhase(p){for(let n=0;n<12&&!p.out&&!over;n++){const b=buildable(p);if(!b.length)return;
+ const a=await ask(p,[...b.map(f=>['b'+f.i,(bld[f.i]===3?'🪺 Nest':'🏠 Häuschen')+' auf '+f.n+' (−'+HC[f.g]+')']),['end','Fertig']],p.name+': bauen?');
+ if(a==='end')return;const i=+a.slice(1);p.cash-=HC[F[i].g];bld[i]++;log('🏗️ '+p.name+' baut auf '+F[i].n+'.');render()}}
+function botPick(p,o){const ks=o.map(x=>x[0]);
+ if(ks.includes('buy')){const f=F[p.pos];const miss=f.g?grp(f.g).filter(x=>own[x.i]!==p.id&&x.i!==p.pos).length===0:false;const ok=p.cash-f.p>=(miss?0:120);return ok?'buy':'no'}
+ if(ks.includes('pay')&&ks.includes('roll'))return p.cash>500?'pay':'roll';
+ const bs=ks.filter(k=>k[0]==='b');if(bs.length){const f0=F[+bs[0].slice(1)];const best=bs.map(k=>+k.slice(1)).sort((a,b)=>HC[F[a].g]-HC[F[b].g]);const i=best[0];return p.cash-HC[F[i].g]>=250?'b'+i:'end'}
+ return ks[0]}
+/* ---------- Zug ---------- */
+async function takeTurn(p){let dbl=0;gen++;
+ for(;;){if(over||p.out)return;
+  if(p.trap>0){const o=[['roll','🎲 Würfeln (Pasch = frei)']];if(p.cash>=50)o.push(['pay','Für 50 🪙 freikaufen']);
+   const a=await ask(p,o,p.name+' steckt in der Falle ('+p.trap+' Versuche)');
+   if(a==='pay'){await pay(p,-2,50,'Freikauf');p.trap=0;log('🔓 '+p.name+' kauft sich frei.');continue}
+   await roll(p);if(dv[0]===dv[1]){p.trap=0;log('🔓 Pasch! '+p.name+' ist frei.');await step(p,dv[0]+dv[1]);await land(p,dv[0]+dv[1]);break}
+   p.trap--;if(p.trap===0){log(p.name+' zahlt 50 🪙 und kommt frei.');await pay(p,-2,50,'Freikauf');if(!p.out){await step(p,dv[0]+dv[1]);await land(p,dv[0]+dv[1])}}else{log(p.name+' bleibt gefangen.')}
+   break}
+  await ask(p,[['roll','🎲 Würfeln']]);await roll(p);const s=dv[0]+dv[1];
+  if(dv[0]===dv[1]){dbl++;if(dbl===3){log('🎲 Dreimal Pasch – ab in die Falle!');await toTrap(p);break}}
+  await step(p,s);await land(p,s);if(over||p.out)return;
+  if(dv[0]===dv[1]&&!p.trap){log('🎲 Pasch: '+p.name+' darf nochmal.');continue}break}
+ if(!p.out&&!over)await buildPhase(p)}
+function checkEnd(){if(P.filter(q=>!q.out).length<=1)over=true}
+async function play(g){while(!over&&g===G){const p=P[cur];if(!p.out){render();await takeTurn(p)}if(g!==G)return;checkEnd();if(over)break;
+  do{cur=(cur+1)%P.length;if(cur===0){round++;if(limit&&round>limit){over=true;break}}}while(P[cur].out&&!over)}
+ if(g===G)finish()}
+function finish(){over=true;render();const r=P.map(p=>({p,v:p.out?-1:net(p)})).sort((a,b)=>b.v-a.v);const w=r[0].p;
+ $('ov').style.display='flex';$('bx').innerHTML=`<h2>🏆 ${w.e} ${w.name} gewinnt!</h2>`+r.map((x,i)=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #ffffff22"><span>${i+1}. ${x.p.e} ${x.p.name}${x.p.bot?' 🤖':''}</span><b>${x.p.out?'pleite':x.v+' 🪙'}</b></div>`).join('')+'<p style="opacity:.7;font-size:.85rem">Wertung: Geld + Straßen + Gebäude. Pleite gegangene Spieler scheiden aus.</p><button class="bt" id="again" style="width:100%">Nochmal</button>';$('again').onclick=setup}
+/* ---------- Start ---------- */
+let CF={n:2,bots:[0,1,1,1],names:['Du','Computer 1','Computer 2','Computer 3'],lim:30};
+let G=0;
+function setup(){G++;curAsk=null;P=[];render();const ov=$('ov');ov.style.display='flex';
+ const draw=()=>{$('bx').innerHTML=`<h2>🏘️ Handelsstraße</h2><p style="margin:0 0 6px;opacity:.85;text-align:center">Kaufe Straßen, baue Häuschen, kassiere Miete – wer am Ende am meisten besitzt, gewinnt.</p><div class="chips" id="cn"></div><div id="ss"></div><div style="margin-top:4px;opacity:.8">Spieldauer</div><div class="chips" id="cl"></div><button class="bt" id="go" style="width:100%;margin-top:8px">▶ Spiel starten</button>`;
+  [2,3,4].forEach(n=>{const b=document.createElement('button');b.textContent=n+' Spieler';if(CF.n===n)b.className='on';b.onclick=()=>{CF.n=n;draw()};$('cn').appendChild(b)});
+  for(let i=0;i<CF.n;i++){const d=document.createElement('div');d.className='seat';const inp=document.createElement('input');inp.value=CF.names[i];inp.maxLength=14;inp.oninput=()=>CF.names[i]=inp.value;const t=document.createElement('button');t.textContent=CF.bots[i]?'🤖 Computer':'🧍 Mensch';t.onclick=()=>{CF.bots[i]=CF.bots[i]?0:1;if(CF.names[i].match(/^(Computer \d|Spieler \d)$/))CF.names[i]=CF.bots[i]?'Computer '+i:'Spieler '+(i+1);draw()};d.append(EM[i]+' ',inp,t);$('ss').appendChild(d)}
+  [[20,'Kurz (20 Runden)'],[30,'Mittel (30)'],[50,'Lang (50)'],[0,'Bis zum Ende']].forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;if(CF.lim===v)b.className='on';b.onclick=()=>{CF.lim=v;draw()};$('cl').appendChild(b)});
+  $('go').onclick=()=>{if(CF.bots.slice(0,CF.n).every(x=>x))CF.bots[0]=0;start()}};draw()}
+function start(){$('ov').style.display='none';const g=++G;own=Array(36).fill(-1);bld=Array(36).fill(0);pot=0;round=1;over=false;limit=CF.lim;deck=shuffle(CARDS.map((_,i)=>i));cur=0;logs=[];sel=-1;dv=[0,0];
+ P=[];for(let i=0;i<CF.n;i++)P.push({id:i,name:(CF.names[i]||'Spieler '+(i+1)).trim()||'Spieler '+(i+1),e:EM[i],bot:!!CF.bots[i],cash:1500,pos:0,trap:0,out:false});
+ render();log('Los geht\'s! Jeder startet mit 1500 🪙.');play(g)}
+$('hp').onclick=()=>{$('ov').style.display='flex';$('bx').innerHTML=`<h2>❓ So geht's</h2><div style="font-size:.92rem;text-align:left"><p>Würfle und ziehe über das Brett. Landest du auf einer freien Straße, Seilbahn oder Mühle, kannst du sie kaufen. Gehört sie jemandem, zahlst du Miete.</p><p><b>Bauen:</b> Gehören dir alle Straßen einer Farbe, wird die Miete doppelt, und du darfst gleichmäßig Häuschen (bis 3) und ein Nest bauen.</p><p><b>Start:</b> +200 🪙 beim Vorbeikommen. <b>Picknick:</b> Zölle und Gebühren landen im Topf, wer aufs Picknick-Feld kommt, kassiert ihn.</p><p><b>Falle:</b> Wer in die Schleimfalle kommt, würfelt einen Pasch, zahlt 50 🪙 oder wartet 3 Versuche. Dreimal Pasch hintereinander führt auch in die Falle.</p><p><b>Pleite:</b> Wer nicht zahlen kann, verkauft erst Gebäude, dann Straßen (zum halben Preis). Reicht es nicht, scheidet er aus.</p><p><b>Sieg:</b> Wer zuletzt übrig bleibt, oder nach der gewählten Rundenzahl das größte Vermögen hat.</p></div><button class="bt" id="hx" style="width:100%">Weiter</button>`;$('hx').onclick=()=>{$('ov').style.display=P.length&&!over?'none':'flex';if(!P.length||over)setup()}};
+setup();
+<@@/script></body></html>
 </script>
 <script type="text/plain" id="gs_maedn"><!DOCTYPE html>
 <html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Mensch ärgere dich nicht</title>
@@ -9305,7 +9488,7 @@ function lbSubscribe(){
 <script>(()=>{const dec=t=>t.split('<@@!--').join('<'+'!--').split('<@@/script').join('<'+'/script');
 const SHIM=document.getElementById('gshim').textContent;let subs=[];
 const mp=(k,p)=>(p.indexOf('xfer/')===0||p.indexOf('lobbies/')===0)?p:p.indexOf('data/users/')===0?(/\/stats$/.test(p)?p+'_'+k:p):'g/'+k+'/'+p;
-window.__HELP={"halle": "Die Spielhalle sammelt 30 kleine Spiele. Wähle oben einen Bereich wie Rennen oder Puzzle, tippe ein Spiel an und drücke dort auf Start. In jedem Spiel erklärt dich der Fragezeichen-Knopf.", "cat": "Cat ist ein Kartenspiel: Spiele Karten aus, sammle Punkte und schlage den Gegner. Wähle erst deine Farbe, dann ein Level von 1 (leicht) bis 5 (sehr stark) für den Computer-Gegner.", "tipp": "Tipp-Rennen: Tippe den angezeigten Text so schnell und fehlerfrei wie möglich ab. Wer zuerst fertig ist, gewinnt.", "schach": "Schach: Ziehe abwechselnd Figuren. Setze den gegnerischen König matt. Tippe eine Figur an und dann das Zielfeld. Gegen den Computer wählst du Level 1 (leicht) bis 5 (sehr stark).", "honig": "Honig-Imperium: Ein Idle-Spiel. Tippe auf die Biene für Honig und kaufe damit Helfer und Upgrades, die auch von allein Honig sammeln.", "stern": "Sternenfarm: Ein Idle-Spiel. Sammle Sternenstaub, kaufe Teleskope und Upgrades und baue deine Produktion aus.", "kuh": "Muh-Molkerei: Melke Kühe, verkaufe Milch und kaufe mehr Kühe, Stallungen und Maschinen, damit die Milch von allein fließt.", "farb": "Farbenjagd: Tippe nur die richtigen Farben an und weiche den falschen aus. Je länger du durchhältst, desto schneller wird es.", "renn": "Funkenpiste: Fahre mit Pfeiltasten oder Touch-Steuerung um die Strecke, weiche Hindernissen aus und sammle Funken.", "pilz": "Pilzhüpfer: Springe mit Pfeiltasten/Leertaste oder den Touch-Knöpfen über Lücken und Gegner und erreiche das Ziel.", "c4": "Vier gewinnt: Wirf abwechselnd Steine in die Spalten. Wer zuerst vier in einer Reihe hat, gewinnt.", "muehle": "Mühle: Setze Steine, bilde Dreierreihen (Mühlen) und nimm dem Gegner Steine weg.", "dame": "Dame: Ziehe diagonal, schlage Steine durch Überspringen (Schlagzwang). Am Ende des Brettes wirst du zur Dame.", "schiffe": "Schiffe versenken: Platziere deine Flotte, dann rate abwechselnd Felder des Gegners. Wer zuerst alle Schiffe versenkt, gewinnt.", "maedn": "Mensch ärgere dich nicht: Würfle, ziehe deine Figuren um das Brett und schmeiße andere zurück. Wer zuerst alle vier im Ziel hat, gewinnt.", "uno": "Uno: Lege Karten mit gleicher Farbe oder Zahl. Sonderkarten ändern den Ablauf. Wer zuerst keine Karten mehr hat, gewinnt.", "maler": "Montagsmaler: Einer zeichnet einen Begriff, die anderen raten im Chat. Schnell raten bringt mehr Punkte.", "reakt": "Reaktionstest: Sobald das Signal erscheint, so schnell wie möglich tippen. Zu früh tippen zählt nicht.", "quiz": "Quiz-Duell: Wähle bei jeder Frage eine von vier Antworten. Schnell und richtig bringt die meisten Punkte.", "slf": "Stadt, Land, Fluss: Zu einem Buchstaben Begriffe in allen Kategorien finden, bevor die Zeit abläuft.", "galgen": "Galgenmännchen: Rate Buchstaben, um das versteckte Wort zu finden. Zu viele Fehler und das Männchen ist fertig."};
+window.__HELP={"halle": "Die Spielhalle sammelt 30 kleine Spiele. Wähle oben einen Bereich wie Rennen oder Puzzle, tippe ein Spiel an und drücke dort auf Start. In jedem Spiel erklärt dich der Fragezeichen-Knopf.", "cat": "Cat ist ein Kartenspiel: Spiele Karten aus, sammle Punkte und schlage den Gegner. Wähle erst deine Farbe, dann ein Level von 1 (leicht) bis 5 (sehr stark) für den Computer-Gegner.", "tipp": "Tipp-Rennen: Tippe den angezeigten Text so schnell und fehlerfrei wie möglich ab. Wer zuerst fertig ist, gewinnt.", "schach": "Schach: Ziehe abwechselnd Figuren. Setze den gegnerischen König matt. Tippe eine Figur an und dann das Zielfeld. Gegen den Computer wählst du Level 1 (leicht) bis 5 (sehr stark).", "honig": "Honig-Imperium: Ein Idle-Spiel. Tippe auf die Biene für Honig und kaufe damit Helfer und Upgrades, die auch von allein Honig sammeln.", "stern": "Sternenfarm: Ein Idle-Spiel. Sammle Sternenstaub, kaufe Teleskope und Upgrades und baue deine Produktion aus.", "kuh": "Muh-Molkerei: Melke Kühe, verkaufe Milch und kaufe mehr Kühe, Stallungen und Maschinen, damit die Milch von allein fließt.", "farb": "Farbenjagd: Tippe nur die richtigen Farben an und weiche den falschen aus. Je länger du durchhältst, desto schneller wird es.", "renn": "Funkenpiste: Fahre mit Pfeiltasten oder Touch-Steuerung um die Strecke, weiche Hindernissen aus und sammle Funken.", "pilz": "Pilzhüpfer: Springe mit Pfeiltasten/Leertaste oder den Touch-Knöpfen über Lücken und Gegner und erreiche das Ziel.", "c4": "Vier gewinnt: Wirf abwechselnd Steine in die Spalten. Wer zuerst vier in einer Reihe hat, gewinnt.", "muehle": "Mühle: Setze Steine, bilde Dreierreihen (Mühlen) und nimm dem Gegner Steine weg.", "dame": "Dame: Ziehe diagonal, schlage Steine durch Überspringen (Schlagzwang). Am Ende des Brettes wirst du zur Dame.", "schiffe": "Schiffe versenken: Platziere deine Flotte, dann rate abwechselnd Felder des Gegners. Wer zuerst alle Schiffe versenkt, gewinnt.", "maedn": "Mensch ärgere dich nicht: Würfle, ziehe deine Figuren um das Brett und schmeiße andere zurück. Wer zuerst alle vier im Ziel hat, gewinnt.", "uno": "Uno: Lege Karten mit gleicher Farbe oder Zahl. Sonderkarten ändern den Ablauf. Wer zuerst keine Karten mehr hat, gewinnt.", "maler": "Montagsmaler: Einer zeichnet einen Begriff, die anderen raten im Chat. Schnell raten bringt mehr Punkte.", "reakt": "Reaktionstest: Sobald das Signal erscheint, so schnell wie möglich tippen. Zu früh tippen zählt nicht.", "quiz": "Quiz-Duell: Wähle bei jeder Frage eine von vier Antworten. Schnell und richtig bringt die meisten Punkte.", "slf": "Stadt, Land, Fluss: Zu einem Buchstaben Begriffe in allen Kategorien finden, bevor die Zeit abläuft.", "handel": "Handelsstraße: Würfle, kaufe Straßen, Seilbahnen und Mühlen und kassiere Miete. Gehören dir alle Straßen einer Farbe, darfst du bauen. Wer am Ende das meiste Vermögen hat oder als Letzter übrig bleibt, gewinnt.", "galgen": "Galgenmännchen: Rate Buchstaben, um das versteckte Wort zu finden. Zu viele Fehler und das Männchen ist fertig."};
 window.__helpBox=function(k){const t=window.__HELP[k];if(!t)return;const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:360;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';const b=document.createElement('div');b.style.cssText='background:var(--card,#fff);color:var(--fg,#111);border-radius:16px;padding:18px;max-width:360px;width:100%;text-align:left;line-height:1.45';const hd=document.createElement('div');hd.textContent='❓ Spiel erklären';hd.style.cssText='font-weight:800;font-size:1.1rem;margin-bottom:8px';const p=document.createElement('div');p.textContent=t;const c=document.createElement('button');c.textContent='Verstanden';c.style.cssText='margin-top:14px;padding:10px 20px;border-radius:12px;border:0;font:inherit;font-weight:700;background:var(--fg,#111);color:var(--bg,#fff)';c.onclick=()=>o.remove();b.append(hd,p,c);o.append(b);o.addEventListener('click',e=>{if(e.target===o)o.remove()});document.body.appendChild(o)};
 window.__helpBtn=function(k){const old=document.getElementById('ghelp');if(old)old.remove();if(!window.__HELP[k])return;const b=document.createElement('button');b.id='ghelp';b.textContent='❓';b.title='Spiel erklären';b.style.cssText='position:fixed;left:8px;bottom:116px;z-index:101;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1rem;opacity:.8';b.onclick=()=>window.__helpBox(k);document.body.appendChild(b)};
 function closeGame(){const f=document.getElementById('gframe');if(f)f.remove();const gh=document.getElementById('ghelp');if(gh)gh.remove();subs.forEach(u=>{try{u&&u()}catch(e){}});subs=[];document.documentElement.style.overflow='';try{const o=screen.orientation;if(o&&o.unlock)o.unlock()}catch(e){}}
