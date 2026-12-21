@@ -285,7 +285,7 @@ const ADMIN_MAIL='hhuegen@icloud.com',DOM='@hannes-spiele.app';
 const V='10.12.2',B='https://www.gstatic.com/firebasejs/'+V+'/';
 const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load '+u));document.head.appendChild(s)});
 let fs=null,auth=null,uid=null,adminOn=false,dn='',acc=false,ready=null;
-const defName=()=>{let d='';try{d=localStorage.getItem('hub_def')||''}catch(e){}if(!d){d='User'+(1000+Math.floor(Math.random()*90000));try{localStorage.setItem('hub_def',d)}catch(e){}}return d};window.__defName=defName;
+const defName0=()=>{let d='';try{d=localStorage.getItem('hub_def')||''}catch(e){}if(!d){d='User'+(1000+Math.floor(Math.random()*90000));try{localStorage.setItem('hub_def',d)}catch(e){}}return d};const defNameFor=id=>{let x=0;for(const c of String(id))x=(x*31+c.charCodeAt(0))>>>0;return 'User'+(1000+x%90000)};window.__defNameFor=defNameFor;const defName=()=>uid?defNameFor(uid):defName0();window.__defName=defName;
 window.__fbSetName=n=>{dn=n;window.__FBNAME=n;try{if(auth&&auth.currentUser)auth.currentUser.updateProfile({displayName:n})}catch(e){}};
 const key=n=>String(n).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const init=()=>ready||(ready=(async()=>{
@@ -352,7 +352,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='86';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='87';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&!m.gen&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
@@ -475,7 +475,7 @@ const renderPl=()=>{if(PL.style.display==='none')return;const now=Date.now(),on=
   const b=document.createElement('div');b.style.cssText='color:var(--mut);font-size:.85rem';
   b.textContent=on(x)?(x.g&&GN[x.g]?'spielt gerade '+GN[x.g]:'im Hub'):(x.seen?'offline · zuletzt '+ago(x.seen)+(x.g&&GN[x.g]?' bei '+GN[x.g]:''):'offline · noch nicht gesehen');
   r.append(a,b);if(x.id!==id)admActs(x,r);PL.appendChild(r)})};
-let NMAP={};let BN={};const nk=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+let NMAP={};const MIG={};let BN={};const nk=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 let MU={};const act=v=>!!(v&&v.on&&(!v.until||v.until>Date.now()));
 db.collection('bans').onSnapshot(s=>{BN={};s.docs.forEach(d=>{const v=d.data();if(act(v))BN[d.id]=v});renderPl()});
 db.collection('mutes').onSnapshot(s=>{MU={};s.docs.forEach(d=>{const v=d.data();if(act(v))MU[d.id]=v});renderPl()});
@@ -548,8 +548,11 @@ const renderCp=()=>{if(CPLL.style.display==='none')return;CPLL.textContent='';if
 db.collection('clips').onSnapshot(s=>{CPL=s.docs.map(d=>Object.assign({i:d.id},d.data())).filter(c=>c.url).sort((a,b)=>b.ts-a.ts);renderCp()});
 g('cpbtn').onclick=()=>{CPLL.style.display=CPLL.style.display==='none'?'block':'none';renderCp()};
 g('plbtn').onclick=()=>{PL.style.display=PL.style.display==='none'?'block':'none';renderPl()};setInterval(renderPl,10000);
-db.collection('members').onSnapshot(s=>{MB=s.docs.map(d=>Object.assign({id:d.id},d.data())).filter(x=>x.name);renderPl();const v=sel.value;sel.textContent='';s.docs.forEach(d=>{const m=d.data();if(!m||!m.name)return;const o=document.createElement('option');o.value=d.id;o.textContent=m.name+(d.id===id?' (du)':'');sel.appendChild(o)});if(v)sel.value=v});
-db.collection('names').onSnapshot(s=>{NMAP={};s.docs.forEach(d=>{const v=d.data();if(v&&v.id&&v.name)NMAP[v.id]=v.name});renderPl();L.textContent='';let n=0;s.docs.forEach(d=>{const v=d.data();if(!v||!v.name)return;n++;
+const dispN=(i,n)=>NMAP[i]||((n&&n!=='Gast')?n:(window.__defNameFor?window.__defNameFor(i):'User'));
+let NML=false;const fillSel=()=>{MB.forEach(x=>{x.name=dispN(x.id,x.rn);if(NML&&x.rn==='Gast'&&x.id!==id&&!MIG[x.id]){MIG[x.id]=1;db.doc('members/'+x.id).update({name:x.name}).catch(()=>{})}});renderPl();const v=sel.value;sel.textContent='';const seen=new Set();MB.forEach(m=>{seen.add(m.id);const o=document.createElement('option');o.value=m.id;o.textContent=m.name+(m.id===id?' (du)':'');sel.appendChild(o)});Object.keys(NMAP).forEach(i=>{if(seen.has(i))return;const o=document.createElement('option');o.value=i;o.textContent=NMAP[i];sel.appendChild(o)});if(v)sel.value=v};
+db.collection('members').onSnapshot(s=>{MB=s.docs.map(d=>Object.assign({id:d.id,rn:(d.data()||{}).name},d.data())).filter(x=>x.name);fillSel();
+});
+db.collection('names').onSnapshot(s=>{NMAP={};s.docs.forEach(d=>{const v=d.data();if(v&&v.id&&v.name)NMAP[v.id]=v.name});NML=true;fillSel();L.textContent='';let n=0;s.docs.forEach(d=>{const v=d.data();if(!v||!v.name)return;n++;
  const r=document.createElement('div');r.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.25)';
  const t=document.createElement('span');t.textContent=v.name;const x=document.createElement('button');x.textContent='Löschen';x.style.cssText='padding:6px 10px;border-radius:10px;border:0;background:#e5484d;color:#fff;font:inherit;font-weight:600';
  x.onclick=()=>{x.disabled=true;db.doc('names/'+d.id).delete().catch(()=>db.doc('names/'+d.id).set({}).catch(()=>{}))};r.append(t,x);L.appendChild(r)});
