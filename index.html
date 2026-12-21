@@ -184,7 +184,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
   const w=document.createElement('div');w.style.cssText='background:var(--card,#fff);color:var(--fg,#111);border-radius:16px;padding:16px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:8px;font-family:inherit';
   const t=document.createElement('b');t.style.fontSize='1.1rem';
   const cl=document.createElement('button');cl.textContent='Schließen';cl.style.cssText='padding:9px;border:0;border-radius:10px;background:#8883;color:inherit;font:inherit';cl.onclick=()=>o.remove();
-  if(acc){t.textContent=(adminOn?'👑 ':'👤 ')+dn;const p=document.createElement('div');p.style.cssText='font-size:.9rem;opacity:.8';p.textContent=adminOn?'Du bist als Admin angemeldet.':'Dein Konto ist gespeichert. Auf einem anderen Gerät meldest du dich mit Namen und Passwort an.';
+  if(acc){t.textContent=(adminOn?'👑 ':'👤 ')+dn;const p=document.createElement('div');p.style.cssText='font-size:.9rem;opacity:.8';p.textContent=adminOn?'Du bist als Admin angemeldet. Hub Version '+(window.HUB_VERSION||'?')+'.':'Dein Konto ist gespeichert. Auf einem anderen Gerät meldest du dich mit Namen und Passwort an.';
    const lo=document.createElement('button');lo.textContent='Abmelden';lo.style.cssText='padding:11px;border:0;border-radius:10px;background:#e5484d;color:#fff;font:inherit;font-weight:700';lo.onclick=()=>{if(confirm('Wirklich abmelden? Auf diesem Gerät bist du dann wieder anonym.'))window.__fbLogout()};
    w.append(t,p,lo,cl)}
   else{t.textContent='Konto';const p=document.createElement('div');p.style.cssText='font-size:.85rem;opacity:.8';p.textContent='Mit einem Konto behältst du Name, Münzen und Stände auf jedem Gerät. Neu: Name aussuchen und Passwort festlegen. Schon ein Konto: unten anmelden.';
@@ -198,6 +198,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
+<script>window.HUB_VERSION='68';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
