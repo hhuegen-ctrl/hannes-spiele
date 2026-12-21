@@ -128,10 +128,10 @@ const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.s
 let fs=null,auth=null,uid=null,adminOn=false,ready=null;
 const init=()=>ready||(ready=(async()=>{
   await load(B+'firebase-app-compat.js');await load(B+'firebase-auth-compat.js');await load(B+'firebase-firestore-compat.js');
-  firebase.initializeApp(CFG);auth=firebase.auth();fs=firebase.firestore();
+  firebase.initializeApp(CFG);auth=firebase.auth();fs=firebase.firestore();try{fs.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(e){}
   const u=await new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('auth timeout')),12000);const off=auth.onAuthStateChanged(x=>{clearTimeout(t);off();res(x)})});
   let cu=u;if(!cu){cu=(await auth.signInAnonymously()).user}
-  uid=cu.uid;adminOn=!!(cu.email&&!cu.isAnonymous);window.__FB=true;window.__FBADMIN=adminOn;
+  uid=cu.uid;adminOn=!!(cu.email&&!cu.isAnonymous);window.__FB=true;window.__FBADMIN=adminOn;try{fs.doc('data/users/'+uid+'/warm').set({j:'{}',o:uid}).catch(()=>{})}catch(e){}
   if(adminOn){try{await fs.doc('names/hannes').set({j:JSON.stringify({id:uid,name:'Hannes'}),o:uid})}catch(e){}}
   return true})());
 const enc=d=>({j:JSON.stringify(d),o:uid});
