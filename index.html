@@ -131,15 +131,19 @@ document.getElementById('qrb').onclick=()=>{if(document.getElementById('qrov'))r
 /* Firebase-Anbindung: nur aktiv, wenn die Seite NICHT im Claude-Artifact läuft */
 (()=>{if(window.claude)return;
 const CFG={apiKey:"AIzaSyByzTREQKCvxSz-R-Ld2zRl1V64jGxW13g",authDomain:"hannes-spiele.firebaseapp.com",projectId:"hannes-spiele",storageBucket:"hannes-spiele.firebasestorage.app",messagingSenderId:"836649092554",appId:"1:836649092554:web:4e2fdf045062c1b1a6bb33"};
+const ADMIN_MAIL='hhuegen@icloud.com',DOM='@hannes-spiele.app';
 const V='10.12.2',B='https://www.gstatic.com/firebasejs/'+V+'/';
 const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load '+u));document.head.appendChild(s)});
-let fs=null,auth=null,uid=null,adminOn=false,ready=null;
+let fs=null,auth=null,uid=null,adminOn=false,dn='',acc=false,ready=null;
+const key=n=>String(n).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const init=()=>ready||(ready=(async()=>{
   await load(B+'firebase-app-compat.js');await load(B+'firebase-auth-compat.js');await load(B+'firebase-firestore-compat.js');
   firebase.initializeApp(CFG);auth=firebase.auth();fs=firebase.firestore();try{fs.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(e){}
   const u=await new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('auth timeout')),12000);const off=auth.onAuthStateChanged(x=>{clearTimeout(t);off();res(x)})});
   let cu=u;if(!cu){cu=(await auth.signInAnonymously()).user}
-  uid=cu.uid;adminOn=!!(cu.email&&!cu.isAnonymous);window.__FB=true;window.__FBADMIN=adminOn;try{fs.doc('data/users/'+uid+'/warm').set({j:'{}',o:uid}).catch(()=>{})}catch(e){}
+  uid=cu.uid;adminOn=!!(cu.email&&cu.email===ADMIN_MAIL);acc=!!(cu.email&&!cu.isAnonymous);dn=adminOn?'Hannes':(cu.displayName||'');
+  window.__FB=true;window.__FBADMIN=adminOn;window.__FBACC=acc;window.__FBNAME=dn;
+  try{fs.doc('data/users/'+uid+'/warm').set({j:'{}',o:uid}).catch(()=>{})}catch(e){}
   if(adminOn){try{await fs.doc('names/hannes').set({j:JSON.stringify({id:uid,name:'Hannes'}),o:uid})}catch(e){}}
   return true})());
 const enc=d=>({j:JSON.stringify(d),o:uid});
@@ -154,24 +158,40 @@ const doc=p=>{const r=()=>fs.doc(p);return{
 const coll=p=>({onSnapshot:(cb,er)=>fs.collection(p).onSnapshot(s=>cb({docs:s.docs.map(x=>({id:x.id,data:()=>dec(x)})).filter(x=>x.data()!==undefined),empty:s.empty,size:s.size}),e=>{if(er)er(e)}),
  get:async()=>{const s=await fs.collection(p).get();return{docs:s.docs.map(x=>({id:x.id,data:()=>dec(x)}))}}});
 const db={doc,collection:coll};
-const user={me:async()=>({id:uid,name:adminOn?'Hannes':''}),id:async()=>uid,isOwner:async()=>adminOn,canEdit:async()=>adminOn,can:async()=>true};
+const user={me:async()=>({id:uid,name:dn}),id:async()=>uid,isOwner:async()=>adminOn,canEdit:async()=>adminOn,can:async()=>true};
 window.claude={use:async k=>{if(k!=='db'&&k!=='user')return null;try{await init()}catch(e){console.warn('Firebase nicht verfügbar',e);return null}return k==='db'?db:user}};
-/* Admin-Anmeldung */
-window.__fbLogin=async(m,p)=>{await init();const c=await auth.signInWithEmailAndPassword(m,p);return !!c.user};
-window.__fbLogout=async()=>{await init();await auth.signOut();location.reload()};
-const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textContent='🔑';b.title='Admin-Anmeldung';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:50;width:34px;height:34px;border-radius:50%;border:0;background:#0003;color:inherit;font-size:16px;opacity:.55';
+const mailFor=k=>k==='hannes'?ADMIN_MAIL:k+DOM;
+/* Konto: erstellen (aus anonymer Sitzung, Daten bleiben) oder anmelden (neues Gerät) */
+window.__fbAccount=async(mode,name,pw)=>{await init();name=String(name||'').trim().slice(0,16);const k=key(name);
+  if(!k)throw new Error('Bitte einen Namen eingeben.');
+  if(String(pw||'').length<6)throw new Error('Das Passwort braucht mindestens 6 Zeichen.');
+  if(mode==='login'){try{await auth.signInWithEmailAndPassword(mailFor(k),pw)}catch(e){throw new Error('Name oder Passwort stimmt nicht.')}return true}
+  if(k==='hannes')throw new Error('Dieser Name ist vergeben.');
+  if(acc)throw new Error('Du bist schon angemeldet.');
+  const r=fs.doc('names/'+k),s=await r.get();if(s.exists){const d=dec(s);if(d&&d.id&&d.id!==uid)throw new Error('Dieser Name ist schon vergeben.')}
+  try{await auth.currentUser.linkWithCredential(firebase.auth.EmailAuthProvider.credential(mailFor(k),pw))}
+  catch(e){if(e&&e.code==='auth/email-already-in-use')throw new Error('Dieser Name ist schon vergeben.');if(e&&e.code==='auth/weak-password')throw new Error('Das Passwort ist zu schwach.');throw new Error('Konto konnte nicht erstellt werden.')}
+  try{await auth.currentUser.updateProfile({displayName:name})}catch(e){}
+  try{await r.set(enc({id:uid,name:name}))}catch(e){}
+  return true};
+window.__fbLogout=async()=>{await init();await auth.signOut();try{localStorage.removeItem('hub_name')}catch(e){}location.reload()};
+const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textContent='🔑';b.title='Konto';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:50;width:36px;height:36px;border-radius:50%;border:0;background:#0003;color:inherit;font-size:17px;opacity:.6';
  b.onclick=async()=>{try{await init()}catch(e){alert('Online-Verbindung nicht verfügbar.');return}
-  if(window.__FBADMIN){if(confirm('Als Admin abmelden?'))window.__fbLogout();return}
-  const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:300;background:#000a;display:flex;align-items:center;justify-content:center;padding:18px';
+  const o=document.createElement('div');o.id='fbov';o.style.cssText='position:fixed;inset:0;z-index:300;background:#000a;display:flex;align-items:center;justify-content:center;padding:18px';
+  o.onclick=e=>{if(e.target===o)o.remove()};
   const w=document.createElement('div');w.style.cssText='background:var(--card,#fff);color:var(--fg,#111);border-radius:16px;padding:16px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:8px;font-family:inherit';
-  const t=document.createElement('b');t.textContent='Admin-Anmeldung';const e=document.createElement('input');e.type='email';e.placeholder='E-Mail';const pw=document.createElement('input');pw.type='password';pw.placeholder='Passwort';
-  [e,pw].forEach(i=>i.style.cssText='padding:10px;border-radius:10px;border:1px solid #8886;font:inherit;background:transparent;color:inherit');
-  const ms=document.createElement('div');ms.style.cssText='min-height:1.2em;color:#e5484d;font-size:.85rem';
-  const go=document.createElement('button');go.textContent='Anmelden';go.style.cssText='padding:11px;border:0;border-radius:10px;background:#2563eb;color:#fff;font:inherit;font-weight:700';
-  const cl=document.createElement('button');cl.textContent='Abbrechen';cl.style.cssText='padding:9px;border:0;border-radius:10px;background:#8883;color:inherit;font:inherit';
-  cl.onclick=()=>o.remove();
-  go.onclick=async()=>{ms.textContent='';go.disabled=true;try{await window.__fbLogin(e.value.trim(),pw.value);location.reload()}catch(x){ms.textContent='Anmeldung fehlgeschlagen.';go.disabled=false}};
-  w.append(t,e,pw,ms,go,cl);o.appendChild(w);document.body.appendChild(o)};
+  const t=document.createElement('b');t.style.fontSize='1.1rem';
+  const cl=document.createElement('button');cl.textContent='Schließen';cl.style.cssText='padding:9px;border:0;border-radius:10px;background:#8883;color:inherit;font:inherit';cl.onclick=()=>o.remove();
+  if(acc){t.textContent=(adminOn?'👑 ':'👤 ')+dn;const p=document.createElement('div');p.style.cssText='font-size:.9rem;opacity:.8';p.textContent=adminOn?'Du bist als Admin angemeldet.':'Dein Konto ist gespeichert. Auf einem anderen Gerät meldest du dich mit Namen und Passwort an.';
+   const lo=document.createElement('button');lo.textContent='Abmelden';lo.style.cssText='padding:11px;border:0;border-radius:10px;background:#e5484d;color:#fff;font:inherit;font-weight:700';lo.onclick=()=>{if(confirm('Wirklich abmelden? Auf diesem Gerät bist du dann wieder anonym.'))window.__fbLogout()};
+   w.append(t,p,lo,cl)}
+  else{t.textContent='Konto';const p=document.createElement('div');p.style.cssText='font-size:.85rem;opacity:.8';p.textContent='Mit einem Konto behältst du Name, Münzen und Stände auf jedem Gerät. Neu: Name aussuchen und Passwort festlegen. Schon ein Konto: unten anmelden.';
+   const ni=document.createElement('input');ni.placeholder='Name (max. 16 Zeichen)';ni.maxLength=16;const pw=document.createElement('input');pw.type='password';pw.placeholder='Passwort (mind. 6 Zeichen)';
+   [ni,pw].forEach(i=>i.style.cssText='padding:10px;border-radius:10px;border:1px solid #8886;font:inherit;background:transparent;color:inherit');
+   const ms=document.createElement('div');ms.style.cssText='min-height:1.2em;color:#e5484d;font-size:.85rem';
+   const mk=(txt,bg,mode)=>{const x=document.createElement('button');x.textContent=txt;x.style.cssText='padding:11px;border:0;border-radius:10px;background:'+bg+';color:#fff;font:inherit;font-weight:700';x.onclick=async()=>{ms.textContent='';x.disabled=true;try{await window.__fbAccount(mode,ni.value,pw.value);location.reload()}catch(e){ms.textContent=e.message||'Das hat nicht geklappt.';x.disabled=false}};return x};
+   w.append(t,p,ni,pw,ms,mk('Konto erstellen','#2563eb','create'),mk('Anmelden (neues Gerät)','#16a34a','login'),cl)}
+  o.appendChild(w);document.body.appendChild(o)};
  document.body.appendChild(b)};
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
