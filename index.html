@@ -198,7 +198,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='69';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='70';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
@@ -8508,14 +8508,13 @@ b.onclick=()=>{p.style.display=p.style.display==='none'?'block':'none'};
 function apply(){const m=M[cur];b.textContent=m[0]+' '+m[1];
  const iw=innerWidth,ih=innerHeight,port=ih>iw;
  let fr;if(cur==='pc')fr='#gframe{left:50%!important;right:auto!important;width:min(100%,'+m[2]+'px)!important;transform:translateX(-50%)}';
- else if(port)fr='#gframe{left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:'+ih+'px!important;height:'+iw+'px!important;transform-origin:0 0!important;transform:translateX('+iw+'px) rotate(90deg)!important}';
  else fr='#gframe{left:0!important;right:0!important;width:100%!important;transform:none!important}';
  st.textContent='body{max-width:'+Math.round(m[2]>520?m[2]*0.62+120:520)+'px!important}'+fr;
  p.querySelectorAll('button').forEach(o=>o.style.background=o.dataset.m===cur?'#ede9fe':'none');
  const f=document.getElementById('gframe');if(f){const z=()=>{try{const d=f.contentDocument.documentElement;d.style.zoom=m[3]===1?'':m[3]}catch(e){}};z();f.onload=z}}
 function set(k){cur=k;try{localStorage.setItem('dev_mode',k)}catch(e){}apply()}
 window.__devApply=apply;addEventListener('resize',apply);addEventListener('orientationchange',()=>setTimeout(apply,200));
-window.__devFs=()=>{if(cur==='pc')return;try{if(!matchMedia('(pointer:coarse)').matches)return;const d=document.documentElement;Promise.resolve(d.requestFullscreen?d.requestFullscreen():null).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}};
+window.__devFs=()=>{return;try{if(!matchMedia('(pointer:coarse)').matches)return;const d=document.documentElement;Promise.resolve(d.requestFullscreen?d.requestFullscreen():null).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}};
 window.__devFsOff=()=>{try{if(document.fullscreenElement)document.exitFullscreen();if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}};
 apply()})();</script>
 <script>
