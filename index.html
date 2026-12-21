@@ -200,7 +200,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='78';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='79';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
@@ -487,7 +487,7 @@ window.claude={use:async nm=>{if(nm==='db'||nm==='user'){const ok=await call('us
 })();
 </script>
 <script type="text/plain" id="gs_c4"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Vier gewinnt</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Vier gewinnt</title>
 <meta name="claude:search" content="Vier gewinnt: Wirf abwechselnd Steine in die Spalten und bilde als Erster eine Viererreihe. Spiel für zwei Spieler gegen den Computer in drei Stufen oder online mit einem Freund. Connect Four.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -519,7 +519,7 @@ svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .ov b.h{display:block;margin-top:8px}
 .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}
 .seat{display:block;width:100%;text-align:left;margin:6px 0}
-</style>
+@media (min-width:700px){body{max-width:none!important;padding-left:4vw!important;padding-right:4vw!important}h1{display:none}svg{max-width:min(100%,calc(100vh/1.2 - 170px))!important;margin-left:auto;margin-right:auto}}@media (min-width:700px) and (min-height:880px){html{zoom:1.2}}@media (min-width:700px) and (min-height:1050px){html{zoom:1.4}}</style>
 
 </head><body>
 <div class="top"><a href="#" onclick="parent.postMessage({gk:'c4',t:'home'},'*');return false">🏠 Start</a><button id="acb">👤 Gast</button></div>
@@ -860,7 +860,7 @@ boot();
 </body></html>
 </script>
 <script type="text/plain" id="gs_muehle"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Mühle</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Mühle</title>
 <meta name="claude:search" content="Mühle: Klassisches Brettspiel für zwei Spieler. Setze Steine, bilde Mühlen und nimm dem Gegner Steine weg. Gegen den Computer in drei Stufen oder online mit einem Freund.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -892,7 +892,7 @@ svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .ov b.h{display:block;margin-top:8px}
 .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}
 .seat{display:block;width:100%;text-align:left;margin:6px 0}
-</style>
+@media (min-width:700px){body{max-width:none!important;padding-left:4vw!important;padding-right:4vw!important}h1{display:none}svg{max-width:min(100%,calc(100vh/1.2 - 170px))!important;margin-left:auto;margin-right:auto}}@media (min-width:700px) and (min-height:880px){html{zoom:1.2}}@media (min-width:700px) and (min-height:1050px){html{zoom:1.4}}</style>
 
 </head><body>
 <div class="top"><a href="#" onclick="parent.postMessage({gk:'muehle',t:'home'},'*');return false">🏠 Start</a><button id="acb">👤 Gast</button></div>
@@ -1246,7 +1246,7 @@ boot();
 </body></html>
 </script>
 <script type="text/plain" id="gs_dame"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Dame</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Dame</title>
 <meta name="claude:search" content="Dame: Klassisches Brettspiel mit Schlagzwang und Damen auf einem 8x8-Brett. Gegen den Computer in drei Stufen oder online mit einem Freund. Checkers.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -1278,7 +1278,7 @@ svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .ov b.h{display:block;margin-top:8px}
 .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}
 .seat{display:block;width:100%;text-align:left;margin:6px 0}
-</style>
+@media (min-width:700px){body{max-width:none!important;padding-left:4vw!important;padding-right:4vw!important}h1{display:none}svg{max-width:min(100%,calc(100vh/1.2 - 170px))!important;margin-left:auto;margin-right:auto}}@media (min-width:700px) and (min-height:880px){html{zoom:1.2}}@media (min-width:700px) and (min-height:1050px){html{zoom:1.4}}</style>
 
 </head><body>
 <div class="top"><a href="#" onclick="parent.postMessage({gk:'dame',t:'home'},'*');return false">🏠 Start</a><button id="acb">👤 Gast</button></div>
@@ -1629,7 +1629,7 @@ boot();
 </body></html>
 </script>
 <script type="text/plain" id="gs_schiffe"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Schiffe versenken</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Schiffe versenken</title>
 <meta name="claude:search" content="Schiffe versenken: Verstecke deine Flotte und rate, wo die Schiffe des Gegners liegen. Gegen den Computer in drei Stufen oder online mit einem Freund. Battleship.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -1661,7 +1661,7 @@ svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .ov b.h{display:block;margin-top:8px}
 .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}
 .seat{display:block;width:100%;text-align:left;margin:6px 0}
-</style>
+@media (min-width:700px){body{max-width:none!important;padding-left:4vw!important;padding-right:4vw!important}h1{display:none}svg{max-width:min(100%,calc(100vh/1.2 - 170px))!important;margin-left:auto;margin-right:auto}}@media (min-width:700px) and (min-height:880px){html{zoom:1.2}}@media (min-width:700px) and (min-height:1050px){html{zoom:1.4}}</style>
 
 </head><body>
 <div class="top"><a href="#" onclick="parent.postMessage({gk:'schiffe',t:'home'},'*');return false">🏠 Start</a><button id="acb">👤 Gast</button></div>
@@ -2060,7 +2060,7 @@ boot();
 </body></html>
 </script>
 <script type="text/plain" id="gs_maedn"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Mensch ärgere dich nicht</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Mensch ärgere dich nicht</title>
 <meta name="claude:search" content="Mensch ärgere dich nicht: Würfelspiel für 2 bis 4 Spieler. Bring alle vier Figuren ins Ziel und wirf die anderen zurück. Auch mit Computer-Gegnern oder online mit Freunden. Ludo.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -2092,7 +2092,7 @@ svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .ov b.h{display:block;margin-top:8px}
 .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}
 .seat{display:block;width:100%;text-align:left;margin:6px 0}
-</style>
+@media (min-width:700px){body{max-width:none!important;padding-left:4vw!important;padding-right:4vw!important}h1{display:none}svg{max-width:min(100%,calc(100vh/1.2 - 170px))!important;margin-left:auto;margin-right:auto}}@media (min-width:700px) and (min-height:880px){html{zoom:1.2}}@media (min-width:700px) and (min-height:1050px){html{zoom:1.4}}</style>
 
 </head><body>
 <div class="top"><a href="#" onclick="parent.postMessage({gk:'maedn',t:'home'},'*');return false">🏠 Start</a><button id="acb">👤 Gast</button></div>
@@ -2461,7 +2461,7 @@ boot();
 </body></html>
 </script>
 <script type="text/plain" id="gs_uno"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Uno</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Uno</title>
 <meta name="claude:search" content="Uno: Kartenspiel für 2 bis 4 Spieler. Lege Karten gleicher Farbe oder Zahl, nutze Aussetzen, Richtungswechsel, +2, +4 und Farbwahl. Wer zuerst keine Karten mehr hat, gewinnt. Mit Computer-Gegnern in drei Stufen oder online mit Freunden.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -2493,7 +2493,7 @@ svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .ov b.h{display:block;margin-top:8px}
 .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}
 .seat{display:block;width:100%;text-align:left;margin:6px 0}
-</style>
+@media (min-width:700px){body{max-width:none!important;padding-left:4vw!important;padding-right:4vw!important}h1{display:none}svg{max-width:min(100%,calc(100vh/1.2 - 170px))!important;margin-left:auto;margin-right:auto}}@media (min-width:700px) and (min-height:880px){html{zoom:1.2}}@media (min-width:700px) and (min-height:1050px){html{zoom:1.4}}@media (min-width:700px){.fanrow{zoom:1.25}}</style>
 
 </head><body>
 <div class="top"><a href="#" onclick="parent.postMessage({gk:'uno',t:'home'},'*');return false">🏠 Start</a><button id="acb">👤 Gast</button></div>
@@ -2892,7 +2892,7 @@ const CFG={key:'uno',title:'Uno',fill:true,
     window.__morph($('gm'),`<div class="card"><div style="display:grid;grid-template-columns:70px 1fr 70px;align-items:center;justify-items:center;gap:4px 0"><div style="grid-column:1/4">${seat(pos.top,'top')}</div><div>${seat(pos.left,'left')}</div><div style="display:flex;gap:14px;align-items:center;margin:6px 0">${back(S.deck.length)}${pile}</div><div>${seat(pos.right,'right')}</div></div>
       <div style="text-align:center;font-weight:700">Aktuelle Farbe: <span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${CC[S.col]};vertical-align:middle"></span> ${CN[S.col]} · Richtung ${S.dir>0?'↻':'↺'}</div></div>
       ${my!==null?`<div class="card"><div class="lab" style="margin:0 0 6px">Deine Karten (${mine.length})</div><div class="fanrow" style="margin:10px 0 4px">${hand}</div><div class="row">${ctl}</div></div>`:''}`);
-    document.querySelectorAll('#gm .fanrow').forEach(e=>window.__fan(e));
+    document.querySelectorAll('#gm .fanrow').forEach(e=>window.__fan(e,{tight:true,maxA:18}));
     try{const pd=S.disc.length,pr=window.__unoPrev,tg=$('pile');if(pr&&pr.gid===S.gid&&pd>pr.d&&S.last>=0&&tg&&!document.hidden){const tr=tg.getBoundingClientRect(),pt=$('ptop');let fr=null;
       if(S.last===my&&window.__unoFrom)fr=window.__unoFrom;else{const se=$('seat'+S.last);if(se){const r=se.getBoundingClientRect();fr={left:r.left+r.width/2-15,top:r.top+r.height/2-21,width:30,height:42}}}
       if(fr&&fr.width){const el=document.createElement('div');el.style.cssText='position:fixed;z-index:400;pointer-events:none;left:'+tr.left+'px;top:'+tr.top+'px;width:72px;height:102px;will-change:transform;filter:drop-shadow(0 8px 10px #0006)';el.innerHTML=face(top,true,null);document.body.appendChild(el);if(pt)pt.style.opacity='0';
@@ -2916,7 +2916,7 @@ boot();
 </body></html>
 </script>
 <script type="text/plain" id="gs_maler"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Montagsmaler</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Montagsmaler</title>
 <meta name="claude:search" content="Montagsmaler: Einer zeichnet ein Wort, die anderen raten live. Zeichenspiel für 2 bis 4 Spieler online auf allen Geräten. Pictionary, Scribble.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -2948,7 +2948,7 @@ svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .ov b.h{display:block;margin-top:8px}
 .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}
 .seat{display:block;width:100%;text-align:left;margin:6px 0}
-</style>
+@media (min-width:700px){body{max-width:none!important;padding-left:4vw!important;padding-right:4vw!important}h1{display:none}svg{max-width:min(100%,calc(100vh/1.2 - 170px))!important;margin-left:auto;margin-right:auto}}@media (min-width:700px) and (min-height:880px){html{zoom:1.2}}@media (min-width:700px) and (min-height:1050px){html{zoom:1.4}}</style>
 
 </head><body>
 <div class="top"><a href="#" onclick="parent.postMessage({gk:'maler',t:'home'},'*');return false">🏠 Start</a><button id="acb">👤 Gast</button></div>
@@ -3353,7 +3353,7 @@ boot();
 </body></html>
 </script>
 <script type="text/plain" id="gs_reakt"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Reaktionstest</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Reaktionstest</title>
 <meta name="claude:search" content="Reaktionstest: Wer tippt nach dem Signal zuerst? Schnelles Spiel für 1 bis 4 Spieler online, passend zum Tipp-Rennen.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -3385,7 +3385,7 @@ svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .ov b.h{display:block;margin-top:8px}
 .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}
 .seat{display:block;width:100%;text-align:left;margin:6px 0}
-</style>
+@media (min-width:700px){body{max-width:none!important;padding-left:4vw!important;padding-right:4vw!important}h1{display:none}svg{max-width:min(100%,calc(100vh/1.2 - 170px))!important;margin-left:auto;margin-right:auto}}@media (min-width:700px) and (min-height:880px){html{zoom:1.2}}@media (min-width:700px) and (min-height:1050px){html{zoom:1.4}}</style>
 
 </head><body>
 <div class="top"><a href="#" onclick="parent.postMessage({gk:'reakt',t:'home'},'*');return false">🏠 Start</a><button id="acb">👤 Gast</button></div>
@@ -3702,7 +3702,7 @@ boot();
 </body></html>
 </script>
 <script type="text/plain" id="gs_quiz"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Quiz-Duell</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Quiz-Duell</title>
 <meta name="claude:search" content="Quiz-Duell: Fragen mit vier Antworten. Wer schneller und richtig antwortet, bekommt mehr Punkte. Für 1 bis 4 Spieler online.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -3734,7 +3734,7 @@ svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .ov b.h{display:block;margin-top:8px}
 .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}
 .seat{display:block;width:100%;text-align:left;margin:6px 0}
-</style>
+@media (min-width:700px){body{max-width:none!important;padding-left:4vw!important;padding-right:4vw!important}h1{display:none}svg{max-width:min(100%,calc(100vh/1.2 - 170px))!important;margin-left:auto;margin-right:auto}}@media (min-width:700px) and (min-height:880px){html{zoom:1.2}}@media (min-width:700px) and (min-height:1050px){html{zoom:1.4}}</style>
 
 </head><body>
 <div class="top"><a href="#" onclick="parent.postMessage({gk:'quiz',t:'home'},'*');return false">🏠 Start</a><button id="acb">👤 Gast</button></div>
@@ -4048,7 +4048,7 @@ boot();
 </body></html>
 </script>
 <script type="text/plain" id="gs_slf"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Stadt, Land, Fluss</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Stadt, Land, Fluss</title>
 <meta name="claude:search" content="Stadt, Land, Fluss: Wortspiel für 1 bis 4 Spieler mit Zeitlimit. Finde zu jedem Buchstaben Stadt, Land, Fluss, Tier und Beruf.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -4080,7 +4080,7 @@ svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .ov b.h{display:block;margin-top:8px}
 .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}
 .seat{display:block;width:100%;text-align:left;margin:6px 0}
-</style>
+@media (min-width:700px){body{max-width:none!important;padding-left:4vw!important;padding-right:4vw!important}h1{display:none}svg{max-width:min(100%,calc(100vh/1.2 - 170px))!important;margin-left:auto;margin-right:auto}}@media (min-width:700px) and (min-height:880px){html{zoom:1.2}}@media (min-width:700px) and (min-height:1050px){html{zoom:1.4}}</style>
 
 </head><body>
 <div class="top"><a href="#" onclick="parent.postMessage({gk:'slf',t:'home'},'*');return false">🏠 Start</a><button id="acb">👤 Gast</button></div>
@@ -4407,7 +4407,7 @@ boot();
 </body></html>
 </script>
 <script type="text/plain" id="gs_galgen"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Galgenmännchen</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Galgenmännchen</title>
 <meta name="claude:search" content="Galgenmännchen: Einer denkt sich ein Wort aus, die anderen raten Buchstaben. Wer bin ich Ratespiel für 2 bis 4 Spieler online.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -4439,7 +4439,7 @@ svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .ov b.h{display:block;margin-top:8px}
 .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}
 .seat{display:block;width:100%;text-align:left;margin:6px 0}
-</style>
+@media (min-width:700px){body{max-width:none!important;padding-left:4vw!important;padding-right:4vw!important}h1{display:none}svg{max-width:min(100%,calc(100vh/1.2 - 170px))!important;margin-left:auto;margin-right:auto}}@media (min-width:700px) and (min-height:880px){html{zoom:1.2}}@media (min-width:700px) and (min-height:1050px){html{zoom:1.4}}</style>
 
 </head><body>
 <div class="top"><a href="#" onclick="parent.postMessage({gk:'galgen',t:'home'},'*');return false">🏠 Start</a><button id="acb">👤 Gast</button></div>
@@ -7505,7 +7505,7 @@ init();
 <@@/script></body></html>
 </script>
 <script type="text/plain" id="gs_cat"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Cat</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Cat</title>
 <meta name="claude:search" content="Cat ist ein Online-Brettspiel für 4 Spieler in 2 Teams nach den Regeln von Dog (Brändi Dog). Mit Spielkarten bewegt man vier Figuren um einen runden Spielplan ins Ziel, auch gegen Computer-Gegner. Ähnlich wie Mensch ärgere dich nicht, aber mit Kartenspiel.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -7545,7 +7545,7 @@ svg{width:100%;height:auto;display:block}
 .row{display:flex;align-items:center;gap:10px;margin:8px 0}
 .row .c{flex:none}
 #lay{background:#30a46c;color:#fff;padding:12px 18px;font-size:1rem}
-</style></head><body>
+@media (min-width:800px) and (min-aspect-ratio:11/10){html,body{height:100%}body{max-width:none!important;margin:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) clamp(380px,34vw,560px);grid-template-rows:auto auto auto auto 1fr;column-gap:12px;height:100vh;overflow:hidden;padding:8px 12px!important}body>*{grid-column:2}.bdc{grid-column:1!important;grid-row:1/-1!important;display:flex;align-items:center;justify-content:center;min-height:0;margin:0!important}.bdc svg{height:calc(100vh - 40px);width:auto;max-width:100%}#side{grid-column:2;overflow:auto;min-height:0}#me{position:static!important}}@media (min-width:1000px) and (min-aspect-ratio:11/10){body>*:not(.bdc):not(script):not(style){zoom:1.3}}@media (min-width:1500px) and (min-aspect-ratio:11/10){body>*:not(.bdc):not(script):not(style){zoom:1.6}}#lay{width:100%;margin-top:8px;padding:15px 10px!important;font-size:1.15rem!important;font-weight:800;background:#30a46c!important;color:#fff!important;border-radius:14px}#lay:disabled{opacity:.35}</style></head><body>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><a href="#" onclick="parent.postMessage({gk:'cat',t:'home'},'*');return false" style="display:inline-block;color:var(--mut);text-decoration:none;font-weight:600">🏠 Start</a><button id="acb" style="padding:8px 12px;border-radius:20px;border:0;background:var(--card);color:var(--fg);font:inherit;font-weight:700">👤 Gast</button></div>
 <style>#am{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);padding:16px;overflow:auto}#am .bx{max-width:340px;margin:60px auto;background:var(--card);color:var(--fg);border-radius:16px;padding:16px}#am .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}</style>
 <div id="am" hidden><div class="bx"><div style="font-size:1.2rem;font-weight:800" id="ac_n"></div><div style="color:var(--mut);margin:2px 0 8px;font-size:.9rem">Deine Statistik in diesem Spiel</div><div class="ar"><span>🏆 Siege</span><b id="ac_w">0</b></div><div class="ar"><span>💔 Niederlagen</span><b id="ac_l">0</b></div><div class="ar"><span>🤝 Unentschieden</span><b id="ac_d">0</b></div><div class="ar"><span>🪙 Münzen</span><b id="ac_c">0</b></div><div class="ar"><span>📅 Heute verdient</span><b id="ac_td">–</b></div><div class="ar"><span>🎮 Spiele gesamt</span><b id="ac_t">0</b></div><div style="color:var(--mut);font-size:.8rem;margin-top:8px">Die Statistik wird nur gespeichert, wenn du in Claude angemeldet bist.</div><button id="ac_x" style="width:100%;margin-top:12px;padding:11px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700">Schließen</button></div></div>
@@ -7599,13 +7599,13 @@ accDraw();
 <h1>🐱 Cat</h1>
 <div id="st"></div>
 <div class="card" id="tbl" hidden></div><div class="card bdc"><svg id="bd" viewBox="0 0 400 400"></svg></div>
-<div class="card" id="me" hidden><div id="hint" style="font-weight:700;margin-bottom:4px"></div><div class="hand" id="hand"></div><div class="modes" id="modes"></div><button class="m" id="hp" style="margin-right:6px">💡 Helfer aktivieren</button><button class="m" id="ab" style="background:var(--ring);color:var(--fg)">Spiel neu starten</button></div>
+<div id="side"><div class="card" id="me" hidden><div id="hint" style="font-weight:700;margin-bottom:4px"></div><div class="hand" id="hand"></div><div class="modes" id="modes"></div><button class="m" id="hp" style="margin-right:6px">💡 Helfer aktivieren</button><button class="m" id="ab" style="background:var(--ring);color:var(--fg)">Spiel neu starten</button></div>
 <div id="log"></div>
 <div class="card" id="join" hidden><input id="name" maxlength="16" placeholder="Dein Name"><div class="g" id="slots"></div></div>
 <div class="card" id="df" hidden><div class="modes"><span>Computer-Stärke:</span><span id="dl" class="modes"></span></div></div>
 <button class="b" id="go" style="width:100%;background:var(--fg);color:var(--bg)" hidden></button>
 <button class="b" id="go2" style="width:100%;background:var(--fg);color:var(--bg);margin-top:8px" hidden>Mit Computer spielen</button>
-<p id="msg"></p>
+<p id="msg"></p></div>
 <button id="rb" aria-label="Regeln">?</button>
 <button id="sb" aria-label="Einstellungen">⚙️</button>
 <div id="sm" hidden><div class="card"><b style="margin-top:0">Einstellungen: alle Karten</b><div id="cl"></div><button class="m" id="sc" style="margin-top:10px;width:100%">Schließen</button></div></div>
@@ -7755,25 +7755,25 @@ try{const T=$('tbl');if(T){if(S.st!=='play'||!S.hands){T.hidden=true}else{T.hidd
     S.hands[seat].forEach(c=>{const b=document.createElement('button');b.className='c'+(red(c)?' r':'')+(hint&&hint.c===c?' hi':'')+((sw?gv===c:sel===c)?' on':'');b.style.setProperty('--cc',CC[rk(c)]||'#888');
       b.innerHTML=cardIn(c);
       b.disabled=sw?false:(!myTurn()||!!seven);b.onclick=()=>{if(sw)giveCard(c);else{if(sel===c){sel=mode=first=stage=null;render();return}const ps=sel;sel=c;mode=null;first=null;stage=null;if(!modesOf(c).some(m=>cands(m).length)){sel=null;render();$('hint').textContent='Diese Karte kann gerade nicht gespielt werden.';return}auto();if(stage&&stage.k!=='sv'&&stage.k!=='sw'){layCard();return}render()}};hd.appendChild(b)});
-    if(!sw&&myTurn()){const lay=()=>{const b=document.createElement('button');b.className='m';b.id='lay';b.textContent='Karte legen';b.disabled=!stage;b.onclick=layCard;mo.appendChild(b)};
+    if(!sw&&myTurn()){const lay=()=>{const b=document.createElement('button');b.className='m';b.id='lay';b.textContent='Karte legen';b.disabled=!stage;b.onclick=layCard;b.className='';mo.appendChild(b)};
       if(seven){const i=document.createElement('span');i.textContent=seven.left?'7: noch '+seven.left+' Schritt(e), tippe auf Figuren ':'7 fertig! ';mo.appendChild(i);
         const b=document.createElement('button');b.className='m';b.textContent='Zurück';b.onclick=()=>{seven=null;mode=null;stage=null;render()};mo.appendChild(b)}
       else if(!hasLegal()){const b=document.createElement('button');b.className='m';b.textContent='Keine Karte spielbar: abwerfen';b.onclick=pass;mo.appendChild(b)}
       else if(sel)modesOf(sel).forEach(m=>{const b=document.createElement('button');b.className='m';b.textContent=label(m);b.disabled=!cands(m).length;
-        b.onclick=()=>{mode=m;first=null;stage=null;auto();if(stage&&stage.k!=='sv'&&stage.k!=='sw'){layCard();return}render()};mo.appendChild(b)});}}
+        b.onclick=()=>{mode=m;first=null;stage=null;auto();render()};mo.appendChild(b)});if(sel&&(seven||hasLegal()))lay()}}
   if(!hd.children.length){hdR.classList.remove('fanbox');hdR.style.height='';hdR.style.marginBottom=''}window.__morph(hdR,hd);window.__morph(moR,mo);window.__fan(hdR,{tight:true,maxA:15});
   const go=$('go');go.hidden=!((S.st==='lobby'&&seat!==null&&n===4)||S.st==='done');go.textContent=S.st==='done'?'Neues Spiel':'Spiel starten';
   $('go2').hidden=!(S.st==='lobby'&&seat!==null&&n<4);
   botTick();swapTick();if(S.st==='done'&&seat!==null&&S.gid)accRec(S.gid,S.win===seat%2?'w':'l');
 }
 $('bd').onclick=e=>{const g=e.target.closest('[data-s]');if(!g||!myTurn()||!mode)return;const s=+g.dataset.s,i=+g.dataset.i,P=V(),has=a=>a.some(v=>v[0]===s&&v[1]===i);
-  if(mode.k==='mv'){if(has(cands(mode))){stage={k:'mv',s,i,n:mode.n};layCard()}}
-  else if(mode.k==='st'){if(has(cands(mode))){stage={k:'st',s,i};layCard()}}
+  if(mode.k==='mv'){if(has(cands(mode))){stage={k:'mv',s,i,n:mode.n};render()}}
+  else if(mode.k==='st'){if(has(cands(mode))){stage={k:'st',s,i};render()}}
   else if(mode.k==='sv'){if(!has(cands(mode,P))||(seven&&!seven.left))return;
     const L=seven||(seven={T:clone(S),left:7}),q=L.T.pc[s][i],t=mvTo(L.T,s,i,1);q.p=t;q.s=false;if(t<64)kill(L.T,pos(s,t),[s,i]);L.left--;
-    if(!L.left){stage={k:'sv'};layCard();return}render()}
+    if(!L.left)stage={k:'sv'};render()}
   else if(!first){if(has(cands(mode))){first=[s,i];render()}}
-  else if(has(targets(P,first[0],first[1]))){stage={k:'sw',s:first[0],i:first[1],t:[s,i]};layCard()}};
+  else if(has(targets(P,first[0],first[1]))){stage={k:'sw',s:first[0],i:first[1],t:[s,i]};render()}};
 $('go').onclick=()=>{if(S.st==='done')toLobby();else save(fresh())};
 $('go2').onclick=()=>save(fresh());
 $('ab').onclick=()=>{if(!ab){ab=1;$('ab').textContent='Sicher? Nochmal tippen';setTimeout(()=>{ab=0;$('ab').textContent='Spiel neu starten'},3000);return}
@@ -7901,7 +7901,7 @@ function lbSubscribe(){
 <@@/script></body></html>
 </script>
 <script type="text/plain" id="gs_schach"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Schach</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Schach</title>
 <meta name="claude:search" content="Schach mit allen Regeln (Rochade, en passant, Umwandlung, Schachmatt, Patt). Man spielt gegen den Computer in drei Stufen oder online zu zweit mit einem Freund. Brettspiel für zwei Spieler mit Figuren auf einem 8x8-Brett.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -7922,7 +7922,7 @@ input{width:100%;padding:12px;background:var(--bg);color:var(--fg);margin-bottom
 #msg{color:var(--mut);font-size:.9rem;margin:4px 0}
 svg{width:100%;height:auto;display:block;border-radius:8px}
 .lab{color:var(--mut);font-size:.9rem}
-</style></head><body>
+@media (min-width:700px){body{max-width:none!important;padding-left:4vw!important;padding-right:4vw!important}h1{display:none}svg{max-width:min(100%,calc(100vh/1.2 - 170px))!important;margin-left:auto;margin-right:auto}}@media (min-width:700px) and (min-height:880px){html{zoom:1.2}}@media (min-width:700px) and (min-height:1050px){html{zoom:1.4}}</style></head><body>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><a href="#" onclick="parent.postMessage({gk:'schach',t:'home'},'*');return false" style="display:inline-block;color:var(--mut);text-decoration:none;font-weight:600">🏠 Start</a><button id="acb" style="padding:8px 12px;border-radius:20px;border:0;background:var(--card);color:var(--fg);font:inherit;font-weight:700">👤 Gast</button></div>
 <style>#am{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);padding:16px;overflow:auto}#am .bx{max-width:340px;margin:60px auto;background:var(--card);color:var(--fg);border-radius:16px;padding:16px}#am .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}</style>
 <div id="am" hidden><div class="bx"><div style="font-size:1.2rem;font-weight:800" id="ac_n"></div><div style="color:var(--mut);margin:2px 0 8px;font-size:.9rem">Deine Statistik in diesem Spiel</div><div class="ar"><span>♟️ Elo-Zahl</span><b id="ac_e">100</b></div><div class="ar"><span>🏆 Siege</span><b id="ac_w">0</b></div><div class="ar"><span>💔 Niederlagen</span><b id="ac_l">0</b></div><div class="ar"><span>🤝 Unentschieden</span><b id="ac_d">0</b></div><div class="ar"><span>🪙 Münzen</span><b id="ac_c">0</b></div><div class="ar"><span>📅 Heute verdient</span><b id="ac_td">–</b></div><div class="ar"><span>🎮 Spiele gesamt</span><b id="ac_t">0</b></div><div style="color:var(--mut);font-size:.8rem;margin-top:8px">Die Statistik wird nur gespeichert, wenn du in Claude angemeldet bist.</div><button id="ac_x" style="width:100%;margin-top:12px;padding:11px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700">Schließen</button></div></div>
@@ -8169,7 +8169,7 @@ function lbSubscribe(){
 <@@/script><style>#rb{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;width:44px;height:44px;border-radius:50%;background:var(--fg);color:var(--bg);font-weight:800;font-size:1.2rem;box-shadow:0 2px 10px rgba(0,0,0,.35);border:0;font:inherit;font-weight:800}#rm{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);padding:16px;overflow:auto}#rm[hidden]{display:none}#rm .bx{max-width:360px;margin:50px auto;background:var(--card);color:var(--fg);border-radius:16px;padding:16px;font-size:.95rem;line-height:1.45}#rm p{color:var(--fg);margin:6px 0}</style><button id="rb" aria-label="Regeln">?</button><div id="rm" hidden><div class="bx"><b style="font-size:1.1rem">♟️ Schach – Regeln</b><p>Weiß beginnt. Tippe eine Figur an und dann das Zielfeld.</p><p>Bauer: zieht vorwärts, schlägt schräg. Turm: gerade Linien. Läufer: diagonal. Springer: L-Sprung, darf springen. Dame: gerade und diagonal. König: ein Feld in jede Richtung.</p><p>Besonderes: Rochade, en passant und Umwandlung des Bauern in eine Dame am Brettende.</p><p>Ziel: den gegnerischen König schachmatt setzen. Wenn niemand mehr ziehen kann und kein Schach besteht, ist es Patt (unentschieden).</p><p>Elo: Du startest bei 100. Der Computer hat 100 (leicht), 500 (mittel) und 1000 (schwer).</p><p>💡 Der Helfer zeigt dir einmal den besten Zug und muss danach neu aktiviert werden.</p><button id="rc" style="width:100%;margin-top:12px;padding:11px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700">Schließen</button></div></div><script>document.getElementById("rb").onclick=()=>{document.getElementById("rm").hidden=false};document.getElementById("rc").onclick=()=>{document.getElementById("rm").hidden=true}<@@/script></body></html>
 </script>
 <script type="text/plain" id="gs_tipp"><!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Tipp-Rennen</title>
+<html lang="de"><head><meta name="nozoom" content="1"><meta charset="utf-8"><title>Tipp-Rennen</title>
 <meta name="claude:search" content="Online-Spiel für bis zu 4 Spieler. Alle tippen so schnell wie möglich auf einen großen Knopf; wer zuerst 60 Punkte hat, gewinnt. Bunte Balken zeigen den Live-Stand. Ähnlich wie ein Klick-Rennen oder Button-Masher.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -8196,7 +8196,7 @@ input{width:100%;padding:12px;background:var(--bg);color:var(--fg);margin-bottom
 #tap:active:not(:disabled){transform:scale(.97)}
 .go{width:100%;padding:14px;background:var(--fg);color:var(--bg);font-weight:700;margin-top:8px}
 #status{font-size:1.2rem;font-weight:700;text-align:center;margin:6px 0}
-</style></head><body>
+@media (min-width:700px){body{max-width:none!important;padding-left:4vw!important;padding-right:4vw!important}h1{display:none}svg{max-width:min(100%,calc(100vh/1.2 - 170px))!important;margin-left:auto;margin-right:auto}}@media (min-width:700px) and (min-height:880px){html{zoom:1.2}}@media (min-width:700px) and (min-height:1050px){html{zoom:1.4}}</style></head><body>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><a href="#" onclick="parent.postMessage({gk:'tipp',t:'home'},'*');return false" style="display:inline-block;color:var(--mut);text-decoration:none;font-weight:600">🏠 Start</a><button id="acb" style="padding:8px 12px;border-radius:20px;border:0;background:var(--card);color:var(--fg);font:inherit;font-weight:700">👤 Gast</button></div>
 <style>#am{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);padding:16px;overflow:auto}#am .bx{max-width:340px;margin:60px auto;background:var(--card);color:var(--fg);border-radius:16px;padding:16px}#am .ar{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.25)}</style>
 <div id="am" hidden><div class="bx"><div style="font-size:1.2rem;font-weight:800" id="ac_n"></div><div style="color:var(--mut);margin:2px 0 8px;font-size:.9rem">Deine Statistik in diesem Spiel</div><div class="ar"><span>🏆 Siege</span><b id="ac_w">0</b></div><div class="ar"><span>💔 Niederlagen</span><b id="ac_l">0</b></div><div class="ar"><span>🤝 Unentschieden</span><b id="ac_d">0</b></div><div class="ar"><span>🪙 Münzen</span><b id="ac_c">0</b></div><div class="ar"><span>📅 Heute verdient</span><b id="ac_td">–</b></div><div class="ar"><span>🎮 Spiele gesamt</span><b id="ac_t">0</b></div><div style="color:var(--mut);font-size:.8rem;margin-top:8px">Die Statistik wird nur gespeichert, wenn du in Claude angemeldet bist.</div><button id="ac_x" style="width:100%;margin-top:12px;padding:11px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700">Schließen</button></div></div>
@@ -8605,11 +8605,11 @@ document.body.appendChild(p);document.body.appendChild(b);
 b.onclick=()=>{p.style.display=p.style.display==='none'?'block':'none'};
 function apply(){const m=M[cur];b.textContent=m[0]+' '+m[1];
  const iw=innerWidth,ih=innerHeight,port=ih>iw;
- let fr;if(cur==='pc')fr='#gframe{left:50%!important;right:auto!important;width:min(100%,'+m[2]+'px)!important;transform:translateX(-50%)}';
+ let fr;if(false)fr='';
  else fr='#gframe{left:0!important;right:0!important;width:100%!important;transform:none!important}';
  st.textContent='body{max-width:'+Math.round(m[2]>520?m[2]*0.62+120:520)+'px!important}'+fr;
  p.querySelectorAll('button').forEach(o=>o.style.background=o.dataset.m===cur?'#ede9fe':'none');
- const f=document.getElementById('gframe');if(f){const z=()=>{try{const d=f.contentDocument.documentElement;d.style.zoom=m[3]===1?'':m[3]}catch(e){}};z();f.onload=z}}
+ const f=document.getElementById('gframe');if(f){const z=()=>{try{const d=f.contentDocument.documentElement;if(f.contentDocument.querySelector('meta[name=nozoom]')){d.style.zoom='';return}d.style.zoom=m[3]===1?'':m[3]}catch(e){}};z();f.onload=z}}
 function set(k){cur=k;try{localStorage.setItem('dev_mode',k)}catch(e){}apply()}
 window.__devApply=apply;addEventListener('resize',apply);addEventListener('orientationchange',()=>setTimeout(apply,200));
 window.__devFs=()=>{return;try{if(!matchMedia('(pointer:coarse)').matches)return;const d=document.documentElement;Promise.resolve(d.requestFullscreen?d.requestFullscreen():null).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}};
