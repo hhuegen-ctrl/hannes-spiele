@@ -357,7 +357,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='93';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='94';window.HUB_DATE='21.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&!m.gen&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
@@ -2269,32 +2269,51 @@ body{background:#0f2a1c;color:#f1f5f9;font-family:system-ui,-apple-system,"Segoe
 button{font:inherit;border:0;border-radius:10px;cursor:pointer}
 .bt{background:#fbbf24;color:#1f2937;font-weight:800;padding:9px 12px}
 .bt.s{background:#334155;color:#e2e8f0}.bt:disabled{opacity:.4}
-#bd{width:min(98vw,calc(100vh - 44px),1000px);aspect-ratio:1;container-type:size;display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr);gap:2px;background:#0b1f15;border-radius:12px;padding:3px;position:relative}
-.c{position:relative;background:#e8f1e4;color:#1b2a1f;border-radius:4px;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;min-width:0;min-height:0}
-.c .bn{height:19%;flex:none}
-.c .nm{font-size:max(1.15cqw,5px);font-weight:700;line-height:1.05;padding:1px 2px;text-align:center;overflow:hidden;flex:1;display:flex;align-items:center;justify-content:center}
-.c .pr{font-size:max(1.1cqw,5px);text-align:center;font-weight:800;padding-bottom:1px}
-.c .ow{position:absolute;left:0;right:0;bottom:0;height:13%}
-.c .bl{position:absolute;top:19%;left:0;right:0;text-align:center;font-size:max(1.3cqw,6px);line-height:1}
-.c.k{background:#cfe3c8;align-items:center;justify-content:center;text-align:center}
-.c.k .big{font-size:3.6cqw;line-height:1}.c.k .nm{flex:none;font-size:max(1cqw,5px)}
-.c.sel{outline:3px solid #fbbf24;z-index:3}
-.tk{position:absolute;inset:auto 0 12% 0;display:flex;justify-content:center;flex-wrap:wrap;font-size:max(2.2cqw,9px);line-height:1;z-index:2;pointer-events:none}
-.tk span{filter:drop-shadow(0 1px 1px #000)}
-.tk .act{animation:hop .5s infinite alternate}
-@keyframes hop{to{transform:translateY(-12%)}}
-#mid{grid-area:2/2/10/10;background:radial-gradient(#1f5a37,#123824);border-radius:10px;padding:1.2cqw;display:flex;flex-direction:column;gap:.8cqw;min-height:0;overflow:hidden}
+#bd{width:min(98vw,calc(100vh - 44px),1000px);aspect-ratio:1;container-type:size;display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr);gap:.25cqw;background:linear-gradient(135deg,#7c4a1e,#5b3412);border-radius:14px;padding:.7cqw;position:relative;box-shadow:0 8px 30px #000a,inset 0 0 0 .3cqw #c58b4a}
+.c{position:relative;background:linear-gradient(160deg,#fbf6e6,#e9e0c4);color:#2a2418;border-radius:.5cqw;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;min-width:0;min-height:0;box-shadow:inset 0 0 0 1px #0002,0 1px 2px #0005;transition:transform .15s}
+.c:hover{transform:scale(1.04);z-index:4}
+.c .bn{height:21%;flex:none;position:relative;box-shadow:inset 0 -2px 3px #0004}
+.c .bn::after{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(#fff6,#fff0)}
+.c .nm{font-size:max(1.15cqw,5px);font-weight:700;line-height:1.05;padding:1px 2px;text-align:center;overflow:hidden;flex:1;display:flex;align-items:center;justify-content:center;font-family:Georgia,"Times New Roman",serif}
+.c .pr{font-size:max(1.1cqw,5px);text-align:center;font-weight:800;margin-bottom:12%;color:#7c2d12}
+.c .ow{position:absolute;left:0;right:0;bottom:0;height:12%;box-shadow:inset 0 2px 3px #fff5}
+.c .ow i{position:absolute;right:.4cqw;top:50%;transform:translateY(-50%);font-style:normal;font-size:max(1.1cqw,5px);line-height:1}
+.bl{position:absolute;top:0;left:0;right:0;height:21%;display:flex;align-items:center;justify-content:center;gap:.15cqw;z-index:1}
+.h{width:1.5cqw;height:1.05cqw;background:#fff;border-radius:.1cqw;position:relative;margin-top:.5cqw;box-shadow:0 1px 2px #0007;border-bottom:.3cqw solid #16a34a}
+.h::before{content:"";position:absolute;left:-.2cqw;top:-.6cqw;border:.85cqw solid transparent;border-bottom:.65cqw solid #dc2626;border-top:0}
+.nest{width:2.6cqw;height:1.5cqw;border-radius:50%;background:radial-gradient(#fde68a,#b45309);border:.2cqw solid #7c2d12;box-shadow:0 1px 3px #000a}
+.c.k{background:radial-gradient(#fff6d8,#e2d6a8);align-items:center;justify-content:center;text-align:center}
+.c.k .big{font-size:3.6cqw;line-height:1;filter:drop-shadow(0 2px 2px #0006)}.c.k .nm{flex:none;font-size:max(1cqw,5px)}
+.c.sel{outline:.4cqw solid #fbbf24;z-index:5;transform:scale(1.06)}
+.tk{position:absolute;inset:auto 0 14% 0;display:flex;justify-content:center;flex-wrap:wrap;gap:.1cqw;z-index:2;pointer-events:none}
+.tk span{width:max(2.6cqw,11px);height:max(2.6cqw,11px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:max(1.8cqw,8px);line-height:1;border:max(.25cqw,1px) solid #fff;box-shadow:0 2px 4px #000a}
+.tk .act{animation:hop .45s infinite alternate}
+@keyframes hop{to{transform:translateY(-22%)}}
+#mid{grid-area:2/2/10/10;background:radial-gradient(circle at 50% 35%,#2c7a4b,#14442a 70%);border-radius:1cqw;padding:1.2cqw;display:flex;flex-direction:column;gap:.8cqw;min-height:0;overflow:hidden;position:relative;box-shadow:inset 0 0 0 .25cqw #c58b4a55}
+#mid::before{content:"HANDELSSTRASSE";position:absolute;left:0;right:0;top:36%;text-align:center;font:900 5.2cqw Georgia,serif;letter-spacing:.5cqw;color:#ffffff0d;transform:rotate(-8deg);pointer-events:none}
 #pl{display:grid;grid-template-columns:1fr 1fr;gap:.6cqw}
-.p{background:#0b1f15;border-radius:8px;padding:.5cqw .9cqw;font-size:max(1.5cqw,8px);border:2px solid transparent;line-height:1.25}
-.p.on{border-color:#fbbf24}.p.out{opacity:.4;text-decoration:line-through}
-.p b{font-size:1.1em}
-#dice{display:flex;justify-content:center;gap:1.4cqw;font-size:6.5cqw;line-height:1;min-height:7cqw}
-#dice.roll{animation:sh .15s infinite}@keyframes sh{50%{transform:rotate(8deg)}}
-#st{text-align:center;font-weight:800;font-size:max(1.9cqw,10px);min-height:2.4em}
-#info{text-align:center;font-size:max(1.4cqw,8px);opacity:.9;min-height:2.6em;background:#0b1f15;border-radius:8px;padding:.5cqw}
+.p{background:#0b1f15cc;border-radius:.9cqw;padding:.5cqw .8cqw;font-size:max(1.5cqw,8px);border:.2cqw solid transparent;line-height:1.25;display:flex;align-items:center;gap:.8cqw;position:relative}
+.p .av{width:3.6cqw;height:3.6cqw;min-width:20px;min-height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.1cqw;border:.25cqw solid #fff;flex:none;box-shadow:0 2px 4px #0008}
+.p.on{border-color:#fbbf24;box-shadow:0 0 1.6cqw #fbbf2477}.p.out{opacity:.4}.p.out b{text-decoration:line-through}
+.p b{font-size:1.1em}.p .dl{position:absolute;right:.8cqw;top:-.2cqw;font-weight:900;font-size:1.7cqw;animation:fl 1.6s forwards;pointer-events:none;text-shadow:0 1px 2px #000}
+@keyframes fl{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-1.6cqw)}}
+#dice{display:flex;justify-content:center;gap:2cqw;min-height:6.4cqw}
+.d{width:6cqw;height:6cqw;background:linear-gradient(145deg,#fff,#d8d8d8);border-radius:1cqw;box-shadow:0 .5cqw 1cqw #0008,inset 0 -.3cqw .5cqw #0003;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:.9cqw;gap:.1cqw}
+.d i{border-radius:50%;background:#1f2937;margin:12%}.d i.o{background:transparent}
+#dice.roll .d{animation:tum .22s infinite}@keyframes tum{0%{transform:rotate(0) translateY(0)}50%{transform:rotate(180deg) translateY(-1cqw)}100%{transform:rotate(360deg) translateY(0)}}
+#st{text-align:center;font-weight:800;font-size:max(1.9cqw,10px);min-height:2.4em;text-shadow:0 1px 2px #0008}
 #acts{display:flex;gap:.8cqw;flex-wrap:wrap;justify-content:center}
-#acts button{font-size:max(1.6cqw,9px);padding:.8cqw 1.4cqw}
+#acts button{font-size:max(1.7cqw,9px);padding:.9cqw 1.8cqw;border-radius:1cqw;box-shadow:0 .3cqw 0 #0006}
+#acts button:active{transform:translateY(.2cqw)}
+#info{text-align:center;font-size:max(1.4cqw,8px);opacity:.95;min-height:2.6em;background:#0b1f15aa;border-radius:.9cqw;padding:.5cqw .8cqw}
 #log{flex:1;overflow:hidden;font-size:max(1.3cqw,7px);opacity:.85;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+#log div:last-child{font-weight:700;opacity:1}
+#deed{position:absolute;left:50%;bottom:1.5cqw;transform:translateX(-50%);width:22cqw;background:#fffdf3;color:#2a2418;border-radius:1cqw;box-shadow:0 1.2cqw 3cqw #000c;overflow:hidden;z-index:6;text-align:center;font-size:max(1.4cqw,8px);animation:pop .25s}
+@keyframes pop{from{transform:translateX(-50%) translateY(3cqw) scale(.85);opacity:0}}
+#deed .dh{padding:1cqw;font:800 1.8cqw Georgia,serif;color:#fff;text-shadow:0 1px 2px #0006}
+#deed .dr{display:flex;justify-content:space-between;padding:.2cqw 1.4cqw}
+#deed .dp{padding:.8cqw;font-weight:900;font-size:1.8cqw;color:#7c2d12}
+#cardp{background:linear-gradient(#fff7d1,#fde68a);}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
 .bx{background:#14301f;border-radius:16px;padding:16px;max-width:460px;width:100%;line-height:1.45}
 .bx h2{margin:0 0 8px;text-align:center}
@@ -2343,14 +2362,27 @@ function rentOf(i,sum){const f=F[i],o=own[i];if(f.t==='st')return bld[i]>0?f.r[b
 function net(p){let s=p.cash;F.forEach((f,i)=>{if(own[i]===p.id){s+=f.p;if(f.g)s+=bld[i]*HC[f.g]}});return s}
 /* ---------- Anzeige ---------- */
 function cellHtml(f){const [r,c]=pos(f.i),g=f.g?GC[f.g]:'',o=own[f.i];
- const tk=P.filter(p=>!p.out&&p.pos===f.i).map(p=>'<span class="'+(p===P[cur]?'act':'')+'">'+p.e+'</span>').join('');
- if(f.e)return `<div class="c k${sel===f.i?' sel':''}" data-i="${f.i}" style="grid-area:${r}/${c}"><div class="big">${f.e}</div><div class="nm">${f.n}${f.t==='picnic'&&pot?'<br>🪙'+pot:''}</div><div class="tk">${tk}</div></div>`;
- const bl=f.g&&bld[f.i]?(bld[f.i]===4?'🪺':'🏠'.repeat(bld[f.i])):'';
- return `<div class="c${sel===f.i?' sel':''}" data-i="${f.i}" style="grid-area:${r}/${c}">${g?`<div class="bn" style="background:${g}"></div>`:f.t==='rl'?'<div class="bn" style="background:#475569"></div>':f.t==='ut'?'<div class="bn" style="background:#0ea5e9"></div>':f.t==='tax'?'<div class="bn" style="background:#64748b"></div>':'<div class="bn" style="background:#a3b18a"></div>'}<div class="bl">${bl}</div><div class="nm">${f.t==='rl'?'🚡 ':f.t==='ut'?'⚙️ ':f.t==='ev'?'❓ ':f.t==='tax'?'💸 ':''}${f.n}</div>${f.p?`<div class="pr">${f.p}</div>`:''}${o>=0?`<div class="ow" style="background:${PC[o]}"></div>`:''}<div class="tk">${tk}</div></div>`}
+ const tk=P.filter(p=>!p.out&&p.pos===f.i).map(p=>'<span class="'+(p===P[cur]&&!over?'act':'')+'" style="background:'+PC[p.id]+'">'+p.e+'</span>').join('');
+ if(f.e)return `<div class="c k${sel===f.i?' sel':''}" data-i="${f.i}" style="grid-area:${r}/${c}"><div class="big">${f.e}</div><div class="nm">${f.n}${f.t==='picnic'&&pot?'<br>🪙 '+pot:''}</div><div class="tk">${tk}</div></div>`;
+ const bl=f.g&&bld[f.i]?(bld[f.i]===4?'<i class="nest"></i>':'<i class="h"></i>'.repeat(bld[f.i])):'';
+ const bc=g||(f.t==='rl'?'#475569':f.t==='ut'?'#0ea5e9':f.t==='tax'?'#64748b':'#b9a86a');
+ return `<div class="c${sel===f.i?' sel':''}" data-i="${f.i}" style="grid-area:${r}/${c}"><div class="bn" style="background:${bc}"></div><div class="bl">${bl}</div><div class="nm">${f.t==='rl'?'🚡 ':f.t==='ut'?'⚙️ ':f.t==='ev'?'❓ ':f.t==='tax'?'💸 ':''}${f.n}</div>${f.p?`<div class="pr">${f.p}</div>`:''}${o>=0?`<div class="ow" style="background:${PC[o]}"><i>${P[o].e}</i></div>`:''}<div class="tk">${tk}</div></div>`}
+const PIPS=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+const dieH=v=>'<div class="d">'+[0,1,2,3,4,5,6,7,8].map(i=>'<i class="'+((PIPS[v]||[]).includes(i)?'':'o')+'"></i>').join('')+'</div>';
+let rolling=false,pop=null;
+function deedH(i){const f=F[i],g=f.g?GC[f.g]:f.t==='rl'?'#475569':'#0ea5e9';let rows='';
+ if(f.t==='st')rows=['Miete',f.r[0],'mit allen der Farbe',f.r[0]*2,'1 Häuschen',f.r[1],'2 Häuschen',f.r[2],'3 Häuschen',f.r[3],'Nest',f.r[4]].reduce((a,x,k,arr)=>k%2?a:a+'<div class="dr"><span>'+x+'</span><b>'+arr[k+1]+'</b></div>','')+'<div class="dr"><span>Häuschen kostet</span><b>'+HC[f.g]+'</b></div>';
+ else if(f.t==='rl')rows='<div class="dr"><span>1 Seilbahn</span><b>25</b></div><div class="dr"><span>2 Seilbahnen</span><b>50</b></div><div class="dr"><span>3 Seilbahnen</span><b>100</b></div><div class="dr"><span>4 Seilbahnen</span><b>200</b></div>';
+ else rows='<div class="dr"><span>1 Mühle</span><b>Würfel ×4</b></div><div class="dr"><span>2 Mühlen</span><b>Würfel ×10</b></div>';
+ return `<div id="deed"><div class="dh" style="background:${g}">${f.n}</div>${rows}<div class="dp">Preis ${f.p} 🪙</div></div>`}
 const FACE='⚀⚁⚂⚃⚄⚅';
 function render(){const bd=$('bd');if(!bd)return;if(!P.length){bd.innerHTML='';return}
  let h=F.map(cellHtml).join('');
- h+=`<div id="mid"><div id="pl">${P.map((p,i)=>`<div class="p${i===cur&&!over?' on':''}${p.out?' out':''}" style="border-left:4px solid ${PC[i]}">${p.e} <b>${p.name}</b>${p.bot?' 🤖':''}<br>🪙 ${p.cash} · 🏘️ ${F.filter((f,j)=>own[j]===i).length}${p.trap?' · 🕸️':''}</div>`).join('')}</div><div id="dice">${FACE[dv[0]-1]||'🎲'} ${FACE[dv[1]-1]||'🎲'}</div><div id="st">${statusTxt}</div><div id="acts"></div><div id="info">${infoTxt()}</div><div id="log"></div></div>`;
+ const now=Date.now();
+ const pl=P.map((p,i)=>{if(p.shown==null)p.shown=p.cash;if(p.cash!==p.shown){p.d=p.cash-p.shown;p.shown=p.cash;p.dt=now}
+  const dl=p.d&&now-p.dt<1600?`<span class="dl" style="color:${p.d>0?'#4ade80':'#f87171'};animation-delay:-${now-p.dt}ms">${p.d>0?'+':''}${p.d}</span>`:'';
+  return `<div class="p${i===cur&&!over?' on':''}${p.out?' out':''}"><div class="av" style="background:${PC[i]}">${p.e}</div><div><b>${p.name}</b>${p.bot?' 🤖':''}<br>🪙 ${p.cash} · 🏘️ ${F.filter((f,j)=>own[j]===i).length}${p.trap?' · 🕸️':''}</div>${dl}</div>`}).join('');
+ h+=`<div id="mid"><div id="pl">${pl}</div><div id="dice" class="${rolling?'roll':''}">${dieH(rolling?1+Math.floor(Math.random()*6):dv[0])}${dieH(rolling?1+Math.floor(Math.random()*6):dv[1])}</div><div id="st">${statusTxt}</div><div id="acts"></div><div id="info">${infoTxt()}</div><div id="log"></div>${pop?(pop.i!=null?deedH(pop.i):'<div id="deed" id2="cardp" style="padding:1.2cqw;background:linear-gradient(#fff7d1,#fde68a)"><div style="font:800 1.8cqw Georgia,serif">❓ Ereignis</div><div style="margin-top:.8cqw;font-size:1.7cqw">'+pop.t+'</div></div>'):''}</div>`;
  bd.innerHTML=h;actsEl=$('acts');if(curAsk)drawAsk();log2();
  bd.querySelectorAll('.c').forEach(c=>c.onclick=()=>{sel=+c.dataset.i;render()})}
 function log2(){const l=$('log');if(l)l.innerHTML=logs.slice(-7).map(x=>'<div>'+x+'</div>').join('')}
@@ -2379,15 +2411,15 @@ async function step(p,n){for(let k=0;k<n;k++){p.pos=(p.pos+1)%36;if(p.pos===0){p
 async function moveTo(p,t,quiet){const n=(t-p.pos+36)%36;await step(p,n);await land(p,0)}
 async function back(p,n){for(let k=0;k<n;k++){p.pos=(p.pos+35)%36;render();await sleep(130/speed)}await land(p,0)}
 async function toTrap(p){p.pos=9;p.trap=3;log('🕸️ '+p.name+' sitzt in der Schleimfalle.');render();await sleep(300/speed)}
-async function roll(p){$('dice')&&$('dice').classList.add('roll');await sleep(450/speed);dv=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];render();await sleep(200/speed);return dv}
+async function roll(p){rolling=true;render();await sleep(450/speed);rolling=false;dv=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];render();await sleep(200/speed);return dv}
 async function land(p,sum){if(p.out)return;const f=F[p.pos],o=own[p.pos];
  if(f.t==='st'||f.t==='rl'||f.t==='ut'){
-  if(o<0){if(p.cash>=f.p){const a=await ask(p,[['buy','Kaufen ('+f.p+' 🪙)'],['no','Nicht kaufen']],p.name+': '+f.n+' kaufen?');if(a==='buy'){p.cash-=f.p;own[p.pos]=p.id;log('🏷️ '+p.name+' kauft '+f.n+' für '+f.p+' 🪙.');render()}}else log(p.name+' hat nicht genug Geld für '+f.n+'.')}
+  if(o<0){if(p.cash>=f.p){pop={i:p.pos};render();const a=await ask(p,[['buy','Kaufen ('+f.p+' 🪙)'],['no','Nicht kaufen']],p.name+': '+f.n+' kaufen?');pop=null;if(a==='buy'){p.cash-=f.p;own[p.pos]=p.id;log('🏷️ '+p.name+' kauft '+f.n+' für '+f.p+' 🪙.');render()}}else log(p.name+' hat nicht genug Geld für '+f.n+'.')}
   else if(o!==p.id&&!P[o].out){const r=rentOf(p.pos,sum||dv[0]+dv[1]);await pay(p,o,r,'Miete '+f.n)}}
  else if(f.t==='tax')await pay(p,-2,f.p,'Wegzoll');
  else if(f.t==='picnic'){if(pot){log('🧺 '+p.name+' kassiert den Picknick-Topf: '+pot+' 🪙.');p.cash+=pot;pot=0;render()}}
  else if(f.t==='gotrap')await toTrap(p);
- else if(f.t==='ev'){const c=deck.pop();if(!deck.length)deck=shuffle(CARDS.map((_,i)=>i));const cd=CARDS[c];log('❓ '+cd[0]);setSt('❓ '+cd[0]);render();await sleep(1500/speed);await cd[1](p)}}
+ else if(f.t==='ev'){const c=deck.pop();if(!deck.length)deck=shuffle(CARDS.map((_,i)=>i));const cd=CARDS[c];log('❓ '+cd[0]);setSt(p.name+' zieht eine Karte');pop={t:cd[0]};render();await sleep(2200/speed);pop=null;render();await cd[1](p)}}
 /* ---------- Bauen ---------- */
 function buildable(p){return F.filter(f=>f.t==='st'&&own[f.i]===p.id&&ownsAll(p.id,f.g)&&bld[f.i]<4&&bld[f.i]===Math.min(...grp(f.g).map(x=>bld[x.i]))&&p.cash>=HC[f.g])}
 async function buildPhase(p){for(let n=0;n<12&&!p.out&&!over;n++){const b=buildable(p);if(!b.length)return;
@@ -2429,7 +2461,7 @@ function setup(){G++;curAsk=null;P=[];render();const ov=$('ov');ov.style.display
   $('go').onclick=()=>{if(CF.bots.slice(0,CF.n).every(x=>x))CF.bots[0]=0;start()}};draw()}
 function start(){$('ov').style.display='none';const g=++G;own=Array(36).fill(-1);bld=Array(36).fill(0);pot=0;round=1;over=false;limit=CF.lim;deck=shuffle(CARDS.map((_,i)=>i));cur=0;logs=[];sel=-1;dv=[0,0];
  P=[];for(let i=0;i<CF.n;i++)P.push({id:i,name:(CF.names[i]||'Spieler '+(i+1)).trim()||'Spieler '+(i+1),e:EM[i],bot:!!CF.bots[i],cash:1500,pos:0,trap:0,out:false});
- render();log('Los geht\'s! Jeder startet mit 1500 🪙.');play(g)}
+ pop=null;rolling=false;render();log('Los geht\'s! Jeder startet mit 1500 🪙.');play(g)}
 $('hp').onclick=()=>{$('ov').style.display='flex';$('bx').innerHTML=`<h2>❓ So geht's</h2><div style="font-size:.92rem;text-align:left"><p>Würfle und ziehe über das Brett. Landest du auf einer freien Straße, Seilbahn oder Mühle, kannst du sie kaufen. Gehört sie jemandem, zahlst du Miete.</p><p><b>Bauen:</b> Gehören dir alle Straßen einer Farbe, wird die Miete doppelt, und du darfst gleichmäßig Häuschen (bis 3) und ein Nest bauen.</p><p><b>Start:</b> +200 🪙 beim Vorbeikommen. <b>Picknick:</b> Zölle und Gebühren landen im Topf, wer aufs Picknick-Feld kommt, kassiert ihn.</p><p><b>Falle:</b> Wer in die Schleimfalle kommt, würfelt einen Pasch, zahlt 50 🪙 oder wartet 3 Versuche. Dreimal Pasch hintereinander führt auch in die Falle.</p><p><b>Pleite:</b> Wer nicht zahlen kann, verkauft erst Gebäude, dann Straßen (zum halben Preis). Reicht es nicht, scheidet er aus.</p><p><b>Sieg:</b> Wer zuletzt übrig bleibt, oder nach der gewählten Rundenzahl das größte Vermögen hat.</p></div><button class="bt" id="hx" style="width:100%">Weiter</button>`;$('hx').onclick=()=>{$('ov').style.display=P.length&&!over?'none':'flex';if(!P.length||over)setup()}};
 setup();
 <@@/script></body></html>
