@@ -146,12 +146,14 @@ const init=()=>ready||(ready=(async()=>{
   try{fs.doc('data/users/'+uid+'/warm').set({j:'{}',o:uid}).catch(()=>{})}catch(e){}
   if(adminOn){try{await fs.doc('names/hannes').set({j:JSON.stringify({id:uid,name:'Hannes'}),o:uid})}catch(e){}}
   return true})());
+let rb=null,rl=[];const rtt=ms=>{try{rl.push(ms);if(rl.length>5)rl.shift();if(!rb){rb=document.createElement('div');rb.id='fbrtt';rb.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:120;font:11px system-ui;padding:2px 8px;border-radius:10px;background:#0006;color:#fff;pointer-events:none;display:none';document.body.appendChild(rb)}
+  const m=Math.round(rl.reduce((x,y)=>x+y,0)/rl.length);rb.textContent='⚡ Verbindung: '+Math.round(ms)+' ms (Ø '+m+')';rb.style.background=ms<400?'#16a34aaa':ms<1200?'#d97706aa':'#dc2626aa';rb.style.display=document.getElementById('gframe')?'block':'none';clearTimeout(rb._t);rb._t=setTimeout(()=>{rb.style.display='none'},6000)}catch(e){}};
 const enc=d=>({j:JSON.stringify(d),o:uid});
 const dec=s=>{if(!s.exists)return undefined;const r=s.data();try{return JSON.parse(r.j)}catch(e){return undefined}};
 const snap=s=>({exists:s.exists,id:s.id,data:()=>dec(s)});
 const doc=p=>{const r=()=>fs.doc(p);return{
  get:async()=>snap(await r().get()),
- set:async d=>{if(!d||Object.keys(d).length===0){await r().delete();return}await r().set(enc(d))},
+ set:async d=>{if(!d||Object.keys(d).length===0){await r().delete();return}const t0=performance.now();await r().set(enc(d));rtt(performance.now()-t0)},
  update:async d=>{await fs.runTransaction(async tx=>{const s=await tx.get(r());if(!s.exists)throw new Error('not-found');const old=dec(s)||{};const cur=s.data();tx.set(r(),{j:JSON.stringify(Object.assign({},old,JSON.parse(JSON.stringify(d)))),o:cur.o||uid})})},
  delete:async()=>{await r().delete()},
  onSnapshot:(cb,er)=>r().onSnapshot(s=>cb(snap(s)),e=>{if(er)er(e)})}};
