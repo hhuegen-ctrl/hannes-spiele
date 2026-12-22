@@ -415,7 +415,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='102';window.HUB_DATE='22.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='103';window.HUB_DATE='22.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&!m.gen&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
@@ -487,7 +487,7 @@ async function wal(f){if(!db||!id)return;try{const r=db.doc(wpath()),s=await r.g
 window.__walGift=function(streak){if(streak>=2)wal(w=>{const n=DN();if(w.gd!==n){w.gd=n;w.coins+=20}})};
 const p=document.createElement('div');p.hidden=true;p.style.cssText='background:var(--card);border-radius:16px;padding:12px;margin:8px 0';
 p.innerHTML='<div id="pnm" style="font-size:1.2rem;font-weight:800"></div><div id="pco" style="font-size:1.1rem;margin:6px 0 2px"></div><div id="ptd" style="color:var(--mut);font-size:.85rem"></div>'
- +'<button id="pst" style="margin-top:10px;padding:10px 14px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700">📊 Statistiken</button><div id="pgl" style="display:none;margin-top:8px"></div><div id="psb" style="margin-top:8px"></div>'
+ +'<div id="pcrw" style="margin-top:10px"></div>'
  +(own?'<div id="padm" style="margin-top:14px;padding-top:10px;border-top:2px solid rgba(128,128,128,.35)"><div style="display:flex;justify-content:space-between;align-items:center"><b>👑 Admin-Modus</b><button id="admsw" role="switch" style="position:relative;width:52px;height:28px;border-radius:14px;border:0;padding:0;transition:background .15s"><span id="admkn" style="position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s"></span></button></div><div id="admst" style="color:var(--mut);font-size:.85rem;margin:4px 0 8px"></div><div id="admbx"><button id="plbtn" style="padding:10px 14px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700;margin-bottom:8px">👥 Spieler</button><div id="pllist" style="display:none;margin-bottom:12px"></div><button id="lbbtn" style="padding:10px 14px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700;margin-bottom:8px">🏠 Lobbys &amp; aktive Spiele</button><div id="lblist" style="display:none;margin-bottom:12px"></div><button id="lgbtn" style="padding:10px 14px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700;margin-bottom:8px">📋 Aktivitäts-Log</button><div id="lglist" style="display:none;margin-bottom:12px"></div><button id="flbtn" style="padding:10px 14px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700;margin-bottom:8px">🚩 Gefilterte Sätze</button><div id="fllist" style="display:none;margin-bottom:12px"></div><button id="cpbtn" style="padding:10px 14px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font:inherit;font-weight:700;margin-bottom:8px">🎬 Clips verwalten</button><div id="cplist" style="display:none;margin-bottom:12px"></div><b>Münzen vergeben</b><div id="coinbx" style="margin:6px 0 12px"></div><b>Vergebene Namen</b><div style="color:var(--mut);font-size:.85rem;margin:2px 0 8px">Mit „Löschen“ wird ein Name wieder frei.</div><div id="adl"></div></div></div>':'');
 g('nmsg').parentNode.insertBefore(p,g('nmsg').nextSibling);
 g('who').addEventListener('click',()=>{p.hidden=!p.hidden});
@@ -497,18 +497,9 @@ if(window.__FBACC&&window.__fbLogout){const ac=document.createElement('div');ac.
  const lo=document.createElement('button');lo.textContent='Abmelden';lo.style.cssText='padding:10px 14px;border-radius:12px;border:0;background:#e5484d;color:#fff;font:inherit;font-weight:700';lo.onclick=()=>{if(confirm('Wirklich abmelden? Auf diesem Gerät bist du dann wieder anonym.'))window.__fbLogout()};
  tb.onclick=()=>{bx.style.display=bx.style.display==='none'?'block':'none'};bx.append(hi,lo);ac.append(tb,bx);p.appendChild(ac)}
 function draw(){window.__onW&&window.__onW();g('pnm').textContent='👤 '+(H.name||window.__defName());
- if(!db||!id){g('pco').textContent='Melde dich in Claude an, um Münzen und Statistiken zu sehen.';g('ptd').textContent='';return}
+ if(!db||!id){g('pco').textContent='Melde dich in Claude an, um deine Münzen zu sehen.';g('ptd').textContent='';return}
  g('pco').textContent='🪙 '+W.coins+' Münzen';const n=DN(),c=W.cd&&W.cd.d===n?W.cd:{b:0,h:0};g('ptd').textContent='Heute verdient: Computer '+c.b+'/3 · Spieler '+c.h+'/3'}
 draw();
-const gl=g('pgl'),sb=g('psb');
-g('pst').onclick=()=>{gl.style.display=gl.style.display==='none'||!gl.style.display?'block':'none';sb.textContent=''};
-GM.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='display:block;width:100%;text-align:left;padding:10px 12px;margin:4px 0;border-radius:10px;border:0;background:var(--bg);color:var(--fg);font:inherit;font-weight:600';
- b.onclick=async()=>{sb.textContent='…';if(!db||!id){sb.textContent='Nicht angemeldet.';return}
-  let d={};try{const s=await db.doc('data/users/'+id+'/stats_'+k).get();if(s.exists)d=s.data()}catch(e){}
-  sb.textContent='';const box=document.createElement('div');box.style.cssText='background:var(--bg);border-radius:12px;padding:10px';
-  const rows=[['🏆 Siege',d.w||0],['💔 Niederlagen',d.l||0],['🤝 Unentschieden',d.d||0],['🎮 Spiele gesamt',(d.w||0)+(d.l||0)+(d.d||0)]];if(k==='schach')rows.unshift(['♟️ Elo-Zahl',d.elo??100]);
-  const h=document.createElement('b');h.textContent=t;box.appendChild(h);
-  rows.forEach(([a,v])=>{const r=document.createElement('div');r.style.cssText='display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(128,128,128,.25)';const x=document.createElement('span');x.textContent=a;const y=document.createElement('b');y.textContent=v;r.append(x,y);box.appendChild(r)});sb.appendChild(box)};gl.appendChild(b)});
 if(db&&id){
  let first=Date.now();try{const m=await db.doc('members/'+id).get();if(m.exists&&m.data().first)first=m.data().first}catch(e){}
  window.__beat=()=>{const f=document.getElementById('gframe');db.doc('members/'+id).set({name:H.name||window.__defName(),seen:Date.now(),first,g:f?f.dataset.k:null,ic:(window.__eq&&window.__eq().icon)||''}).catch(()=>{})};
@@ -10578,7 +10569,7 @@ cx.onclick=()=>{co.style.display='none'};setInterval(()=>{if(co.style.display!==
 window.__drawT=drawT;window.__gameFor=gameFor;window.__openFeed=openFeed;window.__openCreator=openCreator;
 /* Einstiege */
 const cc=document.createElement('button');cc.id='clipbtn';cc.textContent='🎬 Clips';cc.style.cssText='padding:8px 12px;border-radius:20px;border:0;background:var(--card);color:var(--fg);font:inherit;font-weight:700;cursor:pointer';const dsb=document.getElementById('dsb');if(dsb)dsb.parentNode.insertBefore(cc,dsb);cc.onclick=openFeed;
-let tries=0;const iv=setInterval(()=>{const b=document.getElementById('pst');if(b&&!document.getElementById('pcr')){const x=cbtn('🎬 Creator','#a855f7',()=>openCreator('up'));x.id='pcr';x.style.cssText+=';margin-left:8px;padding:10px 14px;border-radius:12px;font:inherit';b.insertAdjacentElement('afterend',x);clearInterval(iv)}if(++tries>40)clearInterval(iv)},250);
+let tries=0;const iv=setInterval(()=>{const b=document.getElementById('pcrw');if(b&&!document.getElementById('pcr')){const x=cbtn('🎬 Creator','#a855f7',()=>openCreator('up'));x.id='pcr';x.style.cssText+=';padding:10px 14px;border-radius:12px;font:inherit;font-weight:700';b.append(x);clearInterval(iv)}if(++tries>40)clearInterval(iv)},250);
 setInterval(()=>{if(open)refresh()},60000);
 })();</script>
 
