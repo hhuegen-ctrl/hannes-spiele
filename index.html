@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><title>Hannes Spiele</title>
+<html lang="de"><head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#6d28d9"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hannes Spiele"><title>Hannes Spiele</title>
 <meta name="claude:search" content="Startbildschirm mit Suchzeile und einer Liste von Online-Spielen: Cat, Tipp-Rennen, Schach, Vier gewinnt, Mühle, Dame, Schiffe versenken, Mensch ärgere dich nicht, Uno und Montagsmaler. Man sucht ein Spiel, tippt es an und spielt es mit Freunden oder gegen den Computer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -44,6 +44,29 @@ document.getElementById('qrb').onclick=()=>{if(document.getElementById('qrov'))r
 <div id="dp" style="display:none;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:8px"></div>
 <h1>🎮 Hannes Spiele</h1>
 <p class="sub">Wähle ein Spiel und spiele mit deinen Freunden.</p>
+<button id="appb" style="display:none;width:100%;align-items:center;justify-content:center;gap:10px;padding:14px 16px;margin:0 0 14px;border:0;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#4c1d95);color:#fff;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15)">⬇️ App installieren</button>
+<script>(()=>{const b=document.getElementById('appb'),web=/^https?:$/.test(location.protocol),ua=navigator.userAgent;
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua),mac=!ios&&/Macintosh/.test(ua);
+const inapp=/FBAN|FBAV|Instagram|WhatsApp|Snapchat|TikTok|musical_ly|; wv\)/.test(ua);
+let ev=null,done=false;const show=()=>{b.style.display=isApp()||done?'none':'flex'};show();
+if(web&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;show()});
+addEventListener('appinstalled',()=>{done=true;ev=null;show();const o=document.getElementById('apov');if(o)o.remove()});
+const steps=()=>{const link='https://hhuegen-ctrl.github.io/hannes-spiele/';
+ if(!web)return['Auf der Internet-Seite installieren',['Öffne diese Adresse im Browser: '+link,'Tippe dort auf „App installieren“.']];
+ if(inapp)return['Erst im Browser öffnen',['Du bist gerade in einer anderen App. Öffne die Seite im Browser: '+(ios?'Safari':'Chrome')+'.','Adresse: '+link,'Tippe dort auf „App installieren“.']];
+ if(ios)return['Auf iPhone und iPad',['Tippe auf das Teilen-Zeichen (Kasten mit Pfeil nach oben). Ist es nicht zu sehen, tippe zuerst auf die drei Punkte.','Wähle „Zum Home-Bildschirm“. Vielleicht musst du dafür nach unten scrollen oder auf „Mehr“ tippen.','Tippe auf „Hinzufügen“. Klappt es nicht, öffne die Seite in Safari.']];
+ if(and)return['Auf Android',['Tippe oben rechts auf die drei Punkte.','Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.','Bestätige mit „Installieren“. Am besten klappt es mit Chrome.']];
+ if(mac&&/Safari/.test(ua)&&!/Chrome|Chromium|Edg|Firefox/.test(ua))return['Auf dem Mac',['Klicke oben im Menü auf „Ablage“.','Wähle „Zum Dock hinzufügen“.','Bestätige mit „Hinzufügen“.']];
+ if(/Firefox/.test(ua))return['Auf dem PC',['Firefox kann Web-Apps oft nicht installieren.','Öffne diese Adresse in Chrome oder Edge: '+link,'Klicke dort auf „App installieren“.']];
+ return['Auf dem PC',['Klicke rechts in der Adresszeile auf das Installieren-Zeichen.','Oder öffne das Menü (drei Punkte) und wähle dort „Installieren“ oder „Apps“.','Vielleicht hast du die App schon: Dann findest du sie bei deinen Programmen.']]};
+const help=()=>{if(document.getElementById('apov'))return;const [t,l]=steps(),o=document.createElement('div');o.id='apov';o.style.cssText='position:fixed;inset:0;z-index:400;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px';
+ const w=document.createElement('div');w.setAttribute('role','dialog');w.style.cssText='background:var(--card);color:var(--fg);border-radius:18px;padding:18px;max-width:380px;width:100%;max-height:85vh;overflow:auto';
+ const h=document.createElement('b');h.style.fontSize='1.15rem';h.textContent='⬇️ '+t;const ol=document.createElement('ol');ol.style.cssText='padding-left:1.3em;line-height:1.45;margin:12px 0';l.forEach(x=>{const i=document.createElement('li');i.style.cssText='margin:8px 0;overflow-wrap:anywhere';i.textContent=x;ol.appendChild(i)});
+ const c=document.createElement('button');c.textContent='Verstanden';c.style.cssText='width:100%;padding:12px;border:0;border-radius:12px;background:#6d28d9;color:#fff;font:inherit;font-weight:700';c.onclick=()=>o.remove();w.append(h,ol,c);o.onclick=e=>{if(e.target===o)o.remove()};o.appendChild(w);document.body.appendChild(o)};
+b.onclick=async()=>{if(!ev)return help();const e=ev;ev=null;try{await e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted'){done=true;show()}}catch(x){help()}};
+try{matchMedia('(display-mode: standalone)').addEventListener('change',show)}catch(e){}})();</script>
 <div style="position:relative;margin:0 0 14px"><input id="q" type="search" autocomplete="off" placeholder="🔍 Spiel suchen …" style="width:100%;padding:14px 16px;border-radius:16px;border:0;background:var(--card);color:var(--fg);font:inherit;font-size:1rem;box-shadow:0 2px 10px rgba(0,0,0,.08)"></div>
 <div id="sk" style="background:var(--card);border-radius:20px;padding:14px;margin-bottom:14px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)"><div style="font-size:2.4rem">🔥</div><div><b id="skn" style="font-size:1.3rem">0 Tage</b><div id="skt" style="color:var(--mut);font-size:.85rem;margin-top:2px"></div></div></div>
 <a class="game" href="#" data-g="renn" data-k="funkenpiste rennen">
@@ -382,7 +405,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='98';window.HUB_DATE='22.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='99';window.HUB_DATE='22.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&!m.gen&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
