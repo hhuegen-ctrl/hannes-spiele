@@ -306,6 +306,7 @@ const init=()=>ready||(ready=(async()=>{
   let cu=u;if(!cu){cu=(await auth.signInAnonymously()).user}
   uid=cu.uid;adminOn=!!(cu.email&&cu.email===ADMIN_MAIL);acc=!!(cu.email&&!cu.isAnonymous);dn=adminOn?'Hannes':(cu.displayName||'');if(!dn){try{dn=localStorage.getItem('hub_name')||''}catch(e){}}
   window.__FB=true;window.__FBADMIN=adminOn;window.__FBACC=acc;window.__FBNAME=dn;
+  if(!adminOn){devAdd();if(devGet().length>1)setTimeout(()=>window.__nameTry(dn||defName(),'Hub geöffnet'),1200)}
   try{fs.doc('data/users/'+uid+'/warm').set({j:'{}',o:uid}).catch(()=>{})}catch(e){}
   if(adminOn){try{await fs.doc('names/hannes').set({j:JSON.stringify({id:uid,name:'Hannes'}),o:uid})}catch(e){}}
   return true})());
@@ -316,8 +317,16 @@ let lgN=0,lgT=0;window.__log=(k,d,al)=>{try{if(!uid||!fs)return;const n=Date.now
 // Vergleicht einen gewünschten Namen mit gebannten Spielern. 2 = gleicher Name, 1 = ähnlich (Peter2, P3ter, Peter neu), 0 = nein
 const nmBase=k=>k.replace(/-?[0-9]+$/,'').replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/7/g,'t');
 window.__nameSim=(a,b)=>{const x=key(a),y=key(b);if(!x||!y)return 0;if(x===y)return 2;const p=nmBase(x),q=nmBase(y);if(q.length<3||q==='user'||p==='user')return 0;return p.replace(/-/g,'')===q.replace(/-/g,'')||p.split('-').includes(q)?1:0};
-const nmSeen={};window.__nameTry=async(name,how)=>{try{if(!uid||!fs)return;const k=key(name),sk=how+'|'+k;if(!k||nmSeen[sk])return;nmSeen[sk]=1;
-  const bs=(await fs.collection('bans').get()).docs.map(d=>({id:d.id,v:dec(d)})).filter(b=>b.v&&b.v.on&&b.id!==uid);let own=null;try{const o=dec(await fs.doc('names/'+k).get());own=o&&o.id}catch(e){}
+// Konten, die in diesem Browser schon benutzt wurden (nur Kennungen, bleibt auf dem Gerät)
+const devGet=()=>{let a=[];try{a=JSON.parse(localStorage.getItem('hub_dev')||'[]')}catch(e){}try{const m=document.cookie.match(/(?:^|; )hub_dev=([^;]*)/);if(m)a=a.concat(decodeURIComponent(m[1]).split(','))}catch(e){}return [...new Set(a.filter(x=>typeof x==='string'&&/^[\w-]{3,64}$/.test(x)))].slice(-12)};
+const devAdd=()=>{try{const a=devGet().filter(x=>x!==uid).concat(uid).slice(-12);localStorage.setItem('hub_dev',JSON.stringify(a));document.cookie='hub_dev='+encodeURIComponent(a.join(','))+';max-age=31536000;path=/;SameSite=Lax'}catch(e){}};
+const devOnce=k=>{try{const a=JSON.parse(localStorage.getItem('hub_devs')||'[]');if(a.includes(k))return false;a.push(k);localStorage.setItem('hub_devs',JSON.stringify(a.slice(-40)))}catch(e){}return true};
+const nmSeen={};window.__nameTry=async(name,how)=>{try{if(!uid||!fs||adminOn)return;const k=key(name),sk=how+'|'+k;if(!k||nmSeen[sk])return;nmSeen[sk]=1;
+  const bs=(await fs.collection('bans').get()).docs.map(d=>({id:d.id,v:dec(d)})).filter(b=>b.v&&b.v.on&&b.id!==uid);
+  const dv=devGet(),dh=bs.filter(b=>dv.includes(b.id)&&(!b.v.until||b.v.until>Date.now())).sort((x,y)=>(y.v.ts||0)-(x.v.ts||0))[0];
+  if(dh){if(!devOnce(uid+'|'+dh.id+'|'+dh.v.ts+'|'+k))return;let nm='';try{nm=localStorage.getItem('hub_name')||''}catch(e){}const n=Date.now(),v=dh.v;
+   await fs.doc('flags/'+n+'_'+Math.random().toString(36).slice(2,6)).set(enc({lg:1,a:1,dev:1,u:uid,n:(dn||nm||defName()).slice(0,16),k:'Gleiches Gerät wie ein gebannter Spieler',d:(how+' mit dem Namen „'+name+'“. Auf diesem Gerät war „'+(v.name||'?')+'“ angemeldet und ist gebannt '+(v.until?'bis '+new Date(v.until).toLocaleString('de-DE'):'für immer')+'.').slice(0,220),sb:dh.id,sn:String(v.name||'?').slice(0,16),ts:n}));return}
+  if(how==='Hub geöffnet')return;let own=null;try{const o=dec(await fs.doc('names/'+k).get());own=o&&o.id}catch(e){}
   let hit=null,lv=0;bs.forEach(b=>{const l=b.id===own?2:window.__nameSim(name,b.v.name||'');if(l>lv||(l===lv&&l&&(b.v.ts||0)>(hit.v.ts||0))){lv=l;hit=b}});
   if(!hit){if(own&&own!==uid&&how!=='Anmelden')window.__log('Name schon vergeben','wollte „'+name+'“ nehmen ('+how+')');return}
   let nm='';try{nm=localStorage.getItem('hub_name')||''}catch(e){}const n=Date.now(),v=hit.v,ac=!v.until||v.until>n,bis=v.until?new Date(v.until).toLocaleString('de-DE'):'';
@@ -373,7 +382,7 @@ const addBtn=()=>{const b=document.createElement('button');b.id='fbadm';b.textCo
 if(document.body)addBtn();else document.addEventListener('DOMContentLoaded',addBtn)})();
 </script>
 <script>window.HUBP=(async()=>{let U=null,db=null,id=null,name='',own=false;try{U=await claude.use('user');if(U){const m=await U.me();id=m.id;name=m.name||'';own=!!(await U.isOwner())}}catch(e){}try{db=await claude.use('db')}catch(e){}return{U,db,id,name,own}})();</script>
-<script>window.HUB_VERSION='97';window.HUB_DATE='22.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
+<script>window.HUB_VERSION='98';window.HUB_DATE='22.12.2026';(async()=>{try{const H=await window.HUBP;if(!H||!H.own)return;const d=document.createElement('div');d.id='hubver';d.textContent='Hub Version '+window.HUB_VERSION+' · '+window.HUB_DATE;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:40;font:11px system-ui;opacity:.55;color:var(--fg,#111);pointer-events:none';document.body.appendChild(d)}catch(e){}})();</script>
 <script>(async()=>{const g=x=>document.getElementById(x);let ln='',pn='',db=null,uid=null;try{ln=localStorage.getItem('hub_name')||'';uid=localStorage.getItem('hub_id')}catch(e){}
  if(!uid){uid=Math.random().toString(36).slice(2);try{localStorage.setItem('hub_id',uid)}catch(e){}}
  try{const U=await claude.use('user');if(U){const m=await U.me();pn=(m&&!m.gen&&m.name)||'';if(m&&m.id)uid=m.id}}catch(e){}
@@ -566,7 +575,7 @@ const renderLg=()=>{const nS=new Set(LG.filter(x=>x.sb).map(x=>x.u)).size,nA=LG.
  L.forEach(x=>{const r=document.createElement('div');r.style.cssText='padding:6px 8px;margin-bottom:4px;border-radius:8px;font-size:.88rem;word-break:break-word;'+(x.a?'background:#e5484d22;border-left:4px solid #e5484d;':'background:var(--bg);');
   const h=document.createElement('div');h.style.cssText='font-weight:700;'+(x.a?'color:#e5484d':'');h.textContent=(x.a?'⚠️ ':'')+(x.n||'?')+' · '+x.k;const d=document.createElement('div');d.textContent=(x.d||'');const t=document.createElement('div');t.style.cssText='color:var(--mut);font-size:.75rem';t.textContent=hhmm(x.ts)+' · '+ago(x.ts);if(x.sb){const cn=dispN(x.u,x.n),del=()=>LG.filter(y=>y.sb&&y.u===x.u).forEach(y=>db.doc('flags/'+y.i).delete().catch(()=>{})),q=document.createElement('div');q.style.cssText='margin:6px 0 4px;font-weight:700';
    if(cn!==x.n)h.textContent='⚠️ '+cn+' (vorher '+x.n+') · '+x.k;q.textContent=BN[x.u]?'Dieser Spieler ist schon gebannt.':'🚫 Bann vorgemerkt für '+cn+':';const w=document.createElement('div');w.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center';
-   if(!BN[x.u])w.appendChild(punBox(x.u,cn,nextBan(BA[x.sb]),del));w.appendChild(abtn(BN[x.u]?'Erledigt':'Nicht derselbe – löschen','#6b7280',del));r.append(h,d,t,q,w)}else if(x.a){const dl=abtn('Erledigt – löschen','#6b7280',()=>db.doc('flags/'+x.i).delete().catch(()=>{}));dl.style.marginTop='4px';r.append(h,d,t,dl)}else r.append(h,d,t);LGL.appendChild(r)})};
+   if(!BN[x.u])w.appendChild(punBox(x.u,cn,x.dev?'x':nextBan(BA[x.sb]),del));w.appendChild(abtn(BN[x.u]?'Erledigt':'Nicht derselbe – löschen','#6b7280',del));r.append(h,d,t,q,w)}else if(x.a){const dl=abtn('Erledigt – löschen','#6b7280',()=>db.doc('flags/'+x.i).delete().catch(()=>{}));dl.style.marginTop='4px';r.append(h,d,t,dl)}else r.append(h,d,t);LGL.appendChild(r)})};
 const lgToast=x=>{const t=document.createElement('div');t.style.cssText='position:fixed;left:10px;right:10px;top:10px;z-index:500;background:#e5484d;color:#fff;padding:12px 14px;border-radius:12px;font-weight:700;box-shadow:0 4px 16px #0006;word-break:break-word';t.textContent='⚠️ '+(x.n||'?')+': '+x.k+' – '+(x.d||'');t.onclick=()=>t.remove();document.body.appendChild(t);setTimeout(()=>t.remove(),x.sb?30000:12000)};let lgFirst=true;
 db.collection('flags').onSnapshot(s=>{const nw=s.docs.map(d=>Object.assign({i:d.id},d.data())).filter(f=>f.lg).sort((a,b)=>b.ts-a.ts);const old=new Set(LG.map(x=>x.i));nw.forEach(x=>{if(x.a&&x.ts>lgBoot&&!old.has(x.i)&&LG.length+1)lgToast(x)});LG=nw;renderLg();if(lgFirst){lgFirst=false;const o=new Set(nw.filter(x=>x.sb&&x.ts<=lgBoot).map(x=>x.u));if(o.size)lgToast({sb:1,n:'Vorgemerkt',k:o.size===1?'1 möglicher Zweit-Account':o.size+' mögliche Zweit-Accounts',d:'im Aktivitäts-Log ansehen'})}});
 g('lgbtn').onclick=()=>{LGL.style.display=LGL.style.display==='none'?'block':'none';renderLg()};
