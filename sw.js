@@ -6,5 +6,8 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url),base=new UR
   if(r.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith(base)||r.headers.has('range'))return;
   const nav=r.mode==='navigate',key=nav?new URL('./',self.location).href:r;
   e.respondWith((async()=>{const c=await caches.open(C);
-    try{const a=await fetch(nav?new Request(r.url,{cache:'no-cache',credentials:'same-origin'}):r);if(a.ok&&a.type==='basic'&&!a.redirected)e.waitUntil(c.put(key,a.clone()));return a}
+    try{const netz=fetch(nav?new Request(r.url,{cache:'no-cache',credentials:'same-origin'}):r).then(async a=>{if(a.ok&&a.type==='basic'&&!a.redirected){const k=a.clone();const u=c.put(key,k).catch(()=>{});try{e.waitUntil(u)}catch(x){}}return a});
+      /* antwortet das Internet 6 Sekunden nicht, kommt die gespeicherte Seite */
+      const alt=nav&&await c.match(key);if(!alt)return await netz;netz.catch(()=>{});e.waitUntil(netz.then(()=>{},()=>{}));
+      return await Promise.race([netz,new Promise(j=>setTimeout(()=>j(alt),6000))])}
     catch(x){const o=await c.match(key);if(o)return o;throw x}})())});
